@@ -2203,20 +2203,26 @@
     </g>
     <g id="pel-hand">
       
-      <path d="M706 414 C714 398 738 392 754 398 C770 404 778 420 774 434 C772 446 764 452 754 453 C746 452 742 446 744 440 L752 442 C760 438 764 430 762 422 C756 412 742 410 728 412 L712 420 Z" fill="#f6f2e8" stroke="#7a7163" stroke-width="1.5" stroke-linejoin="round"/>
-      <g fill="none" stroke="#a39a88" stroke-width="1.2" stroke-linecap="round" opacity=".85">
-        <path d="M752 402 C764 408 768 420 766 432"/>
-        <path d="M738 400 C750 404 758 412 760 422"/>
+      
+      <path d="M737,423 C743,420 750,420 755,421 C759,422 761,424 762,426 C763,428 761,430 758,430 C755,430 753,428 752,426 C751,424 748,423 744,423 C741,423 738,424 737,425 Z" fill="#ece5d8" stroke="#7a7163" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M754,422 C758,422 761,424 762,426 L762,429 C762,431 760,433 758,433 C756,433 754,431 754,429 Z" fill="url(#pel-prime-grad)" stroke="#101014" stroke-width="0.8" stroke-linejoin="round"/>
+      
+      <path d="M732,424 C738,421 745,421 751,422 C755,423 757,425 758,427 C759,429 757,431 754,431 C751,431 749,429 748,427 C747,425 744,424 740,424 C737,424 734,425 732,426 Z" fill="#f5f1e6" stroke="#7a7163" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M750,423 C754,423 757,425 758,427 L758,430 C758,432 756,434 754,434 C752,434 750,432 750,430 Z" fill="url(#pel-prime-grad)" stroke="#101014" stroke-width="0.8" stroke-linejoin="round"/>
+      
+      <path d="M727,425 C733,422 740,422 746,423 C750,424 752,426 753,428 C754,430 752,432 749,432 C746,432 744,430 743,428 C742,426 739,425 735,425 C732,425 729,426 727,427 Z" fill="#fbf8f1" stroke="#7a7163" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M745,424 C749,424 752,426 753,428 L753,431 C753,433 751,435 749,435 C747,435 745,433 745,431 Z" fill="url(#pel-prime-grad)" stroke="#101014" stroke-width="0.8" stroke-linejoin="round"/>
+      
+      <g fill="none" stroke="#c2b9a7" stroke-width="0.8" stroke-linecap="round" opacity=".75">
+        <path d="M741 423 C745 422 749 422 752 424"/>
+        <path d="M737 424 C741 424 745 424 748 426"/>
+        <path d="M732 426 C736 426 739 426 742 428"/>
       </g>
       
-      <path d="M762 436 C770 436 776 442 776 450 C774 456 766 458 760 454 C756 450 758 444 762 436 Z" fill="url(#pel-prime-grad)" stroke="#101014" stroke-width="1.1" stroke-linejoin="round"/>
-      <path d="M750 444 C756 446 760 450 760 456 C756 460 748 460 745 454 C744 450 746 446 750 444 Z" fill="url(#pel-prime-grad)" stroke="#101014" stroke-width="1.1" stroke-linejoin="round"/>
-      <path d="M766 440 L770 452 M753 448 L754 456" fill="none" stroke="#77778a" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+      <path d="M710,419 C715,416 723,415 730,417 C736,418 741,421 742,425 C743,429 738,431 731,432 C723,433 715,431 711,426 Z" fill="url(#pel-sleeve-grad)" stroke="#7a7163" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M714,419 C720,417 727,417 733,420" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
       
-      <path d="M720 404 C732 398 746 398 758 404" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
-      
-      <path d="M708 418 C718 414 730 420 738 430 C742 436 746 442 746 448 C738 450 728 444 720 434 C714 428 710 422 708 418 Z" fill="#f6f2e8" stroke="#7a7163" stroke-width="1.4" stroke-linejoin="round"/>
-      <path d="M714 420 C722 420 730 426 736 434" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <path d="M738,429 C744,429 750,430 756,432" fill="none" stroke="#3a2318" stroke-width="1" stroke-linecap="round" opacity=".3"/>
     </g>
   </g>
   <g id="pel-head" style="transform-origin:710px 268px">
