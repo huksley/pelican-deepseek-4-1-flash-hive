@@ -46,6 +46,9 @@
       <stop offset="0" stop-color="#ffe0cc" stop-opacity="0.6"/><stop offset="1" stop-color="#ffe0cc" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="pel-pouch-clip"><path d="M770 268 C752 282 746 302 754 322 C766 350 800 366 842 362 C868 360 892 344 900 320 C904 306 892 296 880 294 C850 288 812 280 790 272 C782 268 776 267 770 268 Z"/></clipPath>
+    <linearGradient id="pel-neck-shade-grad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#c6bdaa" stop-opacity="0.95"/><stop offset="0.6" stop-color="#d8d0bf" stop-opacity="0.5"/><stop offset="1" stop-color="#e4ddcd" stop-opacity="0"/>
+    </linearGradient>
     <clipPath id="pel-body-clip"><path d="M338,416 C339.67,406 341,390.67 350,380 C359,369.33 375,358.67 392,352 C409,345.33 430.67,342 452,340 C473.33,338 498,337.33 520,340 C542,342.67 566,348.67 584,356 C602,363.33 618.67,374.67 628,384 C637.33,393.33 639,401.33 640,412 C641,422.67 639.67,436 634,448 C628.33,460 618.33,474 606,484 C593.67,494 577,502.33 560,508 C543,513.67 523,517.67 504,518 C485,518.33 464.33,514.33 446,510 C427.67,505.67 409,500 394,492 C379,484 365,470.67 356,462 C347,453.33 343,447.67 340,440 C337,432.33 336.33,426 338,416 Z"/></clipPath>
     <radialGradient id="pel-eyering-grad" cx="0.45" cy="0.4" r="0.6">
       <stop offset="0" stop-color="#ffc070"/><stop offset="0.7" stop-color="#ff9d3c"/><stop offset="1" stop-color="#e97f28"/>
@@ -136,23 +139,25 @@
       <path d="M600,376 C592,338 606,296 646,266 C670,248 706,236 748,232 L760,272 C734,278 708,290 688,306 C666,324 652,352 654,396 C654,406 646,412 636,412 C618,410 604,398 600,376 Z" fill="url(#pel-neck-grad)"/>
       <clipPath id="pel-neck-clip"><path d="M600,376 C592,338 606,296 646,266 C670,248 706,236 748,232 L760,272 C734,278 708,290 688,306 C666,324 652,352 654,396 C654,406 646,412 636,412 C618,410 604,398 600,376 Z"/></clipPath>
       <g clip-path="url(#pel-neck-clip)">
-        <!-- shade on the nape edge, a light band down the middle, shade on the throat side -->
-        <path d="M594,402 C584,340 600,284 648,260 L660,257 C616,290 606,340 612,402 Z" fill="#c6bdaa" opacity=".85"/>
-        <path d="M620,398 C618,340 634,296 670,268 L676,266 C646,296 628,340 630,398 Z" fill="#ffffff" opacity=".6"/>
-        <path d="M672,424 C670,372 660,344 682,318 C700,298 722,288 752,278 L764,300 C742,320 714,334 698,354 C676,380 656,390 658,424 Z" fill="#c9c0ae" opacity=".8"/>
+        <!-- rounded form: soft shade along the nape edge (behind), a broad light down the front of the neck, warm bounce on the throat side -->
+        <path d="M596,404 C586,340 602,284 650,256 L662,254 C616,288 604,340 612,404 Z" fill="url(#pel-neck-shade-grad)"/>
+        <path d="M624,404 C622,344 636,298 674,268 L682,264 C650,296 630,344 632,404 Z" fill="url(#pel-light-grad)" opacity=".9"/>
+        <path d="M666,424 C660,376 654,348 678,320 C698,298 722,288 752,278 L764,302 C744,322 716,336 700,356 C680,380 668,398 670,428 Z" fill="#c9c0ae" opacity=".65"/>
         <!-- soft cast shadow under the head -->
-        <ellipse cx="712" cy="286" rx="46" ry="14" fill="#a89f8e" opacity=".22" transform="rotate(-24 712 286)"/>
+        <ellipse cx="712" cy="286" rx="46" ry="14" fill="#a89f8e" opacity=".2" transform="rotate(-24 712 286)"/>
+        <!-- subtle darker under-belly of the curve where the wing starts -->
+        <ellipse cx="616" cy="396" rx="22" ry="16" fill="#a89f8e" opacity=".35"/>
       </g>
       <!-- nape edge: flows out of the back contour of the body, up to the head -->
       <path d="M600,376 C592,338 606,296 646,266" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linecap="round" opacity=".9"/>
       <!-- throat edge: from the cheek down into the chest (it ends where the breast's front outline takes over) -->
       <path d="M738,276 C716,282 698,292 688,306 C666,324 652,352 654,396" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>
-      <!-- contour feathers -->
-      <g fill="none" stroke="#b9b09e" stroke-width="1.1" stroke-linecap="round" opacity=".55">
-        <path d="M628 330 C639 338 643 349 642 361"/>
-        <path d="M644 302 C656 309 662 320 663 332"/>
-        <path d="M672 280 C684 286 692 295 695 306"/>
-        <path d="M608 372 C618 382 628 386 640 384"/>
+      <!-- contour feathers, following the curve -->
+      <g fill="none" stroke="#b9b09e" stroke-width="1.1" stroke-linecap="round" opacity=".5">
+        <path d="M630 334 C640 342 644 352 643 364"/>
+        <path d="M648 304 C658 311 664 322 665 334"/>
+        <path d="M676 282 C686 288 694 297 697 308"/>
+        <path d="M610 374 C620 382 630 386 642 384"/>
       </g>
     </g>
   </g>
