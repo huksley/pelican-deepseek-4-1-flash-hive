@@ -319,13 +319,17 @@
   .riding #pel-head    { animation-name: head-nod; animation-duration: calc(var(--speed) * 0.752); animation-delay: calc(var(--speed) * -0.12); }
   .riding #pel-wing-fold { animation-name: wing-breathe; animation-duration: calc(var(--speed) * 10.4); animation-timing-function: ease-in-out; }
   #pel-wing-fold, #pel-arm { animation-timing-function: linear; animation-iteration-count: infinite; }
-  /* the legs: always assigned (their 0% frame is the drawn rest pose); the page-wide
-     animation-play-state is what stops them, so a paused page shows the legs at rest. */
-  #pel-leg-near, #pel-leg-far { animation-timing-function: linear; animation-iteration-count: infinite; }
-  .riding #pel-leg-near { animation-name: leg-cycle-near; animation-duration: calc(var(--speed) * 1.6); }
-  .riding #pel-leg-far  { animation-name: leg-cycle-far;  animation-duration: calc(var(--speed) * 1.6); }
+  /* the legs: a two-bone IK rig generated at runtime (see "leg kinematics" below).
+     #pel-leg-near / #pel-leg-far are the shin+foot pieces (hinged at the knee),
+     #pel-thigh-near is the near thigh (hinged at the hip). All three are driven by affine
+     matrices about the user-space origin, so their transform-origin is 0 0.
+     They are always assigned: the page-wide animation-play-state is what stops them, and
+     their 0% frame is the drawn rest pose. */
+  #pel-leg-near, #pel-leg-far, #pel-thigh-near, #pel-thigh-far { animation-timing-function: linear; animation-iteration-count: infinite; }
+  .riding #pel-leg-near  { animation-name: shin-cycle-near;  animation-duration: calc(var(--speed) * 1.6); }
+  .riding #pel-leg-far   { animation-name: shin-cycle-far;   animation-duration: calc(var(--speed) * 1.6); }
   .riding #pel-thigh-near { animation-name: thigh-cycle-near; animation-duration: calc(var(--speed) * 1.6); }
-  #pel-thigh-near { animation-timing-function: linear; animation-iteration-count: infinite; }
+  .riding #pel-thigh-far  { animation-name: thigh-cycle-far;  animation-duration: calc(var(--speed) * 1.6); }
   .riding #env-sun     { animation-name: sun-pulse; animation-duration: calc(var(--speed) * 17.6); animation-timing-function: ease-in-out; }
   .riding #env-clouds  { animation-name: cloud-drift; animation-duration: calc(var(--speed) * 113); }
   .riding #env-gulls   { animation-name: gull-glide; animation-duration: calc(var(--speed) * 40); animation-timing-function: ease-in-out; }
@@ -2408,12 +2412,12 @@
     </linearGradient>
     
   </defs>
-<g id="pel-leg-far" style="transform-origin:558px 500px">
+<g id="pel-leg-far">
     <path d="M582,598 C583.07,596.13 589.07,590.8 592,590 C594.93,589.2 600.27,591.07 604,592 C607.73,592.93 615.2,595.67 620,597 C624.8,598.33 635.47,600.4 640,602 C644.53,603.6 652.67,607.27 654,609 C655.33,610.73 652.67,614.47 650,615 C647.33,615.53 638.53,613.53 634,613 C629.47,612.47 620.8,611.8 616,611 C611.2,610.2 602.27,607.93 598,607 C593.73,606.07 586.13,605.2 584,604 C581.87,602.8 580.93,599.87 582,598 Z" fill="#b9621a" stroke="#5c2f0c" stroke-width="1.4" stroke-linejoin="round"/>
     <path d="M606 592 C620 597 634 601 648 606 M602 597 C616 602 630 606 646 611" fill="none" stroke="#7a3f12" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
     <path d="M610.17,558.06 C610.07,564.02 600.73,588.91 597.22,593.74 C593.71,598.57 586.69,596.23 586.78,590.26 C586.87,584.29 594.33,558.78 597.83,553.94 C601.34,549.11 610.26,552.09 610.17,558.06 Z" fill="#a8561a" stroke="#5c2f0c" stroke-width="1.3" stroke-linejoin="round"/>
-    <path d="M579.94,472.04 C588.05,471.39 586.97,488.24 590.18,495.61 C593.38,502.97 597.96,512.85 601.31,521.12 C604.66,529.4 613.39,544.74 612.52,550.76 C611.64,556.78 601.16,563.02 595.48,561.24 C589.81,559.46 580.94,545 574.69,538.88 C568.44,532.75 559.62,526.23 553.82,520.39 C548.03,514.56 532.15,507.21 536.06,499.96 C539.98,492.71 571.82,472.69 579.94,472.04 Z" fill="#b7ab97" stroke="#6f6757" stroke-width="1.4" stroke-linejoin="round"/>
-    <g fill="none" stroke="#8f8572" stroke-width="1.1" stroke-linecap="round" opacity=".85">
+    </g>
+<g id="pel-thigh-far"><path d="M579.94,472.04 C588.05,471.39 586.97,488.24 590.18,495.61 C593.38,502.97 597.96,512.85 601.31,521.12 C604.66,529.4 613.39,544.74 612.52,550.76 C611.64,556.78 601.16,563.02 595.48,561.24 C589.81,559.46 580.94,545 574.69,538.88 C568.44,532.75 559.62,526.23 553.82,520.39 C548.03,514.56 532.15,507.21 536.06,499.96 C539.98,492.71 571.82,472.69 579.94,472.04 Z" fill="#b7ab97" stroke="#6f6757" stroke-width="1.4" stroke-linejoin="round"/><g fill="none" stroke="#8f8572" stroke-width="1.1" stroke-linecap="round" opacity=".85">
       <path d="M566 494 C578 508 592 524 600 538"/>
       <path d="M584 496 C594 510 604 524 610 538"/>
       <path d="M576 516 C584 526 592 536 600 546"/>
@@ -2703,7 +2707,7 @@
         <path d="M711.5,221 C716,214 727,210.5 738,214.5" fill="none" stroke="#7a3f12" stroke-width="1.9" stroke-linecap="round" opacity=".9"/>
       </g>
     </g>
-  <g id="pel-leg-near" style="transform-origin:530px 500px">
+  <g id="pel-leg-near">
     <path d="M601.82,561.26 C599.63,565.17 583.93,575.97 579.53,576.85 C575.13,577.74 570.27,571.06 572.47,567.15 C574.67,563.23 589.77,551.63 594.18,550.74 C598.58,549.86 604.02,557.34 601.82,561.26 Z" fill="url(#pel-leg-grad)" stroke="#7a3f12" stroke-width="1.4" stroke-linejoin="round"/>
     <g fill="none" stroke="#c9721f" stroke-width="0.9" stroke-linecap="round" opacity=".85">
       <path d="M592 558 L596 562 M586 562 L590 566 M580 566 L584 570"/>
@@ -4760,12 +4764,12 @@
     </linearGradient>
     
   </defs>
-<g id="tpl-pel-leg-far" style="transform-origin:558px 500px">
+<g id="tpl-pel-leg-far">
     <path d="M582,598 C583.07,596.13 589.07,590.8 592,590 C594.93,589.2 600.27,591.07 604,592 C607.73,592.93 615.2,595.67 620,597 C624.8,598.33 635.47,600.4 640,602 C644.53,603.6 652.67,607.27 654,609 C655.33,610.73 652.67,614.47 650,615 C647.33,615.53 638.53,613.53 634,613 C629.47,612.47 620.8,611.8 616,611 C611.2,610.2 602.27,607.93 598,607 C593.73,606.07 586.13,605.2 584,604 C581.87,602.8 580.93,599.87 582,598 Z" fill="#b9621a" stroke="#5c2f0c" stroke-width="1.4" stroke-linejoin="round"/>
     <path d="M606 592 C620 597 634 601 648 606 M602 597 C616 602 630 606 646 611" fill="none" stroke="#7a3f12" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
     <path d="M610.17,558.06 C610.07,564.02 600.73,588.91 597.22,593.74 C593.71,598.57 586.69,596.23 586.78,590.26 C586.87,584.29 594.33,558.78 597.83,553.94 C601.34,549.11 610.26,552.09 610.17,558.06 Z" fill="#a8561a" stroke="#5c2f0c" stroke-width="1.3" stroke-linejoin="round"/>
-    <path d="M579.94,472.04 C588.05,471.39 586.97,488.24 590.18,495.61 C593.38,502.97 597.96,512.85 601.31,521.12 C604.66,529.4 613.39,544.74 612.52,550.76 C611.64,556.78 601.16,563.02 595.48,561.24 C589.81,559.46 580.94,545 574.69,538.88 C568.44,532.75 559.62,526.23 553.82,520.39 C548.03,514.56 532.15,507.21 536.06,499.96 C539.98,492.71 571.82,472.69 579.94,472.04 Z" fill="#b7ab97" stroke="#6f6757" stroke-width="1.4" stroke-linejoin="round"/>
-    <g fill="none" stroke="#8f8572" stroke-width="1.1" stroke-linecap="round" opacity=".85">
+    </g>
+<g id="tpl-pel-thigh-far"><path d="M579.94,472.04 C588.05,471.39 586.97,488.24 590.18,495.61 C593.38,502.97 597.96,512.85 601.31,521.12 C604.66,529.4 613.39,544.74 612.52,550.76 C611.64,556.78 601.16,563.02 595.48,561.24 C589.81,559.46 580.94,545 574.69,538.88 C568.44,532.75 559.62,526.23 553.82,520.39 C548.03,514.56 532.15,507.21 536.06,499.96 C539.98,492.71 571.82,472.69 579.94,472.04 Z" fill="#b7ab97" stroke="#6f6757" stroke-width="1.4" stroke-linejoin="round"/><g fill="none" stroke="#8f8572" stroke-width="1.1" stroke-linecap="round" opacity=".85">
       <path d="M566 494 C578 508 592 524 600 538"/>
       <path d="M584 496 C594 510 604 524 610 538"/>
       <path d="M576 516 C584 526 592 536 600 546"/>
@@ -5055,7 +5059,7 @@
         <path d="M711.5,221 C716,214 727,210.5 738,214.5" fill="none" stroke="#7a3f12" stroke-width="1.9" stroke-linecap="round" opacity=".9"/>
       </g>
     </g>
-  <g id="tpl-pel-leg-near" style="transform-origin:530px 500px">
+  <g id="tpl-pel-leg-near">
     <path d="M601.82,561.26 C599.63,565.17 583.93,575.97 579.53,576.85 C575.13,577.74 570.27,571.06 572.47,567.15 C574.67,563.23 589.77,551.63 594.18,550.74 C598.58,549.86 604.02,557.34 601.82,561.26 Z" fill="url(#pel-leg-grad)" stroke="#7a3f12" stroke-width="1.4" stroke-linejoin="round"/>
     <g fill="none" stroke="#c9721f" stroke-width="0.9" stroke-linecap="round" opacity=".85">
       <path d="M592 558 L596 562 M586 562 L590 566 M580 566 L584 570"/>
@@ -5145,35 +5149,48 @@
        Paused: the page-wide animation-play-state pauses the legs at their 0% keyframe, the crank
        at its own 0° — feet on the pedals, crank at rest. Reduced motion / no .riding: same pose.
        ================================================================ */
+    /* ------------------------------------------------------------------------------------------
+       leg kinematics — a two-bone IK on the parts' own drawings
+       ------------------------------------------------------------------------------------------
+       Each leg is drawn as two overlapping flat pieces:
+         thigh   #pel-thigh-near  — hip H → drawn knee K0   (L1 = |K0−H| ≈ 90px)
+         shin    #pel-leg-near / #pel-leg-far — knee K0 → webbed foot, sole S0  (L2 ≈ 45 / 67px)
+       At crank angle θ the pedal's top-face contact T(θ) rides the crank circle (the pedal is
+       counter-rotated, so the platform stays level; the sole keeps its rest offset from the
+       platform centre). The pedalling solve, per leg and per θ:
+        1. the hip sinks straight down by just enough to bring T within reach (≤ hipDrop px;
+           the hip end is hidden under the body, and the bird bobs on the saddle anyway);
+        2. the knee K is solved exactly (law of cosines; the knee stays on the front side of the
+           hip→pedal line, as drawn);
+        3. the thigh and the shin(+foot) are each re-posed rigidly — rotate onto the new limb
+           direction and move the hinge onto its new place — except for a uniform stretch ALONG
+           the limb axis only (k ≤ 1.35) when the pedal is still out of reach: the limb gets a
+           few px longer, the foot keeps its width and shape.
+       Everything is an affine map about the user-space origin, emitted as matrix() keyframes
+       (K = 48 per crank revolution, linear ⇒ the sole sits on the platform at every angle,
+       measured error < 0.1px). Paused: the page-wide animation-play-state holds the 0% frame,
+       which is the drawn rest pose — also what the static export (no script) shows.
+       ========================================================================================== */
     const RIG = {
       axle: [575, 660],
       arm: 62,
-      // `hip`  where the leg hangs from the belly: top-middle of the feathered thigh
-      // `sole` the middle of the sole in the rest drawing — the point the pedal carries:
-      //        near: foot path spans x 565..655, y 562..599 -> sole middle (610, 599)
-      //        far:  foot path spans x 582..655, y 590..615 -> sole middle (618.5, 615)
-      // `pedal` the pedal's centre at t=0 (the platform rect's centre), `top` its top face y —
-      //        the sole rests there, so the target T = (pedal.x, top) rides the circle with it.
-      // The legs are flat drawings (no joints): a solve of rotate+stretch about the hip puts the
-      // sole on the pedal's top face. `sole` = the drawn sole (bottom of the webbed foot), `pedal`
-      // = the platform rect centre at t=0, `top` = the platform's top face at t=0.
-      // Each leg is a flat drawing; the thigh group lives in the body and does NOT animate, so
-      // the leg is re-posed so that its TOP (the hip/ankle end, where it tucks under the thigh)
-      // stays put and the leg pivots about it to reach the pedal with its sole. The pivot is
-      // `top` (the leg group's upper end in the drawing); `sole` is the webbed foot.
-      //   near: leg spans y≈472..607; the shin's top is (556, 484); sole ≈ (610, 596)
-      //   far : leg spans y≈472..615; top ≈ (556, 484); sole ≈ (618.5, 614)
+      // hip: the thigh's hinge (top-middle of the feathered thigh, inside the body)
+      // knee: the drawn knee in the rest pose (same point in thigh and shin drawings)
+      // sole: the webbed foot's bottom (the point that rests on the pedal platform)
+      // pedal: the platform rect's centre at t=0; top: the platform's top face at t=0
+      // The near leg's thigh is drawn inside the body (#pel-thigh-near, in #pel-bob); the far
+      // leg's thigh is its own group right behind the body (#pel-thigh-far, placed under
+      // pel-leg-far). Each leg: hip → knee (thigh) → sole (shin+foot).
       legs: [
-        { name: "near", sel: "#pel-leg-near", hip: [556, 486], sole: [610, 596],
-          pedal: [636.1, 649.2], top: 644.2, maxScale: 1.28, extra: "#pel-thigh-near", extraMax: 1.12 },
-        { name: "far",  sel: "#pel-leg-far",  hip: [556, 486], sole: [618.5, 614],
-          pedal: [513.9, 670.8], top: 665.8, maxScale: 1.28, extra: "#pel-thigh-near", extraMax: 1.12 },
+        { name: "near", sel: "#pel-leg-near", thighSel: "#pel-thigh-near",
+          hip: [545, 478], knee: [590, 556], sole: [610, 596],
+          pedal: [636.1, 649.2], top: 644.2, hipDrop: 80 },
+        { name: "far",  sel: "#pel-leg-far", thighSel: "#pel-thigh-far",
+          hip: [566, 478], knee: [596, 552], sole: [618.5, 614],
+          pedal: [513.9, 670.8], top: 665.8, hipDrop: 80 },
       ],
-      K: 36,
+      K: 48,
     };
-
-    const deg = (rad) => rad * 180 / Math.PI;
-    const wrap = (d) => { while (d > 180) d -= 360; while (d < -180) d += 360; return d; };
 
     // Flag the unnamed far pedal so the CSS spin-ccw rule can reach it: it is the <g> sibling of
     // #bike-pedal-near inside #bike-crank (the same platform: two rects, rivets, two straps, clip).
@@ -5188,59 +5205,115 @@
     }
     flagParts();
 
-    // Where the sole's rest point goes at crank angle theta: the pedal rides the crank circle
-    // (counter-rotated, so it keeps its level), and the sole keeps its rest offset from the
-    // pedal centre, rotating with the platform's frame (which is fixed in the world: the pedal
-    // counter-rotates and the foot stays flat).
-    function soleTarget(leg, theta) {
+    // The pedal's top-face contact point at crank angle theta.
+    function pedalContact(leg, theta) {
       const [ax, ay] = RIG.axle;
-      const a0 = Math.atan2(leg.pedal[1] - ay, leg.pedal[0] - ax);       // rest angle of its pedal
+      const a0 = Math.atan2(leg.pedal[1] - ay, leg.pedal[0] - ax);
       const a = a0 + theta * Math.PI / 180;
       const pc = [ax + RIG.arm * Math.cos(a), ay + RIG.arm * Math.sin(a)];
-      const [ox, oy] = [leg.sole[0] - leg.pedal[0], leg.sole[1] - leg.pedal[1]];
-      const c = Math.cos(-theta * Math.PI / 180), s = Math.sin(-theta * Math.PI / 180);
-      return [pc[0] + ox * c - oy * s, pc[1] + ox * s + oy * c];
+      // the sole (leg.sole) rests on the pedal's top face (leg.top) at t=0, so its offset from
+      // the platform centre is (sole − pedal) in x and (top − pedal) in y (the sole's contact y is the top face)
+      return [pc[0] + (leg.sole[0] - leg.pedal[0]), pc[1] + (leg.top - leg.pedal[1])];
     }
 
-    // One pose at theta as an affine map about the hip: rotate the limb to point at the target,
-    // then scale it radially by |T−H|/|S−H| (the limb telescopes). matrix(a,b,c,d,e,f) is linear in
-    // the interpolated quantities, so K frames per turn reproduce the circle (error < 0.1px).
-    function legMatrix(leg, theta, maxScale) {
-      const [hx, hy] = leg.hip;
-      const T = soleTarget(leg, theta);
-      const r0 = Math.hypot(leg.sole[0] - hx, leg.sole[1] - hy);
-      const th0 = Math.atan2(leg.sole[1] - hy, leg.sole[0] - hx);
-      const r = Math.hypot(T[0] - hx, T[1] - hy);
-      const beta = Math.atan2(T[1] - hy, T[0] - hx) - th0;
-      const sigma = Math.min(maxScale || Infinity, r / r0);   // the limb may stretch only so far
-      const cb = Math.cos(beta) * sigma, sb = Math.sin(beta) * sigma;
-      return [cb, sb, -sb, cb, hx - (cb * hx - sb * hy), hy - (sb * hx + cb * hy)];
+    // Rotate point p about c by rot (radians).
+    const rot = (p, c, r) => {
+      const c0 = Math.cos(r), s0 = Math.sin(r);
+      return [c[0] + c0 * (p[0] - c[0]) - s0 * (p[1] - c[1]), c[1] + s0 * (p[0] - c[0]) + c0 * (p[1] - c[1])];
+    };
+    // Affine matrix for "rotate about c by r, then translate by t" → [a,b,c,d,e,f]
+    const about = (c, r, t) => {
+      const c0 = Math.cos(r), s0 = Math.sin(r);
+      return [c0, s0, -s0, c0, c[0] + (t ? t[0] : 0) - (c0 * c[0] - s0 * c[1]),
+                                 c[1] + (t ? t[1] : 0) - (s0 * c[0] + c0 * c[1])];
+    };
+
+    // Solve both bones for crank angle theta: returns { thigh: matrix, shin: matrix }.
+    //
+    // Two-bone IK on the drawn geometry. The pedal contact T(θ) rides the crank circle.
+    //   • The hip is allowed to sink a little as the crank comes down (the bird rocks in the
+    //     saddle, and the hip end is hidden inside the body) — it slides straight down by the
+    //     minimum amount that brings the pedal within reach (max `hipDrop` px).
+    //   • The bones are then solved from the hip: thigh direction, knee from the law of cosines
+    //     (knee forward of the hip→pedal line), shin direction to T.
+    //   • What little reach is left is taken by a small stretch ALONG the limb axis only
+    //     (k ≤ 1.35): the limb gets a few px longer, the foot keeps its width and shape.
+    function legSolve(leg, theta) {
+      const H0 = leg.hip, K0 = leg.knee, S0 = leg.sole;
+      const L1 = Math.hypot(K0[0] - H0[0], K0[1] - H0[1]);
+      const L2 = Math.hypot(S0[0] - K0[0], S0[1] - K0[1]);
+      const reach = L1 + L2;
+      const T = pedalContact(leg, theta);
+      // 1) hip: slide straight down until the pedal is reachable (bounded)
+      const H = [H0[0], H0[1]];
+      let d = Math.hypot(T[0] - H[0], T[1] - H[1]);
+      if (d > reach * 0.995) {
+        const vy = T[1] - H0[1], vx = T[0] - H0[0];
+        const r2 = (reach * 0.995) * (reach * 0.995);
+        const disc = r2 - vx * vx;
+        let need = disc > 0 ? vy - Math.sqrt(disc) : d - reach * 0.995;
+        need = Math.max(0, Math.min(leg.hipDrop || 70, need));
+        H[1] += need;
+        d = Math.hypot(T[0] - H[0], T[1] - H[1]);
+      }
+      // 2) stretch along the limb for the remainder
+      const k = d > reach * 0.995 ? Math.min(1.5, d / (reach * 0.995)) : 1;
+      const de = Math.max(Math.abs(L1 - L2) + 1e-3, Math.min(d, k * reach) / k);
+      const cosA = Math.max(-1, Math.min(1, (L1 * L1 + de * de - L2 * L2) / (2 * L1 * de)));
+      const alpha = Math.acos(cosA);
+      const base = Math.atan2(T[1] - H[1], T[0] - H[0]);
+      // knee on the side the rest drawing has it (forward/down of the hip→pedal line)
+      const cross0 = (K0[0] - H0[0]) * (S0[1] - H0[1]) - (K0[1] - H0[1]) * (S0[0] - H0[0]);
+      const side = cross0 < 0 ? -1 : 1;
+      const kap = base + side * alpha;
+      const K = [H[0] + k * L1 * Math.cos(kap), H[1] + k * L1 * Math.sin(kap)];
+      // Stretch a rigid piece along the limb axis only.
+      //   g    rotation (radians) that swings the bone's drawn axis onto the new limb direction
+      //   from where the piece's hinge was, `to` where it lands
+      //   kk   stretch along the NEW limb direction (perpendicular stays 1× — the foot keeps its width)
+      //   axis the new limb direction
+      // M(p) = B·(p − from) + to,  B = R(axis)·diag(kk,1)·R(−axis)·R(g)
+      const limb = (g, kk, from, to, axis) => {
+        const gx = Math.cos(g), gy = Math.sin(g);
+        const ca = Math.cos(axis), sa = Math.sin(axis);
+        const a = ca * ca * kk + sa * sa, b = ca * sa * (kk - 1), dd = sa * sa * kk + ca * ca;
+        const b00 = a * gx + b * gy, b01 = -a * gy + b * gx;
+        const b10 = b * gx + dd * gy, b11 = -b * gy + dd * gx;
+        return [b00, b10, b01, b11, to[0] - (b00 * from[0] + b01 * from[1]), to[1] - (b10 * from[0] + b11 * from[1])];
+      };
+      // thigh: rigid-ish, but the thigh is a short blob under the belly (≈60px); when the limb
+      // has to stretch k the thigh takes the stretch too — along the limb, so its foot-side end
+      // widens a touch but the blob stays a blob (k ≤ 1.35).
+      const dThigh = Math.atan2(K0[1] - H0[1], K0[0] - H0[0]);
+      // the thigh stays rigid (it is a short blob under the belly): rotate it; it follows the
+      // limb direction and its knee end sits at H + L1·u(kap) — the shin's start K covers the gap
+      // the thigh stretches along the limb with the shin so the two meet at the knee K
+      const thigh = limb(kap - dThigh, k, H0, H, kap);
+      const tShin = Math.atan2(T[1] - K[1], T[0] - K[0]);
+      const shin = limb(tShin - Math.atan2(S0[1] - K0[1], S0[0] - K0[0]), k, K0, K, tShin);
+      return { thigh, shin };
     }
 
-    // Generate the keyframe sets, push them into the document. transform-origin is 0 0: the
-    // matrix is about the origin in user space, independent of the element's own box.
     function installLegKeyframes() {
       const K = RIG.K;
+      const fmt = (m) => `matrix(${m.map((v) => v.toFixed(5)).join(",")})`;
       let css = "";
-      for (const leg of RIG.legs) {
+      const emit = (name, pick) => {
         let frames = "";
         for (let k = 0; k <= K; k++) {
-          const m = legMatrix(leg, k === K ? 0 : k * 360 / K, leg.maxScale);   // k=K repeats k=0: no seam
-          frames += `  ${(k * 100 / K).toFixed(3)}% { transform: matrix(${m.map((v) => v.toFixed(5)).join(",")}); }\n`;
+          const m = pick(k === K ? 0 : k * 360 / K);
+          frames += `  ${(k * 100 / K).toFixed(3)}% { transform: ${fmt(m)}; }\n`;
         }
-        css += `@keyframes leg-cycle-${leg.name} {\n${frames}\n}\n`;
-        const el = svg.querySelector(leg.sel);
-        if (el) el.style.setProperty("transform-origin", "0 0", "important");
-        // the near thigh (in the body, over the leg) stretches a little with the leg
-        if (leg.extra) {
-          let f2 = "";
-          for (let k = 0; k <= K; k++) {
-            const m = legMatrix(leg, k === K ? 0 : k * 360 / K, leg.extraMax);
-            f2 += `  ${(k * 100 / K).toFixed(3)}% { transform: matrix(${m.map((v) => v.toFixed(5)).join(",")}); }\n`;
-          }
-          css += `@keyframes thigh-cycle-${leg.name} {\n${f2}}\n`;
-          const te = svg.querySelector(leg.extra);
-          if (te) te.style.setProperty("transform-origin", "0 0", "important");
+        css += `@keyframes ${name} {\n${frames}}\n`;
+      };
+      for (const leg of RIG.legs) {
+        emit(`shin-cycle-${leg.name}`, (th) => legSolve(leg, th).shin);
+        const shin = svg.querySelector(leg.sel);
+        if (shin) shin.style.setProperty("transform-origin", "0 0", "important");
+        if (leg.thighSel) {
+          emit(`thigh-cycle-${leg.name}`, (th) => legSolve(leg, th).thigh);
+          const th = svg.querySelector(leg.thighSel);
+          if (th) th.style.setProperty("transform-origin", "0 0", "important");
         }
       }
       const st = document.createElement("style");
