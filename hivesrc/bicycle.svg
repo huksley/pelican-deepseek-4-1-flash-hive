@@ -109,12 +109,10 @@
 <path d="M699.9 627.5A105.3 105.3 0 0 1 897.6 620.6" fill="none" stroke="#f4f7fa" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
 <circle cx="895.7" cy="619.4" r="3.4" fill="#57636f"/>
 <circle cx="895.7" cy="619.4" r="1.8" fill="#cfd6dd"/>
-<!-- fender stay: fork-blade eyelet (757,653.6) up to the fender r=104 at 66 deg, running inside the rim -->
-<path d="M757 653.6L841 763" fill="none" stroke="#57636f" stroke-width="3.4" stroke-linecap="round"/>
-<path d="M757 653.6L841 763" fill="none" stroke="#cfd6dd" stroke-width="1.7" stroke-linecap="round"/>
-<circle cx="841" cy="763" r="2.8" fill="#8a96a3" stroke="#57636f" stroke-width="0.9"/>
-<circle cx="841" cy="763" r="1.0" fill="#57636f"/>
-<circle cx="757" cy="653.4" r="2.3" fill="#cfd6dd" stroke="#57636f" stroke-width="0.8"/>
+<!-- fender stay: a slim strut from the fork crown bolt down to the fender's leading edge, hugging the tyre -->
+<path d="M712.4 616C716.6 602 723 589.6 731.6 579.4" fill="none" stroke="#57636f" stroke-width="3.0" stroke-linecap="round"/>
+<path d="M712.4 616C716.6 602 723 589.6 731.6 579.4" fill="none" stroke="#cfd6dd" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="731.6" cy="579.4" r="2.4" fill="#8a96a3" stroke="#57636f" stroke-width="0.8"/>
 </g>
 <g id="bike-fork">
 <!-- raked steel fork: crown lug at the head tube, gently curved blades to the axle, dropouts, steerer stub into the head tube -->
@@ -125,7 +123,6 @@
 <rect x="699" y="603" width="30" height="7.4" rx="3.4" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.4" transform="rotate(18 714 606.7)"/>
 <path d="M703 603.4L727 611.2" stroke="#f4f7fa" stroke-width="1.2" stroke-linecap="round" opacity="0.9" transform="rotate(18 714 606.7)"/>
 <path d="M713 612.5L716 620.5" stroke="#57636f" stroke-width="5.6" stroke-linecap="round" opacity="0.9"/>
-<path d="M715 618.5L772 656.5" stroke="#8a96a3" stroke-width="3.6" stroke-linecap="round" opacity="0.55"/>
 <circle cx="800" cy="660" r="5.2" fill="#8a96a3" stroke="#57636f" stroke-width="1.3"/>
 <circle cx="800" cy="660" r="2.4" fill="#cfd6dd"/>
 </g>
@@ -191,17 +188,17 @@
 <circle cx="575" cy="660" r="4.6" fill="#f4f7fa" stroke="#57636f" stroke-width="1.2"/>
 </g>
 <g id="bike-brake-front">
-<!-- brake caliper: centre-pull arms from the cable hanger under the crown out to the rim track, born from the crown bolt -->
-<path d="M712.6 612.5C709.4 596 726.4 583.4 746.4 579.2C757 577.2 767.4 576.6 771.4 577.6" fill="none" stroke="#57636f" stroke-width="3.2" stroke-linecap="round"/>
-<path d="M712.6 612.5C709.4 596 726.4 583.4 746.4 579.2C757 577.2 767.4 576.6 771.4 577.6" fill="none" stroke="#cfd6dd" stroke-width="1.6" stroke-linecap="round"/>
-<rect x="740.6" y="574.8" width="12.2" height="4.8" rx="1.4" fill="#26262c" transform="rotate(-14 746.7 577.2)"/>
-<rect x="764.6" y="572.8" width="12.2" height="4.8" rx="1.4" fill="#26262c" transform="rotate(-8 770.7 575.2)"/>
-<path d="M712.6 612.5C714.6 600.6 722 590.4 732.4 584.6" fill="none" stroke="#57636f" stroke-width="2.8" stroke-linecap="round"/>
-<path d="M712.6 612.5C714.6 600.6 722 590.4 732.4 584.6" fill="none" stroke="#8a96a3" stroke-width="1.3" stroke-linecap="round"/>
-<circle cx="712.6" cy="612.5" r="3.6" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.1"/>
-<circle cx="712.6" cy="612.5" r="1.2" fill="#57636f"/>
-<path d="M723.8 550.4C721.6 557 718.6 565 716.4 573" fill="none" stroke="#15151a" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="716.6" cy="572.4" r="1.9" fill="#cfd6dd" stroke="#57636f" stroke-width="0.8"/>
+<!-- brake caliper: two centre-pull arms from the hanger bolt under the crown out to the rim track, pads on the rim -->
+<path d="M716.6 572.6C716.4 588 724 600 736.6 606C752 613 768 612 780.4 606" fill="none" stroke="#57636f" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M716.6 572.6C716.4 588 724 600 736.6 606C752 613 768 612 780.4 606" fill="none" stroke="#cfd6dd" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M716.6 572.6C722 580 736.6 596.4 752.6 602.6C762 606 770 605.4 777 601.4" fill="none" stroke="#57636f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M716.6 572.6C722 580 736.6 596.4 752.6 602.6C762 606 770 605.4 777 601.4" fill="none" stroke="#8a96a3" stroke-width="1.2" stroke-linecap="round"/>
+<rect x="782.6" y="600.6" width="6.4" height="7.8" rx="1.4" fill="#26262c" transform="rotate(70 785.8 604.5)"/>
+<rect x="782.6" y="597.2" width="6.4" height="7.8" rx="1.4" fill="#26262c" transform="rotate(70 785.8 601.1)"/>
+<circle cx="716.6" cy="572.6" r="3.6" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.1"/>
+<circle cx="716.6" cy="572.6" r="1.3" fill="#57636f"/>
+<!-- barrel adjuster on the hanger -->
+<rect x="713.8" y="562.4" width="5.6" height="6.4" rx="1.2" fill="#cfd6dd" stroke="#57636f" stroke-width="0.8"/>
 </g>
 <g id="bike-saddle">
 <!-- saddle on its post head: top line at y=505 across the hammock, nose at x=560, back at x=450, rails and coil springs under it -->
@@ -273,12 +270,23 @@
 <circle cx="575" cy="660" r="1.6" fill="#57636f"/>
 </g>
 <g id="bike-bar">
-<!-- frame-side cockpit: quill (rises out of the headset, black spacer), threadless stem clamp at the grip anchor, and the sit-up bar sweeping up and back to the grip -->
-<path d="M701.5 568L714.5 548" stroke="#2a2a31" stroke-width="7.6" stroke-linecap="round"/>
-<path d="M701.5 568L714.5 548" stroke="#4b4b56" stroke-width="4.6" stroke-linecap="round"/>
-<path d="M702.9 567.5L715.9 547.5" stroke="#f4f7fa" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
-<path d="M714.5 548L720 533" stroke="#57636f" stroke-width="7.6" stroke-linecap="round"/>
-<path d="M714.5 548L720 533" stroke="url(#bike-chromeGrad)" stroke-width="5.0" stroke-linecap="round"/>
+<!-- frame-side cockpit: quill rises out of the headset (top of the head tube + headset cup at ~702,566),
+     a threaded look with a black spacer at the headset, then a tall chrome neck (the sit-up stem riser)
+     that bends forward into the stem clamp at (736,428) -->
+<path d="M701.6 569L706.4 556" stroke="#2a2a31" stroke-width="8.4" stroke-linecap="round"/>
+<path d="M701.6 569L706.4 556" stroke="#4b4b56" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M702.9 568.6L707.7 555.6" stroke="#f4f7fa" stroke-width="1.0" stroke-linecap="round" opacity="0.65"/>
+<!-- black spacer stack above the headset -->
+<g transform="rotate(-18.5 705.6 560)">
+  <rect x="699.6" y="557.6" width="12.4" height="4.6" rx="1.8" fill="#2a2a31" stroke="#17171c" stroke-width="0.8"/>
+</g>
+<!-- chrome quill / riser: from the spacer up to the stem clamp -->
+<path d="M706.4 556C707.4 546 708.6 534 711.4 522C713.4 514 717.6 506 722 498C726 490 729 478 732.4 466C734.4 458.6 735.6 450 736.2 440" fill="none" stroke="#57636f" stroke-width="8.0" stroke-linecap="round"/>
+<path d="M706.4 556C707.4 546 708.6 534 711.4 522C713.4 514 717.6 506 722 498C726 490 729 478 732.4 466C734.4 458.6 735.6 450 736.2 440" fill="none" stroke="url(#bike-chromeGrad)" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M704.6 553C705.6 544 706.9 534 709.4 523C711.4 515 715.4 507 719.6 499C723.4 491 726.9 480 730.2 468" fill="none" stroke="#f4f7fa" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+<!-- expander bolt on top of the quill -->
+<circle cx="708" cy="551.6" r="2.6" fill="#cfd6dd" stroke="#57636f" stroke-width="0.9"/>
+<path d="M707 551.4L709 551.8" stroke="#57636f" stroke-width="0.8"/>
 <!-- stem: a short clamp stack around (736,428), axis along the bar end (-20 deg) -->
 <g transform="rotate(-20 736 428)">
   <rect x="711" y="421.1" width="50" height="4.6" rx="2.2" fill="#8a96a3" stroke="#3d4650" stroke-width="0.9"/>
