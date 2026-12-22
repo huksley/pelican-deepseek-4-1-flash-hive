@@ -12,6 +12,7 @@ one page.
 npm start            # -> http://localhost:8080/  (or: node tools/serve.mjs 44913)
 npm run build        # regenerate index.html + pelican-on-a-bicycle.svg
 npm run check        # build + verify the contract ids
+npm test             # behavioural smoke test in headless Chrome (needs $CHROME)
 ```
 
 `index.html` is self-contained — double-click it from disk or serve it; either way works.
@@ -49,6 +50,7 @@ Everything is inline (SVG, CSS, JS); the only runtime files are `index.html` its
 | `tools/build.mjs` | stitches parts + shell + app into `index.html` and the static SVG; `--check` verifies ids |
 | `tools/serve.mjs` | tiny zero-dependency static server for `npm start` |
 | `tools/shot.sh` | headless-Chrome screenshot helper used for visual checks |
+| `tools/smoke.mjs` | behavioural smoke test: drives Ride / slider-0 / R / F (one beat) / Flap / Bell / fish catch in headless Chrome and asserts on the DOM |
 
 ## How it was made
 

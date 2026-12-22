@@ -600,7 +600,10 @@
       rideBtn.querySelector(".glyph").textContent = riding ? "❚❚" : "▶";
       rideBtn.querySelector(".label").textContent = riding ? "Pause" : "Ride";
     }
-    rideBtn.addEventListener("click", () => setRiding(!riding));
+    // If the app layer (src/app.js) is present it owns the controls; the bare shell keeps its own
+    // listeners only when no app layer is built in (the app layer's script id is app-js).
+    const standalone = document.documentElement.dataset.appLayer !== "1";   // app layer built in? it owns the controls
+    if (standalone) rideBtn.addEventListener("click", () => setRiding(!riding));
 
     /* ---------- speed: 0..3x -> --speed seconds per wheel revolution ---------- */
     function applySpeed() {
@@ -613,7 +616,7 @@
       // at 0x the ride is parked: pause so nothing crawls at the fallback cadence
       if (x < 0.05 && riding) setRiding(false);
     }
-    speed.addEventListener("input", applySpeed);
+    if (standalone) speed.addEventListener("input", applySpeed);
 
     /* ---------- reduced motion ---------- */
     reduce.addEventListener("change", () => { if (reduce.matches) setRiding(false); else setRiding(riding); });
@@ -673,7 +676,7 @@
       svg.classList.add("flapping");
       setTimeout(() => svg.classList.remove("flapping"), life(1.6));
     }
-    flapBtn.addEventListener("click", burst);
+    flapBtn.addEventListener("click", burst);   // the button itself always fires one burst
 
     /* ---------- the beak: pouch opens, a fish flops out ---------- */
     function mountFish() {
@@ -752,8 +755,8 @@
     saveLink.addEventListener("click", () => { refreshSave(); });   // also refresh just before download
     refreshSave();
 
-    /* ---------- keys: R ride, F flap ---------- */
-    addEventListener("keydown", (e) => {
+    /* ---------- keys: R ride, F flap (standalone shell only — the app layer owns the keys) ---------- */
+    if (standalone) addEventListener("keydown", (e) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
@@ -761,6 +764,21 @@
       if (k === "r") { setRiding(!riding); }
       else if (k === "f") { burst(); }
     });
+
+    /* ---------- the app layer's hook (src/app.js) ----------
+       One owner for the controls: when the app layer is present it drives riding / speed /
+       clock through this API; the shell's own listeners above are inert (`standalone` false). */
+    window.__pab = {
+      setRiding,
+      setSpeed(x) {
+        if (speed) speed.value = String(x);
+        applySpeed();
+      },
+      burst,
+      isRiding: () => riding,
+      reduce,
+      BASE_SECONDS,
+    };
 
     /* ---------- start ---- */
     applySpeed();

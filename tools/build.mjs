@@ -123,7 +123,10 @@ let html = shell.replace(/<!--\s*PART:(\w+)\s*-->/g, (whole, name) => {
 const appCss = await readFile(path.join(ROOT, "src", "app.css"), "utf8").catch(() => "");
 const appJs = await readFile(path.join(ROOT, "src", "app.js"), "utf8").catch(() => "");
 if (appCss) html = html.replace("<!--APP_CSS-->", () => `<style id="app-css">\n${appCss}</style>`);
-if (appJs) html = html.replace("<!--APP_JS-->", () => `<script id="app-js">\n${appJs}</script>`);
+if (appJs) {
+  html = html.replace("<!--APP_JS-->", () => `<script id="app-js">\n${appJs}</script>`);
+  html = html.replace("<html ", '<html data-app-layer="1" ', 1);
+}
 
 // The <template> holds a second copy of the illustration for the "Save SVG" link.
 // Namespace its ids so the live page keeps unique ids.

@@ -85,8 +85,16 @@
   80% { transform: scale(0.99, 0.97); }
 }
 
-/* the app's own lean wrapper must not fight the .riding / :root transforms */
-#app-lean { transition: none; }
+/* the lean: app.js writes --lean (degrees) on the svg root; the bike + rider tilt about the rear
+   tyre contact patch (400,760) — the horizon and the sea stay level. */
+#bicycle, #pelican {
+  transform-origin: 400px 760px;
+  transform: rotate(var(--lean, 0deg));
+  transition: transform 120ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  #bicycle, #pelican { transform: none; transition: none; }
+}
 
 /* ---- layout tweaks for the app ---- */
 body.is-riding .bar #ride .glyph { color: #fff; }

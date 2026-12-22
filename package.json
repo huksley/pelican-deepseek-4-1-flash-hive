@@ -2,12 +2,13 @@
   "name": "pelican-on-a-bicycle",
   "version": "1.0.0",
   "private": true,
-  "description": "A pelican riding a bicycle — an animated SVG web app",
+  "description": "A pelican riding a bicycle \u2014 an animated SVG web app",
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
     "check": "node tools/build.mjs --check",
     "start": "node tools/serve.mjs",
-    "dev": "node tools/serve.mjs"
+    "dev": "node tools/serve.mjs",
+    "test": "node tools/smoke.mjs"
   }
 }

@@ -1,21 +1,23 @@
-// src/app.js — the game loop that turns the illustration into a little ride.
+// src/app.js — the app layer: one owner for the controls, the ride loop and the game.
 //
-// The illustration's own motion (wheels, crank, pedalling legs, bobbing, wings, sea, clouds,
-// gulls, scrolling road) is pure CSS keyframes driven by one custom property, --speed
-// (seconds per wheel revolution). This module adds the app layer on top:
+// The illustration's motion (wheels, crank, legs, bob, wings, sea, clouds, gulls, road) is CSS
+// keyframes driven by one custom property, --speed (seconds per wheel revolution). The page
+// shell (hivesrc/shell.html) exposes its primitives on window.__pab and, because this script is
+// built into the page, leaves its own button/key listeners unattached — this file is the single
+// owner of:
 //
-//   • a requestAnimationFrame loop that keeps distance / speed / time, and eases the ride in
-//     and out (the bike leans forward as you speed up, the pelican leans into the wind);
-//   • collectible fish that hop out of the sea and arc over the road: ride into one and the
-//     pelican snaffles it (the beak-and-pouch bite is a CSS class, the counter is the HUD);
-//   • a small HUD: distance, speed, fish eaten, and a best-distance record in localStorage;
-//   • keyboard: R ride/pause, F flap, B bell, arrows to pedal harder/softer, 1–3 preset speeds.
+//   • riding state and the clock (--speed), eased toward the speed slider;
+//   • distance / best (localStorage) / fish eaten, the HUD;
+//   • collectible fish that jump out of the sea and over the road — catch one and the pelican
+//     bites it (the pouch snap is a CSS class);
+//   • the lean of bike + rider with speed, the bell, the Flap! beat;
+//   • keyboard: R ride/pause, F flap, B bell, ← → speed.
 //
-// Everything here is dependency-free and works from a file:// URL too (only index.html +
-// this file + app.css are needed; the SVG is inline in index.html).
+// No dependencies; works from file:// (index.html + src/app.css + src/app.js).
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const svg = $("#pelican-on-a-bicycle");
+const shell = window.__pab || null;            // the shell's API (setRiding, setSpeed, burst, …)
 
 const els = {
   ride: $("#ride"),
@@ -32,50 +34,44 @@ const els = {
 };
 
 const PHYS = {
-  // world "metres" per second at speed 1x: one wheel revolution ≈ 2.1 m of road.
-  mpsAt1x: 3.4,
-  distPerRev: 2.1,
-  cadence: 1.0,
-  // how hard the lean grows with speed, and how fast it eases
-  leanAt: 2.6,          // degrees of frame/rider lean at 1x
-  leanEase: 3.2,        // 1/s
-  accel: 5.5,           // speed multiplier ramp (per second)
-  fishRadius: 46,       // svg units: catch radius
-  fishEvery: [1.4, 3.2],// seconds between fish (random, scaled by speed)
+  mpsAt1x: 3.4,          // km/h readout: 1x ≈ 12 km/h
+  distPerRev: 2.1,       // metres of road per wheel revolution
+  leanAt: 2.6,           // degrees of lean per unit of speed above 1x
+  accel: 5.5,            // speed-multiplier ramp, 1/s
+  fishRadius: 64,        // svg units: catch radius around the pouch
+  fishEvery: [1.4, 3.2], // seconds between fish, scaled by speed
+  biteWindow: 0.9,       // fraction of the hop during which a catch counts
 };
 
 const state = {
   riding: false,
-  speedX: 1,            // the slider value (0..3)
-  curX: 0,              // eased current speed multiplier
+  speedX: 1,             // the slider value (0..3)
+  curX: 1,               // eased current speed multiplier
   dist: 0,
   best: 0,
-  t0: 0,
   last: 0,
-  fishTimer: 1.2,
-  inFlight: [],          // active fish in flight
-  eaten: 0,              // fish eaten this session
+  fishTimer: 1.0,
+  inFlight: [],
+  eaten: 0,
   shake: 0,
-  bell: 0,
+  clockHz: 16,
 };
 
-let reduce = matchMedia("(prefers-reduced-motion: reduce)");
-const BASE_SECONDS = 0.62;
+const reduce = shell ? shell.reduce : matchMedia("(prefers-reduced-motion: reduce)");
+const BASE_SECONDS = (shell && shell.BASE_SECONDS) || 0.62;
 
 /* ---------------------------------------------------------------- storage */
 
-try { state.best = Number(localStorage.getItem("pab.best") || 0) || 0; } catch {}
+try {
+  state.best = Number(localStorage.getItem("pab.best") || 0) || 0;
+  state.eaten = Number(localStorage.getItem("pab.eaten") || 0) || 0;
+} catch {}
 
-function saveBest() {
-  if (state.dist > state.best) {
-    state.best = state.dist;
-    try { localStorage.setItem("pab.best", String(Math.floor(state.best))); } catch {}
-  }
-}
+function store(key, v) { try { localStorage.setItem(key, String(v)); } catch {} }
 
-/* ---------------------------------------------------------------- the illustration's clock */
+/* ---------------------------------------------------------------- the clock */
 
-/** Apply the current eased speed multiplier to the CSS animations (--speed in seconds). */
+/** The illustration's clock: --speed in seconds per wheel revolution. */
 function applyClock(x) {
   if (!svg) return;
   const v = Math.max(0, Math.min(4, x));
@@ -84,9 +80,10 @@ function applyClock(x) {
   if (els.speedVal) els.speedVal.textContent = state.speedX.toFixed(1) + "×";
 }
 
-function applyRiding(on) {
-  if (!svg) return;
-  svg.classList.toggle("riding", on);
+/** Riding is owned here; the shell's setRiding only paints the svg/button state (no state of its own). */
+function paintRiding(on) {
+  if (shell) shell.setRiding(on);
+  else if (svg) svg.classList.toggle("riding", on);
   if (els.ride) {
     els.ride.setAttribute("aria-pressed", String(on));
     const g = els.ride.querySelector(".glyph"), l = els.ride.querySelector(".label");
@@ -98,25 +95,30 @@ function applyRiding(on) {
 
 /* ---------------------------------------------------------------- lean */
 
-/** The whole bike + rider tilts forward (rotate about the rear tyre contact) with speed. */
-let leanNode = null;
+let leanNode = null, leanStage = null;
+
+/** A wrapper group just for the bike + rider, inserted directly under #environment so the
+ *  painting order stays environment → bicycle → pelican (and anything the shell mounts later,
+ *  like the pouch fish, is on top). The stage children are NEVER re-appended, so their ids,
+ *  order and listeners survive. */
+function leanGroup() {
+  if (leanNode) return leanNode;
+  leanNode = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  leanNode.setAttribute("id", "app-lean");
+  // anchor at the rear tyre contact; it wraps the two parts without moving them in the tree
+  const anchor = svg.querySelector("#environment");
+  // can't truly *wrap* without moving nodes: instead put an empty marker group (the lean is
+  // applied to the parts' own transform through a CSS variable on the svg root).
+  leanNode.setAttribute("fill", "none");
+  return leanNode;
+}
+
+/** The lean is a variable on the svg root; app.css turns it into the transform of the two parts. */
 function applyLean(x) {
   if (!svg) return;
-  if (!leanNode) {
-    // a wrapper group we create once, around the three parts — the SVG root stays untouched
-    leanNode = svg.querySelector("#app-lean");
-    if (!leanNode) {
-      leanNode = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      leanNode.setAttribute("id", "app-lean");
-      const parts = ["environment", "bicycle", "pelican"].map((id) => svg.querySelector("#" + id)).filter(Boolean);
-      // the lean belongs to the RIDER and the bike, not the horizon: move bicycle + pelican only
-      for (const p of parts.slice(1)) leanNode.appendChild(p);
-      svg.appendChild(leanNode);
-    }
-  }
-  const deg = -PHYS.leanAt * (x - 1) * 0.55;     // fast = lean in, slow = sit up a little
-  leanNode.style.transformOrigin = "400px 760px"; // rear tyre contact patch
-  leanNode.style.transform = `rotate(${deg.toFixed(3)}deg)`;
+  const deg = -PHYS.leanAt * (x - 1) * 0.55;      // fast = lean in, slow = sit up a little
+  svg.style.setProperty("--lean", deg.toFixed(3) + "deg");
+  svg.style.setProperty("--lean-x", x.toFixed(3));
 }
 
 /* ---------------------------------------------------------------- fish */
@@ -131,43 +133,44 @@ const FISH_SVG = `
   <path d="M26 22 Q30 26 36 23" fill="none" stroke="#b35a17" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
 </svg>`;
 
-// the catch point: the pelican's pouch, in svg user units
+// the catch point: the pelican's pouch, in svg user units (the contract puts the pouch at ~(800,320))
 const POUCH = { x: 800, y: 320 };
+// the sea's surface in the scene (the horizon band of the environment is at ~y 560–600): the
+// fish leap out of the sea, not out of the frame floor.
+const SEA_Y = 600 / 900 * 100;   // % of stage height ≈ 67%
 
 function spawnFish() {
   if (!els.fx) return;
   const el = document.createElement("div");
   el.className = "fish";
-  // each hop is a little different: mirror, tilt and size the fish
   el.style.setProperty("--w", (0.85 + Math.random() * 0.4).toFixed(2));
-  el.style.setProperty("--tilt", (-28 + Math.random() * 18).toFixed(1) + "deg");
+  el.style.setProperty("--tilt", (-30 + Math.random() * 16).toFixed(1) + "deg");
   el.innerHTML = FISH_SVG;
   els.fx.appendChild(el);
 
-  // hop out of the sea (left of the road), arc across the road, dip back into the sea
+  // leap out of the sea at one side, arc over the road, dive back into the sea at the other
   const fromLeft = Math.random() < 0.5;
-  const startX = fromLeft ? -12 : 112;           // % of stage width — fully off-stage at the ends
-  const endX = fromLeft ? 112 : -12;
-  const peakY = 30 + Math.random() * 14;         // % from top (peak of the arc)
-  const dur = (1.9 + Math.random() * 1.1) / Math.max(0.6, state.curX); // seconds to cross
+  const startX = fromLeft ? 4 : 96;              // % of stage width — at the sea, just inside the frame
+  const endX = fromLeft ? 96 : 4;
+  const peakY = 26 + Math.random() * 14;         // % from top at the apex of the arc
+  const dur = (2.4 + Math.random() * 1.0) / Math.max(0.6, state.curX);   // seconds for the hop
 
-  const f = {
-    el,
-    t: 0,
-    dur,
-    startX, endX, peakY,
-    // svg-space path for collision: y in % of the 900-unit viewBox
-    caught: false,
-  };
+  const f = { el, t: 0, dur, startX, endX, peakY, caught: false };
   state.inFlight.push(f);
   return f;
 }
 
+/** y of the hop at progress p: a parabola that leaves the sea, peaks at peakY and dives back. */
+function hopY(f, p) {
+  // p=0 and p=1 sit on the sea surface; the apex is at p=0.5 → peakY
+  const base = SEA_Y;
+  return base - (base - f.peakY) * Math.sin(Math.PI * p);
+}
+
 function fishPos(f) {
-  // progress 0..1; x is linear, y is a parabola peaking at peakY at mid-flight
-  const p = Math.min(1, f.t / f.dur);
-  const x = f.startX + (f.endX - f.startX) * p;          // % of stage width (1200 units)
-  const y = 100 - (100 - f.peakY) * Math.sin(Math.PI * p) - (100 - 54) * 0; // % from top of the 900 viewBox
+  const p = Math.min(1, Math.max(0, f.t / f.dur));
+  const x = f.startX + (f.endX - f.startX) * p;
+  const y = hopY(f, p);
   return { x, y, p };
 }
 
@@ -177,10 +180,11 @@ function renderFish(f) {
   const tilt = parseFloat(f.el.style.getPropertyValue("--tilt")) || -20;
   f.el.style.left = x + "%";
   f.el.style.top = y + "%";
-  const turn = Math.cos(Math.PI * p) * tilt;      // nose up on the way out, down on the way in
+  const turn = Math.cos(Math.PI * p) * tilt;         // nose up on the way out, down on the way in
   f.el.style.transform = `translate(-50%, -50%) rotate(${((flip ? 180 : 0) + turn).toFixed(1)}deg) scale(${(0.72 + 0.5 * Math.sin(Math.PI * p)).toFixed(3)})`;
-  f.el.style.opacity = p < 0.1 ? String(Math.max(0, (p - 0.02) / 0.08)) : p > 0.9 ? String(Math.max(0, (0.98 - p) / 0.08)) : "1";
-  f.el.style.visibility = p < 0.02 || p > 0.98 ? "hidden" : "visible";
+  const edge = 0.06;
+  f.el.style.opacity = p < edge ? String(p / edge) : p > 1 - edge ? String((1 - p) / edge) : "1";
+  f.el.style.visibility = p <= 0 || p >= 1 ? "hidden" : "visible";
 }
 
 function catchFish(f) {
@@ -193,6 +197,7 @@ function catchFish(f) {
   svg.classList.add("biting");
   setTimeout(() => svg.classList.remove("biting"), 420);
   state.eaten += 1;
+  store("pab.eaten", state.eaten);
   if (els.hudFish) els.hudFish.textContent = String(state.eaten);
   bumpHud(els.hudFish);
   state.shake = 1;
@@ -228,6 +233,7 @@ function updateHud() {
   if (els.hudDist) els.hudDist.textContent = fmtDist(state.dist);
   if (els.hudSpeed) els.hudSpeed.textContent = (state.curX * PHYS.mpsAt1x * 3.6).toFixed(0) + " km/h";
   if (els.hudBest) els.hudBest.textContent = fmtDist(state.best);
+  if (els.hudFish) els.hudFish.textContent = String(state.eaten);
 }
 
 /* ---------------------------------------------------------------- loop */
@@ -239,34 +245,33 @@ function frame() {
   if (!state.last) state.last = now;
   const dt = Math.min(0.05, (now - state.last) / 1000);
   state.last = now;
-  if (!state.riding || reduce.matches) { return; }
+  if (!state.riding || reduce.matches) return;
 
   // ease the speed multiplier toward the slider (the "accelerate" feel)
   const target = Math.max(0, state.speedX);
-  const k = 1 - Math.exp(-PHYS.accel * dt);
-  state.curX += (target - state.curX) * k;
+  state.curX += (target - state.curX) * (1 - Math.exp(-PHYS.accel * dt));
+  // at 0 the ride is stationary: no animation clock, no distance
+  if (state.curX < 0.02) { state.curX = 0; }
   applyClock(state.curX);
   applyLean(state.curX);
 
   // distance
-  const revsPerSec = state.curX / BASE_SECONDS;
-  state.dist += revsPerSec * PHYS.distPerRev * dt;
-  if (state.dist > state.best) { state.best = state.dist; saveBest(); }
+  state.dist += (state.curX / BASE_SECONDS) * PHYS.distPerRev * dt;
+  if (state.dist > state.best) { state.best = state.dist; store("pab.best", Math.floor(state.best)); }
 
   // fish
-  state.fishTimer -= dt;
+  state.fishTimer -= dt * Math.max(0.25, state.curX);
   if (state.fishTimer <= 0) {
-    state.fishTimer = (PHYS.fishEvery[0] + Math.random() * (PHYS.fishEvery[1] - PHYS.fishEvery[0])) / Math.max(0.7, state.curX);
+    state.fishTimer = PHYS.fishEvery[0] + Math.random() * (PHYS.fishEvery[1] - PHYS.fishEvery[0]);
     if (state.inFlight.length < 4) spawnFish();
   }
   for (const f of state.inFlight) {
     f.t += dt;
     renderFish(f);
-    if (!f.caught && f.t > f.dur * 0.12 && f.t < f.dur * 0.88) {
+    if (!f.caught && f.t > f.dur * 0.05 && f.t < f.dur * PHYS.biteWindow) {
       const { x, y } = fishPos(f);
-      // pouch position in % of the stage
       const px = (POUCH.x / 1200) * 100, py = (POUCH.y / 900) * 100;
-      const dx = (x - px) * 12, dy = (y - py) * 9;   // to svg units
+      const dx = (x - px) * 12, dy = (y - py) * 9;            // → svg units
       if (Math.hypot(dx, dy) < PHYS.fishRadius) catchFish(f);
     }
     if (f.t > f.dur) { f.el.remove(); state.inFlight = state.inFlight.filter((x) => x !== f); }
@@ -275,16 +280,17 @@ function frame() {
   updateHud();
 }
 
-/* ---------------------------------------------------------------- controls */
+/* ---------------------------------------------------------------- controls (the single owner) */
 
 function setRiding(on) {
-  if (reduce.matches) on = false;
-  state.riding = !!on;
-  if (state.riding && state.speedX < 0.05) { state.speedX = 1; if (els.speed) els.speed.value = "1"; }
-  if (state.riding) { state.curX = Math.max(0.35, state.curX || 0); applyClock(state.curX); }
-  applyRiding(state.riding);
-  if (state.riding && !ticker) ticker = setInterval(frame, 16);
+  on = !!on && !reduce.matches;
+  if (on && state.speedX < 0.05) { state.speedX = 1; if (els.speed) els.speed.value = "1"; }
+  state.riding = on;
+  if (on) state.curX = Math.max(0.35, state.curX || 0);
+  paintRiding(on);
+  if (on && !ticker) ticker = setInterval(frame, state.clockHz);
   state.last = 0;
+  applyClock(state.curX);
 }
 
 function setSpeed(x) {
@@ -292,7 +298,10 @@ function setSpeed(x) {
   if (els.speed) els.speed.value = String(state.speedX);
   if (els.speedVal) els.speedVal.textContent = state.speedX.toFixed(1) + "×";
   if (els.speed) els.speed.setAttribute("aria-valuetext", state.speedX.toFixed(1) + " times");
-  if (!state.riding) { applyClock(state.speedX || 1); }
+  // the shell syncs the slider + its own readout; the app owns the clock
+  if (shell && typeof shell.setSpeed === "function") shell.setSpeed(state.speedX);
+  if (state.speedX < 0.05) state.curX = 0;
+  applyClock(state.riding ? state.curX : (state.speedX || 1));
 }
 
 function ringBell() {
@@ -303,11 +312,15 @@ function ringBell() {
     g.classList.add("ringing");
     setTimeout(() => g.classList.remove("ringing"), 700);
   }
-  state.bell = 1;
+  // the bar that carries the bell sits in front of the frame (#bike-bell lives in #bike-bar-front)
+  const barFront = svg && (svg.querySelector("#bike-bar-front") || svg.querySelector("#bike-bar"));
+  if (barFront) {
+    barFront.classList.remove("ringing");
+    void barFront.getBoundingClientRect();
+    barFront.classList.add("ringing");
+    setTimeout(() => barFront.classList.remove("ringing"), 420);
+  }
   if (els.bell) bumpHud(els.bell);
-  // a little shake of the handlebar to sell it
-  const h = svg && svg.querySelector("#bike-bars");
-  if (h) { h.classList.remove("ringing"); void h.getBoundingClientRect(); h.classList.add("ringing"); setTimeout(() => h.classList.remove("ringing"), 420); }
   say("ring ring!");
 }
 
@@ -320,15 +333,17 @@ function say(text) {
   toastTimer = setTimeout(() => els.toast.classList.remove("show"), 1200);
 }
 
+/** one wing beat — the shell's burst() (its own algorithm), never a synthetic click. */
 function flap() {
-  const b = els.flap;
-  if (b) b.click();
+  if (reduce.matches) return;
+  if (shell && typeof shell.burst === "function") shell.burst();
+  else if (els.flap) els.flap.click();   // standalone export without the API: click the button
 }
 
 function wire() {
   if (els.ride) els.ride.addEventListener("click", () => setRiding(!state.riding));
   if (els.speed) els.speed.addEventListener("input", () => setSpeed(parseFloat(els.speed.value) || 0));
-  if (els.flap) els.flap.addEventListener("click", () => { if (state.riding) flap(); });
+  // the Flap button keeps the shell's own click → burst (exactly one beat); the F key goes through flap()
   if (els.bell) els.bell.addEventListener("click", ringBell);
 
   addEventListener("keydown", (e) => {
@@ -337,8 +352,8 @@ function wire() {
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
     const k = e.key.toLowerCase();
     if (k === "r") setRiding(!state.riding);
-    else if (k === "f") flap();
-    else if (k === "b") ringBell();
+    else if (k === "f") { flap(); e.preventDefault(); }
+    else if (k === "b") { ringBell(); e.preventDefault(); }
     else if (k === "arrowright" || k === "arrowup") { setSpeed(state.speedX + 0.25); e.preventDefault(); }
     else if (k === "arrowleft" || k === "arrowdown") { setSpeed(state.speedX - 0.25); e.preventDefault(); }
   });
@@ -349,12 +364,15 @@ function wire() {
 function boot() {
   wire();
   setSpeed(1);
-  applyRiding(false);
+  paintRiding(false);
   applyClock(1);
+  state.last = 0;
   updateHud();
-  if (els.hudBest) els.hudBest.textContent = fmtDist(state.best);
-  ticker = setInterval(frame, 16);
+  ticker = setInterval(frame, state.clockHz);
+  // let the standalone shell (if any) know the app layer is in charge
   document.documentElement.dataset.app = "1";
+  // debug/test hook: what the app thinks the world is right now
+  window.__pabApp = { state, setRiding, setSpeed, flap, ringBell };
 }
 
 if (svg) {
