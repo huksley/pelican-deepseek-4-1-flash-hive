@@ -1,0 +1,44 @@
+<!-- PLACEHOLDER pelican part (owner: pelican bee). Grey geometry at contract anchors. --><g id="pelican" data-part="pelican">
+  <!-- everything that bobs on the saddle -->
+  <g id="pel-bob">
+    <!-- body ellipsoid centre (500,440), 300 long, 170 tall; tail at (340,410), chest (640,400) -->
+    <ellipse cx="500" cy="440" rx="150" ry="85" fill="#b9b9c0"/>
+    <!-- tail fan -->
+    <path d="M355 415 L305 392 L322 415 L302 438 Z" fill="#9d9da5"/>
+    <!-- neck S-curve chest (630,380) -> head centre (720,250) -->
+    <path d="M630 380 C668 372 652 300 700 268" fill="none" stroke="#c4c4cb" stroke-width="58" stroke-linecap="round"/>
+    <!-- head group pivots at neck top -->
+    <g id="pel-head">
+      <circle cx="720" cy="250" r="45" fill="#d2d2d8"/>
+      <!-- beak from (755,255) to tip (905,300) -->
+      <path d="M755 243 L905 300 L760 268 Z" fill="#a8a8b0"/>
+      <!-- gular pouch hanging to y=350 at x~820 -->
+      <path d="M760 268 Q822 372 893 302 L760 268 Z" fill="#bfbfc6"/>
+      <!-- eye at (735,240) -->
+      <g id="pel-eye">
+        <circle cx="735" cy="240" r="10" fill="#ffffff"/>
+        <circle cx="736" cy="240" r="6" fill="#111111"/>
+      </g>
+    </g>
+    <!-- near-side wing: folded back to (400,430), leading edge to grip (735,425), pivots at shoulder (560,390) -->
+    <g id="pel-wing">
+      <path d="M560 390 C610 392 690 402 735 425 C668 440 540 470 400 430 C470 426 520 412 560 390 Z" fill="#8d8d96"/>
+      <path d="M470 440 L400 470 L420 436 Z" fill="#6f6f78"/>
+    </g>
+    <!-- legs: thighs belly (530,500) -> knee (600,560) -> ankle -> foot on pedal -->
+    <g id="pel-leg-near">
+      <path d="M530 500 L600 560 L574 582" fill="none" stroke="#9a9aa2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M556 578 L604 578 L590 598 L546 596 Z" fill="#8a8a92"/>
+    </g>
+    <g id="pel-leg-far" opacity="0.65">
+      <path d="M545 505 L615 570 L590 650 L582 730" fill="none" stroke="#7f7f88" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M560 726 L612 726 L598 744 L552 742 Z" fill="#6f6f78"/>
+    </g>
+  </g>
+  <!-- anchor ticks for contract checking -->
+  <g fill="#ffffff" opacity="0.5">
+    <circle cx="500" cy="440" r="3"/><circle cx="720" cy="250" r="3"/><circle cx="735" cy="240" r="2"/>
+    <circle cx="505" cy="505" r="3"/><circle cx="735" cy="425" r="3"/><circle cx="575" cy="660" r="3"/>
+    <circle cx="571" cy="586" r="3"/><circle cx="905" cy="300" r="3"/>
+  </g>
+</g>

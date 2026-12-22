@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="pelican-on-a-bicycle" viewBox="0 0 1200 900" width="1200" height="900" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="pab-title pab-desc">
+<title id="pab-title">A pelican riding a bicycle</title>
+<desc id="pab-desc">A brown pelican pedals a red bicycle along a late-afternoon seaside road.</desc>
+<g id="environment" data-part="environment">
+  
+  <rect x="0" y="0" width="1200" height="760" fill="#8e8e93" opacity="0.35"/>
+  
+  <g id="env-sun"><circle cx="930" cy="300" r="70" fill="#b8b8bd" opacity="0.8"/></g>
+  
+  <g id="env-clouds" fill="#c9c9ce" opacity="0.75">
+    <ellipse cx="240" cy="170" rx="70" ry="20"/>
+    <ellipse cx="640" cy="120" rx="52" ry="15"/>
+  </g>
+  
+  <g id="env-gulls" fill="none" stroke="#d5d5da" stroke-width="3" stroke-linecap="round">
+    <path d="M300 260 q14 -10 28 0 q14 -10 28 0"/>
+    <path d="M470 210 q10 -7 20 0 q10 -7 20 0"/>
+  </g>
+  
+  <rect x="0" y="560" width="1200" height="130" fill="#8a8a90" opacity="0.55"/>
+  
+  <rect x="0" y="760" width="1200" height="140" fill="#6e6e75"/>
+  
+  <g id="env-scroll">
+    <desc>scrolls left</desc>
+    <g fill="#a9a9b0">
+      <rect x="40" y="822" width="96" height="10" rx="5"/>
+      <rect x="340" y="822" width="96" height="10" rx="5"/>
+      <rect x="640" y="822" width="96" height="10" rx="5"/>
+      <rect x="940" y="822" width="96" height="10" rx="5"/>
+      <rect x="1240" y="822" width="96" height="10" rx="5"/>
+    </g>
+    <rect x="0" y="868" width="2400" height="32" fill="#5c5c63"/>
+  </g>
+  
+  <g stroke="#ffffff" stroke-width="1" opacity="0.25" fill="none">
+    <line x1="0" y1="760" x2="1200" y2="760" stroke-dasharray="6 8"/>
+  </g>
+</g>
+<g id="bicycle" data-part="bicycle" fill="none" stroke="#9a9aa2" stroke-width="4" stroke-linecap="round">
+  
+  <path d="M575 660 L505 505 M505 505 L735 425 M575 660 L735 425 M400 660 L575 660 M400 660 L505 505 M800 660 L753 437"/>
+  
+  <path d="M450 505 L560 505" stroke="#7c7c84" stroke-width="10"/>
+  
+  <path d="M725 425 L747 423" stroke="#7c7c84" stroke-width="12"/>
+  
+  <g id="bike-wheels">
+    <circle cx="400" cy="660" r="96" stroke="#6f6f77" stroke-width="8"/>
+    <path d="M400 564 L400 756 M304 660 L496 660" stroke="#bcbcc4" stroke-width="3"/>
+    <circle cx="800" cy="660" r="96" stroke="#6f6f77" stroke-width="8"/>
+    <path d="M800 564 L800 756 M704 660 L896 660" stroke="#bcbcc4" stroke-width="3"/>
+  </g>
+  
+  <g id="bike-crank">
+    <circle cx="575" cy="660" r="34" stroke="#8a8a92" stroke-width="3"/>
+    
+    <path d="M575 660 L580 734" stroke="#6f6f77" stroke-width="6"/>
+    <rect x="557" y="726" width="46" height="10" rx="4" fill="#77777f" stroke="none"/>
+    
+    <path d="M575 660 L571 586" stroke="#b4b4bc" stroke-width="7"/>
+    <rect x="548" y="580" width="46" height="10" rx="4" fill="#b4b4bc" stroke="none"/>
+    <circle cx="575" cy="660" r="7" fill="#c8c8d0" stroke="none"/>
+  </g>
+  
+  <g id="bike-chain">
+    <path d="M400 626 L575 626" stroke="#9aa3ab" stroke-width="3" stroke-dasharray="8 6"/>
+    <path d="M400 694 L575 694" stroke="#9aa3ab" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+</g>
+<g id="pelican" data-part="pelican">
+  
+  <g id="pel-bob">
+    
+    <ellipse cx="500" cy="440" rx="150" ry="85" fill="#b9b9c0"/>
+    
+    <path d="M355 415 L305 392 L322 415 L302 438 Z" fill="#9d9da5"/>
+    
+    <path d="M630 380 C668 372 652 300 700 268" fill="none" stroke="#c4c4cb" stroke-width="58" stroke-linecap="round"/>
+    
+    <g id="pel-head">
+      <circle cx="720" cy="250" r="45" fill="#d2d2d8"/>
+      
+      <path d="M755 243 L905 300 L760 268 Z" fill="#a8a8b0"/>
+      
+      <path d="M760 268 Q822 372 893 302 L760 268 Z" fill="#bfbfc6"/>
+      
+      <g id="pel-eye">
+        <circle cx="735" cy="240" r="10" fill="#ffffff"/>
+        <circle cx="736" cy="240" r="6" fill="#111111"/>
+      </g>
+    </g>
+    
+    <g id="pel-wing">
+      <path d="M560 390 C610 392 690 402 735 425 C668 440 540 470 400 430 C470 426 520 412 560 390 Z" fill="#8d8d96"/>
+      <path d="M470 440 L400 470 L420 436 Z" fill="#6f6f78"/>
+    </g>
+    
+    <g id="pel-leg-near">
+      <path d="M530 500 L600 560 L574 582" fill="none" stroke="#9a9aa2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M556 578 L604 578 L590 598 L546 596 Z" fill="#8a8a92"/>
+    </g>
+    <g id="pel-leg-far" opacity="0.65">
+      <path d="M545 505 L615 570 L590 650 L582 730" fill="none" stroke="#7f7f88" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M560 726 L612 726 L598 744 L552 742 Z" fill="#6f6f78"/>
+    </g>
+  </g>
+  
+  <g fill="#ffffff" opacity="0.5">
+    <circle cx="500" cy="440" r="3"/><circle cx="720" cy="250" r="3"/><circle cx="735" cy="240" r="2"/>
+    <circle cx="505" cy="505" r="3"/><circle cx="735" cy="425" r="3"/><circle cx="575" cy="660" r="3"/>
+    <circle cx="571" cy="586" r="3"/><circle cx="905" cy="300" r="3"/>
+  </g>
+</g>
+</svg>
