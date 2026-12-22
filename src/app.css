@@ -1,0 +1,104 @@
+/* src/app.css — the app layer: HUD, fish, bell/bite feedback. Loaded after the inline shell CSS. */
+
+/* ---- HUD over the stage ---- */
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  padding: clamp(10px, 1.6vw, 18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font: 600 13px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.02em;
+  color: #fff8ea;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), 0 0 14px rgba(30, 18, 8, 0.45);
+}
+.hud .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.hud .stat { display: flex; flex-direction: column; gap: 2px; }
+.hud .stat .k {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  opacity: 0.72;
+}
+.hud .stat .v { font-size: clamp(16px, 1.7vw, 22px); font-variant-numeric: tabular-nums; }
+.hud .right { text-align: right; }
+.hud .pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 10px; border-radius: 999px;
+  background: rgba(20, 14, 10, 0.5); border: 1px solid rgba(255, 226, 180, 0.18);
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9;
+}
+.hud .fishcount { display: inline-flex; align-items: center; gap: 6px; font-size: clamp(16px, 1.7vw, 22px); font-variant-numeric: tabular-nums; }
+.hud .fishcount svg { width: 2.1em; height: auto; aspect-ratio: 64 / 36; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+.bump { animation: hud-bump 320ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes hud-bump { 0% { transform: scale(1); } 35% { transform: scale(1.28); } 100% { transform: scale(1); } }
+
+/* ---- the fish that hop out of the sea ---- */
+#fx-layer .fish {
+  position: absolute;
+  width: clamp(40px, 5.4vw, 64px);
+  width: calc(clamp(40px, 5.4vw, 64px) * var(--w, 1));
+  height: auto;
+  transform: translate(-50%, -50%);
+  will-change: transform, left, top;
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+#fx-layer .fish svg { display: block; width: 100%; height: auto; }
+#fx-layer .fish.caught { z-index: 3; }
+
+/* ---- the toast under the stage ---- */
+#toast {
+  position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 8px);
+  padding: 6px 14px; border-radius: 999px;
+  background: rgba(20, 14, 10, 0.78); border: 1px solid rgba(255, 226, 180, 0.2);
+  color: #fff3da; font: 600 12px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.06em;
+  opacity: 0; transition: opacity 220ms, transform 220ms;
+  pointer-events: none; z-index: 4;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- app feedback on the illustration ---- */
+/* the bell rings: the bell dome wobbles on its bracket */
+#bike-bell.ringing { transform-origin: 787px 458px; animation: bell-ring 680ms ease-out; }
+@keyframes bell-ring {
+  0% { transform: rotate(0deg); } 12% { transform: rotate(16deg); } 26% { transform: rotate(-13deg); }
+  42% { transform: rotate(10deg); } 58% { transform: rotate(-7deg); } 74% { transform: rotate(4deg); } 100% { transform: rotate(0deg); }
+}
+/* the handlebar knocks a little when you ring */
+#bike-bar.ringing { transform-origin: 720px 430px; animation: bar-knock 420ms ease-out; }
+@keyframes bar-knock { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-1.1deg); } 65% { transform: rotate(0.7deg); } }
+
+/* the bite: the head dips toward the pouch and the pouch jiggles */
+#pelican-on-a-bicycle.biting #pel-head { animation: bite-head 400ms cubic-bezier(0.3, 0.9, 0.4, 1) 1 !important; }
+#pelican-on-a-bicycle.biting #pel-pouch { animation: bite-pouch 400ms cubic-bezier(0.3, 0.9, 0.4, 1) 1; transform-origin: 800px 290px; }
+@keyframes bite-head {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(4.5deg) translate(0px, 2px); }
+  60% { transform: rotate(-15deg) translate(-3px, -2px); }
+}
+@keyframes bite-pouch {
+  0%, 100% { transform: scale(1, 1); }
+  35% { transform: scale(0.985, 0.92) translate(0, 2px); }
+  60% { transform: scale(1.03, 1.1) translate(0, -3px); }
+  80% { transform: scale(0.99, 0.97); }
+}
+
+/* the app's own lean wrapper must not fight the .riding / :root transforms */
+#app-lean { transition: none; }
+
+/* ---- layout tweaks for the app ---- */
+body.is-riding .bar #ride .glyph { color: #fff; }
+.bar #bell .glyph { font-size: 14px; }
+.hud .keys { font-size: 10px; letter-spacing: 0.1em; opacity: 0.55; text-transform: uppercase; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hud *, #fx-layer .fish { animation: none !important; }
+  #bike-bell.ringing, #bike-bar.ringing, #pelican-on-a-bicycle.biting #pel-head, #pelican-on-a-bicycle.biting #pel-pouch { animation: none !important; }
+}
+
+@media (max-width: 720px) {
+  .hud { padding: 10px; }
+  .hud .right { display: none; }
+}

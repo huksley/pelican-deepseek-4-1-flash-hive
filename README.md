@@ -1,48 +1,58 @@
-# A pelican riding a bicycle
+# A pelican riding a bicycle — the animated web app
 
-A hand-built vector illustration of an American white pelican pedalling a vintage
-red bicycle along a golden-hour coast road — the one prompt every LLM is judged on,
-taken as far as it can go.
+A hand-built vector illustration of an American white pelican pedalling a vintage red bicycle
+along a golden-hour coast road, as a small interactive web app: no frameworks, no dependencies,
+one page.
 
 ![pelican on a bicycle](pelican-on-a-bicycle.svg)
 
-## What's here
+## Run it
+
+```sh
+npm start            # -> http://localhost:8080/  (or: node tools/serve.mjs 44913)
+npm run build        # regenerate index.html + pelican-on-a-bicycle.svg
+npm run check        # build + verify the contract ids
+```
+
+`index.html` is self-contained — double-click it from disk or serve it; either way works.
+Everything is inline (SVG, CSS, JS); the only runtime files are `index.html` itself.
+
+## What it does
+
+- **Ride / Pause** (`R`) — the pelican pedals: wheels spin, the crank turns, the legs follow
+  the pedals (two-bone IK re-solved every crank angle, soles flat on the platforms), the body
+  bobs, the wing breathes, the sea shimmers, clouds drift, gulls glide, road + verge scroll.
+- **Speed** — the slider (or ← →) 0–3×; the bike eases in and leans into the wind as it speeds up.
+- **HUD** (over the scene): distance · best (saved in `localStorage`) · speed in km/h · fish eaten.
+- **Fish** — they hop out of the sea and arc across the road; ride into one and the pelican
+  snaps it out of the air (the beak-and-pouch bite, the fish streaks into the pouch, the count bumps).
+- **Flap!** (`F`) — one full wing beat: the folded wing swaps for an extended wing layer that
+  lifts and beats, with a burst of feathers and spray.
+- **Bell** (`B`) — the cockpit bell rings and wobbles, the bar knocks, a toast says so.
+- **Click the beak** — the pouch opens and a fish flops out (the original easter egg).
+- **Save SVG** — downloads the static vector file (`pelican-on-a-bicycle.svg`).
+- `prefers-reduced-motion` stops everything; the page stays readable.
+
+## Files
 
 | file | what it is |
 |---|---|
-| `index.html` | the interactive scene: animated ride (wheels, crank, legs, bobbing, wing, sea shimmer, clouds, gulls, scrolling road), speed slider, pause, **Flap!** (a real extended-wing beat + feather burst), click the **beak** for a fish, Save SVG |
-| `pelican-on-a-bicycle.svg` | the same illustration as one static standalone SVG (1200×900, no script) |
-| `hivesrc/pelican.svg` | the bird: S-curve neck, gular pouch, folded wing with dark primaries, hand gripping the bar, webbed feet on the pedals, plus a hidden extended-wing layer for the Flap beat |
-| `hivesrc/bicycle.svg` | the bike: diamond frame, chrome lugs, 32-spoke wheels, drivetrain, spring saddle, basket, cables |
-| `hivesrc/environment.svg` | sky gradient, sun, shimmering sea, headland with lighthouse, road, scrolling verge and tufts |
-| `hivesrc/shell.html` | page shell, all CSS keyframes, controls, fish gag |
-| `tools/build.mjs` | stitches the parts into `index.html` + `pelican-on-a-bicycle.svg`; `--check` verifies contract ids and duplicates |
-| `tools/shot.sh` | headless-Chrome screenshot helper used for visual checks |
+| `index.html` | the built app (generated — do not edit by hand) |
+| `pelican-on-a-bicycle.svg` | the illustration as one static standalone SVG (1200×900, no script) |
+| `src/app.js` | the app layer: game loop, lean, fish, HUD, bell/bite feedback, keyboard |
+| `src/app.css` | the app layer's styles (HUD, fish, feedback animations) |
+| `hivesrc/shell.html` | page shell, all illustration CSS keyframes, leg solver, controls, fish gag |
+| `hivesrc/pelican.svg` | the bird (S-curve neck, gular pouch, folded wing, hand on the bar, webbed feet, hidden extended-wing layer) |
+| `hivesrc/bicycle.svg` | the bike (diamond frame, chrome lugs, 32-spoke wheels, drivetrain, spring saddle, basket, cables, bell) |
+| `hivesrc/environment.svg` | sky, sun, sea, headland + lighthouse, road, scrolling verge |
 | `hivesrc/CONTRACT.md` | the geometry/palette contract every part is built against |
-
-## Build
-
-```sh
-node tools/build.mjs      # regenerate index.html and pelican-on-a-bicycle.svg
-node tools/build.mjs --check
-```
-
-Open `index.html` in a browser (double-click; no server needed). Everything is inline,
-no external assets, no JS dependencies.
-
-## Interaction
-
-- **Ride / Pause** (or `R`) toggles the CSS animations. Speed slider scales every
-  animation duration through a single `--speed` custom property (0× parks the bike).
-- **Flap!** (or `F`) — the folded wing is swapped for an extended wing layer that beats
-  about the shoulder, with a burst of feathers.
-- **Click the beak** — the pouch opens and a fish flops out and back.
-- **Save SVG** — downloads the static vector file.
-- `prefers-reduced-motion` stops everything.
+| `tools/build.mjs` | stitches parts + shell + app into `index.html` and the static SVG; `--check` verifies ids |
+| `tools/serve.mjs` | tiny zero-dependency static server for `npm start` |
+| `tools/shot.sh` | headless-Chrome screenshot helper used for visual checks |
 
 ## How it was made
 
-Queen + bees: a fixed contract of coordinates (`CONTRACT.md`) let four agents draw the
-pelican, the bicycle, the environment and the page shell independently; the queen
-merged them, rebuilt the Flap beat as a two-layer wing, made the road scroll seamless,
-and made the legs and the crank keep time.
+Queen + bees: a fixed contract of coordinates (`hivesrc/CONTRACT.md`) let four agents draw the
+pelican, the bicycle, the environment and the page shell independently; the queen merged them,
+rebuilt the Flap beat as a two-layer wing, made the road scroll seamless, built the telescoping
+leg rig, then added the app layer (`src/`) on top.

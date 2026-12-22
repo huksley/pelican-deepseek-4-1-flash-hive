@@ -400,6 +400,7 @@
     .bar .sep { display: none; }
   }
 </style>
+<!--APP_CSS-->
 </head>
 <body>
   <header class="head">
@@ -412,12 +413,24 @@
     <!-- the fish is created by the shell and inserted into the illustration svg (it is a <g>:
          without an <svg> ancestor the browser has nothing to render) -->
     <div id="fx-layer" aria-hidden="true"></div>
+    <div class="hud" id="hud">
+      <div class="row">
+        <div class="stat"><span class="k">Distance</span><span class="v" id="hud-dist">0 m</span></div>
+        <div class="stat right"><span class="k">Best</span><span class="v" id="hud-best">0 m</span></div>
+      </div>
+      <div class="row">
+        <div class="stat"><span class="k">Speed</span><span class="v" id="hud-speed">0 km/h</span></div>
+        <div class="fishcount" title="Fish eaten"><svg viewBox="0 0 64 36" aria-hidden="true"><path d="M6 18 C16 6 36 6 48 18 C36 30 16 30 6 18 Z" fill="#f6a623" stroke="#a8451a" stroke-width="2.4" stroke-linejoin="round"/><path d="M48 18 L60 10 L57 18 L60 26 Z" fill="#e8772e" stroke="#a8451a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="17" cy="15" r="2.6" fill="#1b1b1f"/></svg><b id="hud-fish">0</b></div>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
     <span class="sr" id="announce" aria-live="polite"></span>
   </main>
 
   <footer class="bar" role="toolbar" aria-label="Animation controls">
     <button id="ride" type="button" aria-pressed="false" title="Toggle the ride (R)"><span class="glyph">▶</span><span class="label">Ride</span></button>
     <button id="flap" type="button" title="Flap the wing (F)"><span class="glyph">🪶</span><span class="label">Flap!</span></button>
+    <button id="bell" type="button" title="Ring the bell (B)"><span class="glyph">🔔</span><span class="label">Bell</span></button>
     <span class="sep" aria-hidden="true"></span>
     <label class="speed" for="speed">
       <span>Speed</span>
@@ -427,6 +440,8 @@
     <span class="sep" aria-hidden="true"></span>
     <a class="btn" id="save" href="#" download="pelican-on-a-bicycle.svg" title="Download the static SVG"><span class="glyph">⤓</span><span class="label">Save SVG</span></a>
   </footer>
+
+  <p class="keys" style="margin:2px 0 0;text-align:center">Ride R · Flap F · Bell B · ← → speed</p>
 
   <!-- the static artwork, kept verbatim for the Save-SVG link (ids namespaced by tools/build.mjs) -->
   <template id="pab-static"><!--PART:svg--></template>
@@ -449,44 +464,6 @@
 
     if (!svg) return;
 
-    /* ================================================================
-       leg kinematics — the pelican's legs follow its pedals
-       ----------------------------------------------------------------
-       Measured from the parts (user units of the 1200x900 viewBox; see tmp/probe.mjs, tmp/t_kids.mjs):
-
-         crank axle     (575, 660), crank arm 62; #bike-crank turns +360° per crank period T
-         near pedal     centre (636.1, 649.2) at t=0, platform top face y=644.2
-                        a <g> child of the crank with id "bike-pedal-near"
-         far pedal      centre (513.9, 670.8) at t=0, platform top face y=665.8
-                        an UNNAMED <g> child of the crank -> flagged data-role="pedal-far" here
-
-       Both pedals are children of the crank, so the crank carries them round the circle by itself;
-       the shell counter-turns them (spin-ccw, same duration, linear => exact cancel) so the
-       platforms stay level. Their centres ride C(θ) = axle + 62·(cos α0+θ, sin α0+θ).
-
-       The legs are NOT drawn on a rig: each is one flat drawing (no joint groups to drive), in a
-       rest pose that is not on the pedal circle — the near foot hovers ~46px above the near pedal
-       and the far foot sits beside the far one. So the shell re-poses each leg for every crank
-       angle θ with a single rigid move: rotate about the hip, scale about the hip.
-
-         p → hip + s·Rot(β)·(p − hip)
-         β = angle(T − hip) − angle(sole − hip)      s = |T − hip| / |sole − hip|
-
-       where `sole` is the middle of the foot's sole in the rest drawing and `T` is where that
-       point has to be at angle θ: the middle of the pedal's top face. So at every θ the sole of
-       the webbed foot rests flat on the platform, and the ball of the foot (drawn 12,43 above the
-       sole) ends where the pedal's strap sits. The leg is one piece, so the knee ball, shin and
-       thigh come along with it — the whole leg stretches like a telescoping cartoon limb (s runs
-       0.8..1.6 over a cycle: the leg is naturally longest when the pedal is at 6 o'clock).
-
-       β and s depend only on θ, so a keyframe set of K=36 poses per crank period (linear in both)
-       reproduces the pedal circle exactly — affine transforms interpolate linearly, measured max
-       error 0.03px. The browser's animation clock does the timing; the speed slider rescales the
-       duration (same calc(var(--speed) * 1.6) as the crank, so they can never drift apart).
-
-       Paused: the page-wide animation-play-state pauses the legs at their 0% keyframe, the crank
-       at its own 0° — feet on the pedals, crank at rest. Reduced motion / no .riding: same pose.
-       ================================================================ */
     /* ------------------------------------------------------------------------------------------
        leg kinematics — the telescoping leg
        ------------------------------------------------------------------------------------------
@@ -553,18 +530,6 @@
       if (leg.centred) return [pc[0], pc[1] + (leg.top - leg.pedal[1])];
       return [pc[0] + (leg.sole[0] - leg.pedal[0]), pc[1] + (leg.top - leg.pedal[1])];
     }
-
-    // Rotate point p about c by rot (radians).
-    const rot = (p, c, r) => {
-      const c0 = Math.cos(r), s0 = Math.sin(r);
-      return [c[0] + c0 * (p[0] - c[0]) - s0 * (p[1] - c[1]), c[1] + s0 * (p[0] - c[0]) + c0 * (p[1] - c[1])];
-    };
-    // Affine matrix for "rotate about c by r, then translate by t" → [a,b,c,d,e,f]
-    const about = (c, r, t) => {
-      const c0 = Math.cos(r), s0 = Math.sin(r);
-      return [c0, s0, -s0, c0, c[0] + (t ? t[0] : 0) - (c0 * c[0] - s0 * c[1]),
-                                 c[1] + (t ? t[1] : 0) - (s0 * c[0] + c0 * c[1])];
-    };
 
     // One pose per crank angle θ: the whole leg (thigh + shin + foot, one continuous drawing)
     // is rotated about the hip and stretched along the limb so its sole lands on the pedal's
@@ -803,5 +768,6 @@
     document.documentElement.dataset.ready = "1";
   })();
   </script>
+<!--APP_JS-->
 </body>
 </html>
