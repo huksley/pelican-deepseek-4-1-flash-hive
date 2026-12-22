@@ -35,7 +35,7 @@
 <circle cx="400" cy="660" r="83.2" fill="none" stroke="#33383f" stroke-width="1.8" opacity="0.8"/>
 <circle cx="400" cy="660" r="82.4" fill="#202027"/>
 <circle cx="400" cy="660" r="82.4" fill="#2b2b34"/>
-<path d="M407.9 663.2L482.2 660M408.4 658.4L480.6 676M406.1 666L475.9 691.5M408.3 661.7L468.3 705.7M403.3 667.8L458.1 718.1M407 664.8L445.7 728.3M400.1 668.5L431.5 735.9M404.7 667.1L416 740.6M396.8 667.9L400 742.2M401.6 668.4L384 740.6M394 666.1L368.5 735.9M398.3 668.3L354.3 728.3M392.2 663.3L341.9 718.1M395.2 667L331.7 705.7M391.5 660.1L324.1 691.5M392.9 664.7L319.4 676M392.1 656.8L317.8 660M391.6 661.6L319.4 644M393.9 654L324.1 628.5M391.7 658.3L331.7 614.3M396.7 652.2L341.9 601.9M393 655.2L354.3 591.7M399.9 651.5L368.5 584.1M395.3 652.9L384 579.4M403.2 652.1L400 577.8M398.4 651.6L416 579.4M406 653.9L431.5 584.1M401.7 651.7L445.7 591.7M407.8 656.7L458.1 601.9M404.8 653L468.3 614.3M408.5 659.9L475.9 628.5M407.1 655.3L480.6 644" stroke="#e6e9ee" stroke-width="0.95" fill="none" opacity="0.88"/>
+<path d="M409.8 660L471.2 704.5M409.5 662.5L457.3 721.4M408.5 664.9L439.4 734.2M406.9 666.9L418.9 741.8M404.9 668.5L397.1 743.9M402.5 669.5L375.4 740.3M400 669.8L355.5 731.2M397.5 669.5L338.6 717.3M395.1 668.5L325.8 699.4M393.1 666.9L318.2 678.9M391.5 664.9L316.1 657.1M390.5 662.5L319.7 635.4M390.2 660L328.8 615.5M390.5 657.5L342.7 598.6M391.5 655.1L360.6 585.8M393.1 653.1L381.1 578.2M395.1 651.5L325.8 620.6M397.5 650.5L338.6 602.7M400 650.2L355.5 588.8M402.5 650.5L375.4 579.7M404.9 651.5L397.1 576.1M406.9 653.1L418.9 578.2M408.5 655.1L439.4 585.8M409.5 657.5L457.3 598.6M409.8 660L471.2 615.5M409.5 662.5L480.3 635.4M408.5 664.9L483.9 657.1M406.9 666.9L481.8 678.9M404.9 668.5L474.2 699.4M402.5 669.5L461.4 717.3M400 669.8L444.5 731.2M397.5 669.5L424.6 740.3" stroke="#e6e9ee" stroke-width="0.95" fill="none" opacity="0.88"/>
 <circle cx="400" cy="660" r="10.5" fill="#6f7a86"/>
 <circle cx="400" cy="660" r="9" fill="none" stroke="#b9c2cb" stroke-width="2.4"/>
 <circle cx="400" cy="660" r="6" fill="#b9c2cb"/>
@@ -47,6 +47,19 @@
 <line x1="442.4" y1="592.2" x2="438.2" y2="598.9" stroke="#57636f" stroke-width="3.2" stroke-linecap="round"/>
 <circle cx="437.8" cy="599.4" r="1.8" fill="#4b545e"/>
 <rect x="359.6" y="678.6" width="8" height="4.8" rx="1.6" fill="#ffb347" stroke="#8a5a12" stroke-width="0.8" transform="rotate(240 363.6 681)"/>
+
+<!-- freewheel cog (16 teeth, r 12.6..15.6): the chain runs round it with the rear wheel; hub cap and axle nut back on top -->
+<path d="M412.6 660L415.3 663.04L411.64 664.82L412.97 668.67L408.91 668.91L408.67 672.97L404.82 671.64L403.04 675.3L400 672.6L396.96 675.3L395.18 671.64L391.33 672.97L391.09 668.91L387.03 668.67L388.36 664.82L384.7 663.04L387.4 660L384.7 656.96L388.36 655.18L387.03 651.33L391.09 651.09L391.33 647.03L395.18 648.36L396.96 644.7L400 647.4L403.04 644.7L404.82 648.36L408.67 647.03L408.91 651.09L412.97 651.33L411.64 655.18L415.3 656.96Z" fill="#9aa3ab" stroke="#4b545e" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="400" cy="660" r="11.4" fill="#58636e"/>
+<circle cx="400" cy="660" r="9" fill="none" stroke="#b9c2cb" stroke-width="2.4"/>
+<circle cx="400" cy="660" r="6" fill="#b9c2cb"/>
+<circle cx="400" cy="660" r="6" fill="none" stroke="#6f7a86" stroke-width="1"/>
+<circle cx="400" cy="660" r="2.6" fill="#6f7a86"/>
+<circle cx="400" cy="660" r="1.2" fill="#f4f7fa"/>
+<circle cx="400" cy="660" r="7.6" fill="none" stroke="#f4f7fa" stroke-width="0.8" opacity="0.6"/>
+<circle cx="400" cy="660" r="6.4" fill="#3d4650"/>
+<circle cx="400" cy="660" r="4.2" fill="#cfd6dd"/>
+<circle cx="399.6" cy="659.5" r="1.5" fill="#f4f7fa"/>
 </g>
 <g id="bike-wheel-front">
 <circle cx="800" cy="660" r="100" fill="#202027"/>
@@ -62,7 +75,7 @@
 <circle cx="800" cy="660" r="83.2" fill="none" stroke="#33383f" stroke-width="1.8" opacity="0.8"/>
 <circle cx="800" cy="660" r="82.4" fill="#202027"/>
 <circle cx="800" cy="660" r="82.4" fill="#2b2b34"/>
-<path d="M807.9 663.2L882.2 660M808.4 658.4L880.6 676M806.1 666L875.9 691.5M808.3 661.7L868.3 705.7M803.3 667.8L858.1 718.1M807 664.8L845.7 728.3M800.1 668.5L831.5 735.9M804.7 667.1L816 740.6M796.8 667.9L800 742.2M801.6 668.4L784 740.6M794 666.1L768.5 735.9M798.3 668.3L754.3 728.3M792.2 663.3L741.9 718.1M795.2 667L731.7 705.7M791.5 660.1L724.1 691.5M792.9 664.7L719.4 676M792.1 656.8L717.8 660M791.6 661.6L719.4 644M793.9 654L724.1 628.5M791.7 658.3L731.7 614.3M796.7 652.2L741.9 601.9M793 655.2L754.3 591.7M799.9 651.5L768.5 584.1M795.3 652.9L784 579.4M803.2 652.1L800 577.8M798.4 651.6L816 579.4M806 653.9L831.5 584.1M801.7 651.7L845.7 591.7M807.8 656.7L858.1 601.9M804.8 653L868.3 614.3M808.5 659.9L875.9 628.5M807.1 655.3L880.6 644" stroke="#e6e9ee" stroke-width="0.95" fill="none" opacity="0.88"/>
+<path d="M809.8 660L871.2 704.5M809.5 662.5L857.3 721.4M808.5 664.9L839.4 734.2M806.9 666.9L818.9 741.8M804.9 668.5L797.1 743.9M802.5 669.5L775.4 740.3M800 669.8L755.5 731.2M797.5 669.5L738.6 717.3M795.1 668.5L725.8 699.4M793.1 666.9L718.2 678.9M791.5 664.9L716.1 657.1M790.5 662.5L719.7 635.4M790.2 660L728.8 615.5M790.5 657.5L742.7 598.6M791.5 655.1L760.6 585.8M793.1 653.1L781.1 578.2M795.1 651.5L725.8 620.6M797.5 650.5L738.6 602.7M800 650.2L755.5 588.8M802.5 650.5L775.4 579.7M804.9 651.5L797.1 576.1M806.9 653.1L818.9 578.2M808.5 655.1L839.4 585.8M809.5 657.5L857.3 598.6M809.8 660L871.2 615.5M809.5 662.5L880.3 635.4M808.5 664.9L883.9 657.1M806.9 666.9L881.8 678.9M804.9 668.5L874.2 699.4M802.5 669.5L861.4 717.3M800 669.8L844.5 731.2M797.5 669.5L824.6 740.3" stroke="#e6e9ee" stroke-width="0.95" fill="none" opacity="0.88"/>
 <circle cx="800" cy="660" r="10.5" fill="#6f7a86"/>
 <circle cx="800" cy="660" r="9" fill="none" stroke="#b9c2cb" stroke-width="2.4"/>
 <circle cx="800" cy="660" r="6" fill="#b9c2cb"/>
@@ -74,6 +87,7 @@
 <line x1="842.4" y1="592.2" x2="838.2" y2="598.9" stroke="#57636f" stroke-width="3.2" stroke-linecap="round"/>
 <circle cx="837.8" cy="599.4" r="1.8" fill="#4b545e"/>
 <rect x="759.6" y="678.6" width="8" height="4.8" rx="1.6" fill="#ffb347" stroke="#8a5a12" stroke-width="0.8" transform="rotate(240 763.6 681)"/>
+<circle cx="800" cy="660" r="6.4" fill="#3d4650"/><circle cx="800" cy="660" r="4.2" fill="#cfd6dd"/><circle cx="799.6" cy="659.5" r="1.5" fill="#f4f7fa"/><circle cx="800" cy="660" r="1.4" fill="#57636f"/>
 </g>
 <path d="M414.4 660L414.3 661.2L417.8 663L417.5 664.1L413.7 664.4L413.3 665.5L412.8 666.6L415.3 669.5L414.6 670.5L410.9 669.4L410.2 670.2L409.3 671L410.5 674.6L409.5 675.3L406.5 672.8L405.5 673.3L404.3 673.7L404.1 677.5L403 677.8L401.1 674.4L400 674.4L398.8 674.3L397 677.8L395.9 677.5L395.6 673.7L394.5 673.3L393.4 672.8L390.5 675.3L389.5 674.6L390.6 670.9L389.8 670.2L389 669.3L385.4 670.5L384.7 669.5L387.2 666.5L386.7 665.5L386.3 664.3L382.5 664.1L382.2 663L385.6 661.1L385.6 660L385.7 658.8L382.2 657L382.5 655.9L386.3 655.6L386.7 654.5L387.2 653.4L384.7 650.5L385.4 649.5L389.1 650.6L389.8 649.8L390.7 649L389.5 645.4L390.5 644.7L393.5 647.2L394.5 646.7L395.7 646.3L395.9 642.5L397 642.2L398.9 645.6L400 645.6L401.2 645.7L403 642.2L404.1 642.5L404.4 646.3L405.5 646.7L406.6 647.2L409.5 644.7L410.5 645.4L409.4 649.1L410.2 649.8L411 650.7L414.6 649.5L415.3 650.5L412.8 653.5L413.3 654.5L413.7 655.7L417.5 655.9L417.8 657L414.4 658.9Z" fill="#7d8894" stroke="#4b545e" stroke-width="1" stroke-linejoin="round"/>
 <circle cx="400" cy="660" r="13.6" fill="none" stroke="#cfd6dd" stroke-width="1.6"/>
@@ -95,94 +109,119 @@
 <path d="M699.9 627.5A105.3 105.3 0 0 1 897.6 620.6" fill="none" stroke="#f4f7fa" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
 <circle cx="895.7" cy="619.4" r="3.4" fill="#57636f"/>
 <circle cx="895.7" cy="619.4" r="1.8" fill="#cfd6dd"/>
+<!-- fender stay: fork-blade eyelet (757,653.6) up to the fender r=104 at 66 deg, running inside the rim -->
+<path d="M757 653.6L841 763" fill="none" stroke="#57636f" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M757 653.6L841 763" fill="none" stroke="#cfd6dd" stroke-width="1.7" stroke-linecap="round"/>
+<circle cx="841" cy="763" r="2.8" fill="#8a96a3" stroke="#57636f" stroke-width="0.9"/>
+<circle cx="841" cy="763" r="1.0" fill="#57636f"/>
+<circle cx="757" cy="653.4" r="2.3" fill="#cfd6dd" stroke="#57636f" stroke-width="0.8"/>
 </g>
 <g id="bike-fork">
-<path d="M713 610L722 641" stroke="#57636f" stroke-width="8.6" stroke-linecap="round"/>
-<path d="M713 610L722 641" stroke="url(#bike-chromeGrad)" stroke-width="4.8" stroke-linecap="round"/>
-<rect x="707" y="636" width="27" height="8" rx="4" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.5" transform="rotate(15 720 640)"/>
-<path d="M728 640L800 649L800 657L732 648Z" fill="#8a96a3" stroke="#57636f" stroke-width="1.3"/>
-<path d="M714 641L800 655.6L800 664.4L718 649.6Z" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M718 644L798 657.8" stroke="#f4f7fa" stroke-width="1.2" stroke-linecap="round" opacity="0.95"/>
-<path d="M720 648L796 662.4" stroke="#57636f" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/>
-<circle cx="800" cy="660" r="4.6" fill="#57636f"/><circle cx="800" cy="660" r="2.6" fill="#cfd6dd"/>
+<!-- raked steel fork: crown lug at the head tube, gently curved blades to the axle, dropouts, steerer stub into the head tube -->
+<path d="M710.5 614C717 628 725 643 741 651.5C757 660 776 662.5 790 661.5" fill="none" stroke="#57636f" stroke-width="8.2" stroke-linecap="round"/>
+<path d="M710.5 614C717 628 725 643 741 651.5C757 660 776 662.5 790 661.5" fill="none" stroke="#8a96a3" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M709.2 614.6C715.6 628.4 723.4 642.6 739.6 650.6C755.6 658.8 776 661.3 790 660.3" fill="none" stroke="url(#bike-chromeGrad)" stroke-width="3.0" stroke-linecap="round"/>
+<path d="M708.2 615.2C714 627.4 722 642 738 650.2" fill="none" stroke="#f4f7fa" stroke-width="1.0" stroke-linecap="round" opacity="0.85"/>
+<rect x="699" y="603" width="30" height="7.4" rx="3.4" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.4" transform="rotate(18 714 606.7)"/>
+<path d="M703 603.4L727 611.2" stroke="#f4f7fa" stroke-width="1.2" stroke-linecap="round" opacity="0.9" transform="rotate(18 714 606.7)"/>
+<path d="M713 612.5L716 620.5" stroke="#57636f" stroke-width="5.6" stroke-linecap="round" opacity="0.9"/>
+<path d="M715 618.5L772 656.5" stroke="#8a96a3" stroke-width="3.6" stroke-linecap="round" opacity="0.55"/>
+<circle cx="800" cy="660" r="5.2" fill="#8a96a3" stroke="#57636f" stroke-width="1.3"/>
+<circle cx="800" cy="660" r="2.4" fill="#cfd6dd"/>
 </g>
 <g id="bike-frame">
-<line x1="492" y1="572" x2="402" y2="660" stroke="#6b1a12" stroke-width="7" stroke-linecap="round" opacity="1"/>
-<line x1="492" y1="572" x2="402" y2="660" stroke="#c0392b" stroke-width="5.2" stroke-linecap="round" opacity="1"/>
-<line x1="492.9" y1="573" x2="402.9" y2="661" stroke="#8f2418" stroke-width="2.184" stroke-linecap="round" opacity="0.75"/>
-<line x1="491.1" y1="571" x2="401.1" y2="659" stroke="#e2584a" stroke-width="1.7680000000000002" stroke-linecap="round" opacity="0.85"/>
-<line x1="578" y1="658" x2="403" y2="660" stroke="#6b1a12" stroke-width="7.3999999999999995" stroke-linecap="round" opacity="1"/>
-<line x1="578" y1="658" x2="403" y2="660" stroke="#c0392b" stroke-width="5.6" stroke-linecap="round" opacity="1"/>
-<line x1="578" y1="659.5" x2="403" y2="661.5" stroke="#8f2418" stroke-width="2.352" stroke-linecap="round" opacity="0.75"/>
-<line x1="578" y1="656.5" x2="403" y2="658.5" stroke="#e2584a" stroke-width="1.904" stroke-linecap="round" opacity="0.85"/>
-<line x1="495" y1="562" x2="696" y2="575" stroke="#6b1a12" stroke-width="9.8" stroke-linecap="round" opacity="1"/>
-<line x1="495" y1="562" x2="696" y2="575" stroke="#c0392b" stroke-width="8" stroke-linecap="round" opacity="1"/>
-<line x1="495.1" y1="559.9" x2="696.1" y2="572.9" stroke="#8f2418" stroke-width="3.36" stroke-linecap="round" opacity="0.75"/>
-<line x1="494.9" y1="564.1" x2="695.9" y2="577.1" stroke="#e2584a" stroke-width="2.72" stroke-linecap="round" opacity="0.85"/>
-<line x1="708" y1="601" x2="577" y2="657" stroke="#6b1a12" stroke-width="10.8" stroke-linecap="round" opacity="1"/>
-<line x1="708" y1="601" x2="577" y2="657" stroke="#c0392b" stroke-width="9" stroke-linecap="round" opacity="1"/>
-<line x1="708.9" y1="603.2" x2="577.9" y2="659.2" stroke="#8f2418" stroke-width="3.78" stroke-linecap="round" opacity="0.75"/>
-<line x1="707.1" y1="598.8" x2="576.1" y2="654.8" stroke="#e2584a" stroke-width="3.06" stroke-linecap="round" opacity="0.85"/>
-<line x1="500" y1="552" x2="572" y2="660" stroke="#6b1a12" stroke-width="10.200000000000001" stroke-linecap="round" opacity="1"/>
-<line x1="500" y1="552" x2="572" y2="660" stroke="#c0392b" stroke-width="8.4" stroke-linecap="round" opacity="1"/>
-<line x1="501.8" y1="550.8" x2="573.8" y2="658.8" stroke="#8f2418" stroke-width="3.528" stroke-linecap="round" opacity="0.75"/>
-<line x1="498.2" y1="553.2" x2="570.2" y2="661.2" stroke="#e2584a" stroke-width="2.8560000000000003" stroke-linecap="round" opacity="0.85"/>
-<line x1="696" y1="566" x2="712" y2="610" stroke="#6b1a12" stroke-width="11.600000000000001" stroke-linecap="round" opacity="1"/>
-<line x1="696" y1="566" x2="712" y2="610" stroke="#c0392b" stroke-width="9.8" stroke-linecap="round" opacity="1"/>
-<line x1="698.4" y1="565.1" x2="714.4" y2="609.1" stroke="#8f2418" stroke-width="4.1160000000000005" stroke-linecap="round" opacity="0.75"/>
-<line x1="693.6" y1="566.9" x2="709.6" y2="610.9" stroke="#e2584a" stroke-width="3.3320000000000003" stroke-linecap="round" opacity="0.85"/>
-<circle cx="575" cy="660" r="12" fill="#8f2418" stroke="#6b1a12" stroke-width="1.8"/>
+<!-- seat tube -->
+<line x1="502" y1="548" x2="575" y2="660" stroke="#6b1a12" stroke-width="10.2" stroke-linecap="round"/>
+<line x1="502" y1="548" x2="575" y2="660" stroke="#c0392b" stroke-width="8.4" stroke-linecap="round"/>
+<line x1="499.3" y1="550.4" x2="571.0" y2="660.0" stroke="#e2584a" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+<line x1="504.7" y1="546.2" x2="578.2" y2="660.0" stroke="#8f2418" stroke-width="3.0" stroke-linecap="round" opacity="0.7"/>
+<!-- seat stays (from the seat lug to the rear dropouts) -->
+<path d="M510 561L402 655" stroke="#6b1a12" stroke-width="8.0" stroke-linecap="round"/>
+<path d="M510 561L402 655" stroke="#c0392b" stroke-width="6.2" stroke-linecap="round"/>
+<path d="M509.2 561.6L401.2 655.6" stroke="#8f2418" stroke-width="2.0" stroke-linecap="round" opacity="0.7"/>
+<path d="M508.3 560.0L400.3 654.0" stroke="#e2584a" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+<!-- chain stays (parallel pair, one slightly darker for depth) -->
+<path d="M578 660.5L508 668.5L402 656.5" fill="none" stroke="#6b1a12" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M578 660.5L508 668.5L402 656.5" fill="none" stroke="#b8342a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M578 660.5L508 666.2L402 654.6" fill="none" stroke="#6b1a12" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M578 660.5L508 666.2L402 654.6" fill="none" stroke="#c0392b" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M576 658.4L508 663.8L403 653.0" fill="none" stroke="#e2584a" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+<!-- top tube -->
+<line x1="505" y1="560" x2="701" y2="573.2" stroke="#6b1a12" stroke-width="9.8" stroke-linecap="round"/>
+<line x1="505" y1="560" x2="701" y2="573.2" stroke="#c0392b" stroke-width="8.0" stroke-linecap="round"/>
+<line x1="503.6" y1="562.4" x2="700.6" y2="575.8" stroke="#8f2418" stroke-width="3.0" stroke-linecap="round" opacity="0.7"/>
+<line x1="506.4" y1="557.6" x2="701.4" y2="570.8" stroke="#e2584a" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+<!-- down tube (stops at the bottom bracket and under the head tube, never crossing the head lugs) -->
+<line x1="575" y1="660" x2="707.5" y2="601" stroke="#6b1a12" stroke-width="11.6" stroke-linecap="round"/>
+<line x1="575" y1="660" x2="707.5" y2="601" stroke="#c0392b" stroke-width="9.8" stroke-linecap="round"/>
+<line x1="577.5" y1="661.0" x2="708.5" y2="602.6" stroke="#8f2418" stroke-width="3.6" stroke-linecap="round" opacity="0.7"/>
+<line x1="572.5" y1="659.0" x2="706.5" y2="599.4" stroke="#e2584a" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+<!-- head tube -->
+<line x1="700.5" y1="566" x2="713.5" y2="610" stroke="#6b1a12" stroke-width="13.4" stroke-linecap="round"/>
+<line x1="700.5" y1="566" x2="713.5" y2="610" stroke="#c0392b" stroke-width="11.2" stroke-linecap="round"/>
+<line x1="702.9" y1="565.2" x2="715.9" y2="609.2" stroke="#8f2418" stroke-width="4.4" stroke-linecap="round" opacity="0.7"/>
+<line x1="697.7" y1="566.8" x2="710.7" y2="610.8" stroke="#e2584a" stroke-width="3.6" stroke-linecap="round" opacity="0.85"/>
+<!-- head tube badges: top and bottom headset cups, seated square across the tube -->
+<g transform="rotate(18 701.5 568.5)">
+  <rect x="691.5" y="563.4" width="20" height="6.2" rx="2.6" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.1"/>
+  <path d="M694 565.2L709 565.2" stroke="#f4f7fa" stroke-width="1.0" stroke-linecap="round" opacity="0.9"/>
+</g>
+<g transform="rotate(18 712.3 606.4)">
+  <rect x="703.6" y="601.6" width="17.4" height="5.8" rx="2.4" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.1"/>
+  <path d="M706 603.4L718 603.4" stroke="#f4f7fa" stroke-width="1.0" stroke-linecap="round" opacity="0.9"/>
+</g>
+<!-- seat lug: a slim chrome sleeve where the top tube, seat tube and stays meet -->
+<g transform="rotate(-27 504.5 559.5)">
+  <rect x="497.8" y="552.2" width="13.4" height="12.6" rx="3.0" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.2"/>
+  <path d="M500.2 555.4L508.8 555.4" stroke="#f4f7fa" stroke-width="1.2" stroke-linecap="round" opacity="0.95"/>
+  <path d="M501 561.6L508 561.6" stroke="#57636f" stroke-width="0.8" opacity="0.45"/>
+</g>
+<!-- bottom bracket shell -->
+<circle cx="575" cy="660" r="12.6" fill="#8f2418" stroke="#6b1a12" stroke-width="1.8"/>
 <circle cx="575" cy="660" r="8.4" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.2"/>
-<g transform="rotate(20 496.5 565.5)">
-    <rect x="487.1" y="559.3" width="18.8" height="12.4" rx="3.1" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.2"/>
-    <path d="M489.9 563L503.1 563" stroke="#f4f7fa" stroke-width="1.3" stroke-linecap="round" opacity="0.95"/>
-    <path d="M491.3 568.7L501.7 568.7" stroke="#57636f" stroke-width="0.8" opacity="0.5"/>
-  </g>
-<g transform="rotate(20 696.6 567.8)">
-    <rect x="691.2" y="557.4" width="10.8" height="20.8" rx="5.2" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.2"/>
-    <path d="M692.8 563.6L700.4 563.6" stroke="#f4f7fa" stroke-width="1.3" stroke-linecap="round" opacity="0.95"/>
-    <path d="M693.6 573.2L699.6 573.2" stroke="#57636f" stroke-width="0.8" opacity="0.5"/>
-  </g>
-<g transform="rotate(20 711.2 607.6)">
-    <rect x="705.8" y="597.2" width="10.8" height="20.8" rx="5.2" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.2"/>
-    <path d="M707.4 603.4L715 603.4" stroke="#f4f7fa" stroke-width="1.3" stroke-linecap="round" opacity="0.95"/>
-    <path d="M708.2 613L714.2 613" stroke="#57636f" stroke-width="0.8" opacity="0.5"/>
-  </g>
-<ellipse cx="704" cy="588.6" rx="3.4" ry="4.6" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="0.9"/>
-<ellipse cx="704" cy="588.6" rx="1.2" ry="2" fill="#c0392b"/>
-<path d="M452 574C458 568 466 564 476 562" fill="none" stroke="#57636f" stroke-width="4.2" stroke-linecap="round"/>
-<path d="M452 574C458 568 466 564 476 562" fill="none" stroke="url(#bike-chromeGrad)" stroke-width="2.4" stroke-linecap="round"/>
-<line x1="501" y1="553" x2="512" y2="520" stroke="#6b1a12" stroke-width="7.3999999999999995" stroke-linecap="round" opacity="1"/>
-<line x1="501" y1="553" x2="512" y2="520" stroke="#cfd6dd" stroke-width="5.6" stroke-linecap="round" opacity="1"/>
-<line x1="499.6" y1="552.5" x2="510.6" y2="519.5" stroke="#8a96a3" stroke-width="2.352" stroke-linecap="round" opacity="0.75"/>
-<line x1="502.4" y1="553.5" x2="513.4" y2="520.5" stroke="#f4f7fa" stroke-width="1.904" stroke-linecap="round" opacity="0.85"/>
+<!-- seat post with a clamp collar -->
+<line x1="502" y1="552" x2="511" y2="521" stroke="#6b1a12" stroke-width="7.4" stroke-linecap="round"/>
+<line x1="502" y1="552" x2="511" y2="521" stroke="#cfd6dd" stroke-width="5.4" stroke-linecap="round"/>
+<line x1="503.4" y1="551.4" x2="512.4" y2="520.4" stroke="#8a96a3" stroke-width="2.0" stroke-linecap="round" opacity="0.75"/>
+<line x1="500.6" y1="552.6" x2="509.6" y2="521.6" stroke="#f4f7fa" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+<g transform="rotate(-16.6 504.6 543)">
+  <rect x="497.5" y="540" width="14.2" height="5.4" rx="2.4" fill="#cfd6dd" stroke="#57636f" stroke-width="1.1"/>
+  <circle cx="504.6" cy="542.7" r="1.5" fill="#57636f"/>
+</g>
+<circle cx="575" cy="660" r="4.6" fill="#f4f7fa" stroke="#57636f" stroke-width="1.2"/>
 </g>
 <g id="bike-brake-front">
-<path d="M722 641C712 634 704 620 701 606" fill="none" stroke="#57636f" stroke-width="3.6" stroke-linecap="round"/>
-<path d="M722 641C712 634 704 620 701 606" fill="none" stroke="#cfd6dd" stroke-width="1.9" stroke-linecap="round"/>
-<path d="M722 641C732 633 740 618 743 604" fill="none" stroke="#57636f" stroke-width="3.6" stroke-linecap="round"/>
-<path d="M722 641C732 633 740 618 743 604" fill="none" stroke="#cfd6dd" stroke-width="1.9" stroke-linecap="round"/>
-<rect x="694" y="601" width="13" height="5.4" rx="1.6" fill="#26262c" transform="rotate(-56 700.5 603.7)"/>
-<rect x="737" y="598" width="13" height="5.4" rx="1.6" fill="#26262c" transform="rotate(56 743.5 600.7)"/>
-<circle cx="722" cy="641" r="3.2" fill="#8a96a3" stroke="#57636f" stroke-width="1"/>
-<circle cx="726" cy="630" r="2.6" fill="#cfd6dd" stroke="#57636f" stroke-width="1"/>
+<!-- brake caliper: centre-pull arms from the cable hanger under the crown out to the rim track, born from the crown bolt -->
+<path d="M712.6 612.5C709.4 596 726.4 583.4 746.4 579.2C757 577.2 767.4 576.6 771.4 577.6" fill="none" stroke="#57636f" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M712.6 612.5C709.4 596 726.4 583.4 746.4 579.2C757 577.2 767.4 576.6 771.4 577.6" fill="none" stroke="#cfd6dd" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="740.6" y="574.8" width="12.2" height="4.8" rx="1.4" fill="#26262c" transform="rotate(-14 746.7 577.2)"/>
+<rect x="764.6" y="572.8" width="12.2" height="4.8" rx="1.4" fill="#26262c" transform="rotate(-8 770.7 575.2)"/>
+<path d="M712.6 612.5C714.6 600.6 722 590.4 732.4 584.6" fill="none" stroke="#57636f" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M712.6 612.5C714.6 600.6 722 590.4 732.4 584.6" fill="none" stroke="#8a96a3" stroke-width="1.3" stroke-linecap="round"/>
+<circle cx="712.6" cy="612.5" r="3.6" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.1"/>
+<circle cx="712.6" cy="612.5" r="1.2" fill="#57636f"/>
+<path d="M723.8 550.4C721.6 557 718.6 565 716.4 573" fill="none" stroke="#15151a" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="716.6" cy="572.4" r="1.9" fill="#cfd6dd" stroke="#57636f" stroke-width="0.8"/>
 </g>
 <g id="bike-saddle">
-<path d="M455 520L463 522.8M455 523.6L463 526.4M455 527.2L463 530M455 530.8L463 533.6" fill="none" stroke="#57636f" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M455 520L463 522.8M455 523.6L463 526.4M455 527.2L463 530M455 530.8L463 533.6" fill="none" stroke="#cfd6dd" stroke-width="1.0" stroke-linecap="round"/>
-<path d="M466 520L474 522.8M466 523.6L474 526.4M466 527.2L474 530M466 530.8L474 533.6" fill="none" stroke="#57636f" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M466 520L474 522.8M466 523.6L474 526.4M466 527.2L474 530M466 530.8L474 533.6" fill="none" stroke="#cfd6dd" stroke-width="1.0" stroke-linecap="round"/>
-<rect x="450" y="534" width="30" height="3.4" rx="1.7" fill="#cfd6dd" stroke="#57636f" stroke-width="1.1"/>
-<path d="M548 512C528 521 500 526 478 528" fill="none" stroke="#57636f" stroke-width="2.2"/>
-<path d="M548 512C528 521 500 526 478 528" fill="none" stroke="#cfd6dd" stroke-width="1.1"/>
-<path d="M447 512C443 503 458 495 481 493C504 491 529 492 546 495C556 498 564 503 566 508C567 512 563 515 556 515L520 517C500 520 480 526 466 526C455 526 448 521 447 512Z" fill="url(#bike-saddleGrad)" stroke="#2a1810" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M458 502C476 495 510 493 536 496C548 497 558 501 563 507" fill="none" stroke="#9a6a48" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
-<path d="M460 520C480 528 512 524 548 514" fill="none" stroke="#2a1810" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
-<circle cx="455" cy="510" r="1.7" fill="#d9a05b" stroke="#7a4a1a" stroke-width="0.6"/>
-<circle cx="462" cy="519" r="1.7" fill="#d9a05b" stroke="#7a4a1a" stroke-width="0.6"/>
-<circle cx="553" cy="509" r="1.7" fill="#d9a05b" stroke="#7a4a1a" stroke-width="0.6"/>
-<circle cx="536" cy="511" r="1.7" fill="#d9a05b" stroke="#7a4a1a" stroke-width="0.6"/>
-<circle cx="500" cy="508" r="1.7" fill="#d9a05b" stroke="#7a4a1a" stroke-width="0.6"/>
+<!-- saddle on its post head: top line at y=505 across the hammock, nose at x=560, back at x=450, rails and coil springs under it -->
+<path d="M455 520L463 522.2M455 523.6L463 529M455 527.2L463 533M455 530.8L463 537" fill="none" stroke="#57636f" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M455 520L463 522.2M455 523.6L463 529M455 527.2L463 533M455 530.8L463 537" fill="none" stroke="#cfd6dd" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M466 520L474 522.2M466 523.6L474 529M466 527.2L474 533M466 530.8L474 537" fill="none" stroke="#57636f" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M466 520L474 522.2M466 523.6L474 529M466 527.2L474 533M466 530.8L474 537" fill="none" stroke="#cfd6dd" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M452 534.4L474 534.4" stroke="#57636f" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M452 534.4L474 534.4" stroke="#cfd6dd" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M500 533.6L548 515.4C552 514 553 512 551.6 510.6" fill="none" stroke="#57636f" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M500 533.6L548 515.4C552 514 553 512 551.6 510.6" fill="none" stroke="#cfd6dd" stroke-width="1.1" stroke-linecap="round"/>
+<!-- leather cover: back at x=450, highest at y=505, nose at x=560 -->
+<path d="M449.6 513.4C447.4 507.6 450.6 503.6 456.4 502.6C473 500 490 499.6 510 500.2C526 500.6 540 500.4 548.6 501.6C555.4 502.8 560.2 505.4 560 508.8C559.8 512 556.4 513.6 550.4 513.4L532 512.6C514 517.6 490 522.6 470 522.6C458.6 522.6 451.4 518.6 449.6 513.4Z" fill="url(#bike-saddleGrad)" stroke="#2a1810" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M456 504.6C475 500.8 510 500 536 501.8C545 502.4 552 504.6 556.6 507.8" fill="none" stroke="#9a6a48" stroke-width="2.0" stroke-linecap="round" opacity="0.9"/>
+<path d="M454.4 514.6C468 520.6 490 521.2 512 518" fill="none" stroke="#2a1810" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+<circle cx="458" cy="509.4" r="1.6" fill="#d9a05b" stroke="#7a4a1a" stroke-width="0.6"/>
+<circle cx="464.6" cy="516.6" r="1.6" fill="#d9a05b" stroke="#7a4a1a" stroke-width="0.6"/>
+<circle cx="548.6" cy="507.6" r="1.6" fill="#d9a05b" stroke="#7a4a1a" stroke-width="0.6"/>
+<circle cx="533" cy="509.4" r="1.6" fill="#d9a05b" stroke="#7a4a1a" stroke-width="0.6"/>
+<circle cx="500" cy="506.6" r="1.6" fill="#d9a05b" stroke="#7a4a1a" stroke-width="0.6"/>
 </g>
 <g id="bike-crank">
 <path d="M575.9 665.1L636.8 653.2L635.4 645.3L574.1 654.9Z" fill="#8a96a3" stroke="#57636f" stroke-width="1.8" stroke-linejoin="round"/><line x1="574.7" y1="658.2" x2="635.8" y2="647.9" stroke="#f4f7fa" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
@@ -194,6 +233,8 @@
     <rect x="632.7" y="641.2" width="6.8" height="3.6" rx="1.2" fill="#2c333a"/>
   </g>
 <path d="M608 660L608 661.2L611.1 662.5L611 663.5L607.7 664.4L607.5 665.4L607.3 666.6L610.2 668.4L610 669.3L606.5 669.7L606.2 670.7L605.8 671.8L608.3 674.1L608 675L604.5 674.7L604 675.7L603.4 676.8L605.6 679.4L605 680.2L601.7 679.4L601 680.3L600.3 681.2L602 684.2L601.3 684.9L598.1 683.5L597.4 684.3L596.5 685.1L597.6 688.3L596.9 688.9L594 687L593 687.6L592 688.3L592.6 691.6L591.8 692.1L589.2 689.8L588.3 690.2L587.1 690.7L587.2 694.1L586.3 694.4L584.2 691.7L583.1 692L581.9 692.3L581.4 695.6L580.5 695.8L578.8 692.8L577.7 692.9L576.5 693L575.5 696.2L574.5 696.2L573.4 693L572.3 692.9L571.1 692.8L569.5 695.8L568.6 695.6L568 692.2L566.9 692L565.7 691.7L563.7 694.4L562.8 694.1L562.8 690.6L561.7 690.2L560.7 689.7L558.2 692.1L557.4 691.6L557.9 688.2L557 687.6L556 687L553.1 688.9L552.4 688.3L553.5 685L552.6 684.3L551.8 683.4L548.7 684.9L548 684.2L549.6 681.1L549 680.3L548.2 679.3L545 680.2L544.4 679.4L546.5 676.7L546 675.7L545.4 674.6L542 675L541.7 674.1L544.2 671.7L543.8 670.7L543.4 669.6L540 669.3L539.8 668.4L542.6 666.5L542.5 665.4L542.3 664.2L539 663.5L538.9 662.5L542 661.1L542 660L542 658.8L538.9 657.5L539 656.5L542.3 655.6L542.5 654.6L542.7 653.4L539.8 651.6L540 650.7L543.5 650.3L543.8 649.3L544.2 648.2L541.7 645.9L542 645L545.5 645.3L546 644.3L546.6 643.2L544.4 640.6L545 639.8L548.3 640.6L549 639.7L549.7 638.8L548 635.8L548.7 635.1L551.9 636.5L552.6 635.7L553.5 634.9L552.4 631.7L553.1 631.1L556 633L557 632.4L558 631.7L557.4 628.4L558.2 627.9L560.8 630.2L561.7 629.8L562.9 629.3L562.8 625.9L563.7 625.6L565.8 628.3L566.9 628L568.1 627.7L568.6 624.4L569.5 624.2L571.2 627.2L572.3 627.1L573.5 627L574.5 623.8L575.5 623.8L576.6 627L577.7 627.1L578.9 627.2L580.5 624.2L581.4 624.4L582 627.8L583.1 628L584.3 628.3L586.3 625.6L587.2 625.9L587.2 629.4L588.3 629.8L589.3 630.3L591.8 627.9L592.6 628.4L592.1 631.8L593 632.4L594 633L596.9 631.1L597.6 631.7L596.5 635L597.4 635.7L598.2 636.6L601.3 635.1L602 635.8L600.4 638.9L601 639.7L601.8 640.7L605 639.8L605.6 640.6L603.5 643.3L604 644.3L604.6 645.4L608 645L608.3 645.9L605.8 648.3L606.2 649.3L606.6 650.4L610 650.7L610.2 651.6L607.4 653.5L607.5 654.6L607.7 655.8L611 656.5L611.1 657.5L608 658.9Z" fill="#7d8894" stroke="#4b545e" stroke-width="1" stroke-linejoin="round"/>
+<!-- chainring: 40 teeth (r 31..34); with the crank arms and the chainring bolts it rotates about (575,660) -->
+<path id="bike-chainring" d="M606 660L608.9 662.67L605.62 664.85L608.06 667.94L604.48 669.58L606.41 673.01L602.62 674.07L603.99 677.76L600.08 678.22L600.85 682.08L596.92 681.92L597.08 685.85L593.22 685.08L592.76 688.99L589.07 687.62L588.01 691.41L584.58 689.48L582.94 693.06L579.85 690.62L577.67 693.9L575 691L572.33 693.9L570.15 690.62L567.06 693.06L565.42 689.48L561.99 691.41L560.93 687.62L557.24 688.99L556.78 685.08L552.92 685.85L553.08 681.92L549.15 682.08L549.92 678.22L546.01 677.76L547.38 674.07L543.59 673.01L545.52 669.58L541.94 667.94L544.38 664.85L541.1 662.67L544 660L541.1 657.33L544.38 655.15L541.94 652.06L545.52 650.42L543.59 646.99L547.38 645.93L546.01 642.24L549.92 641.78L549.15 637.92L553.08 638.08L552.92 634.15L556.78 634.92L557.24 631.01L560.93 632.38L561.99 628.59L565.42 630.52L567.06 626.94L570.15 629.38L572.33 626.1L575 629L577.67 626.1L579.85 629.38L582.94 626.94L584.58 630.52L588.01 628.59L589.07 632.38L592.76 631.01L593.22 634.92L597.08 634.15L596.92 638.08L600.85 637.92L600.08 641.78L603.99 642.24L602.62 645.93L606.41 646.99L604.48 650.42L608.06 652.06L605.62 655.15L608.9 657.33Z" fill="#c9a227" stroke="#7a5f17" stroke-width="1.2" stroke-linejoin="round"/>
 <circle cx="575" cy="660" r="30.4" fill="#dfe5ea"/>
 <circle cx="575" cy="660" r="30.4" fill="none" stroke="#cfd6dd" stroke-width="2.0"/>
 <circle cx="575" cy="660" r="30.4" fill="none" stroke="#4b545e" stroke-width="1.1" opacity="0.8"/>
@@ -232,15 +273,43 @@
 <circle cx="575" cy="660" r="1.6" fill="#57636f"/>
 </g>
 <g id="bike-bar">
-<path d="M700 568L697 549" stroke="#57636f" stroke-width="8.4" stroke-linecap="round"/>
-<path d="M700 568L697 549" stroke="url(#bike-chromeGrad)" stroke-width="4.8" stroke-linecap="round"/>
-<path d="M697 549L705 534" stroke="#57636f" stroke-width="6.6" stroke-linecap="round"/>
-<path d="M697 549L705 534" stroke="#cfd6dd" stroke-width="3.4" stroke-linecap="round"/>
-<circle cx="697" cy="549" r="4.8" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.3"/>
-<path d="M705 534C716 532 724 529 731 524" fill="none" stroke="#57636f" stroke-width="7.2" stroke-linecap="round"/>
-<path d="M705 534C716 532 724 529 731 524" fill="none" stroke="url(#bike-chromeGrad)" stroke-width="4.4" stroke-linecap="round"/>
-<path d="M705 534C716 532 724 529 731 524" fill="none" stroke="#f4f7fa" stroke-width="1.1" stroke-linecap="round" opacity="0.8" transform="translate(-0.6 -1.3)"/>
-<rect x="699" y="529" width="13" height="10" rx="3.2" fill="#cfd6dd" stroke="#57636f" stroke-width="1.3" transform="rotate(6 705 534)"/>
+<!-- frame-side cockpit: quill (rises out of the headset, black spacer), threadless stem clamp at the grip anchor, and the sit-up bar sweeping up and back to the grip -->
+<path d="M701.5 568L714.5 548" stroke="#2a2a31" stroke-width="7.6" stroke-linecap="round"/>
+<path d="M701.5 568L714.5 548" stroke="#4b4b56" stroke-width="4.6" stroke-linecap="round"/>
+<path d="M702.9 567.5L715.9 547.5" stroke="#f4f7fa" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+<path d="M714.5 548L720 533" stroke="#57636f" stroke-width="7.6" stroke-linecap="round"/>
+<path d="M714.5 548L720 533" stroke="url(#bike-chromeGrad)" stroke-width="5.0" stroke-linecap="round"/>
+<!-- stem: a short clamp stack around (736,428), axis along the bar end (-20 deg) -->
+<g transform="rotate(-20 736 428)">
+  <rect x="711" y="421.1" width="50" height="4.6" rx="2.2" fill="#8a96a3" stroke="#3d4650" stroke-width="0.9"/>
+  <rect x="721.5" y="417.4" width="29" height="21.2" rx="5.0" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.4"/>
+  <rect x="724.2" y="420.4" width="23.6" height="15.2" rx="3.2" fill="none" stroke="#57636f" stroke-width="0.8" opacity="0.7"/>
+  <path d="M725.6 422.2L746 422.2" stroke="#f4f7fa" stroke-width="1.7" stroke-linecap="round" opacity="0.95"/>
+  <circle cx="727.6" cy="428" r="1.9" fill="#57636f"/><circle cx="743.6" cy="428" r="1.9" fill="#57636f"/>
+  <path d="M724.2 433.2L747.8 433.2" stroke="#57636f" stroke-width="0.9" opacity="0.55"/>
+</g>
+<!-- the bar: from the stem clamp, east, then hooking up and back to the grip end at (735,424) -->
+<path d="M740 428.2C748.6 427 757.4 423.6 762.8 417.6" fill="none" stroke="#57636f" stroke-width="7.0" stroke-linecap="round"/>
+<path d="M740 428.2C748.6 427 757.4 423.6 762.8 417.6" fill="none" stroke="url(#bike-chromeGrad)" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M741.5 426.4C749 425.2 757 422 762 416.4" fill="none" stroke="#f4f7fa" stroke-width="1.0" stroke-linecap="round" opacity="0.8"/>
+<circle cx="762.8" cy="417.6" r="3.6" fill="url(#bike-chromeGrad)" stroke="#57636f" stroke-width="1.3"/>
+<!-- grip: bar tape wrap on the bar end, helping the pelican's hand hold on -->
+<line x1="754.2" y1="424.4" x2="737.4" y2="425.6" stroke="#3a2318" stroke-width="10.6" stroke-linecap="round"/>
+<line x1="754.2" y1="424.4" x2="737.4" y2="425.6" stroke="#5a3a2a" stroke-width="8.6" stroke-linecap="round"/>
+<line x1="752.6" y1="422.6" x2="738.2" y2="423.8" stroke="#8a5a3c" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+<path d="M749.6 419.9L750.5 428.9M745.2 420.2L746.1 429.2M740.8 420.5L741.7 429.5" fill="none" stroke="#2c1810" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+<circle cx="738.4" cy="425.2" r="3.1" fill="#2a1810" stroke="#17120e" stroke-width="0.8"/>
+<!-- brake lever: pivots on the clamp, blade hangs down and forward from the hood nose, clear of the basket -->
+<path d="M737.5 431.5C740.5 434.6 744.2 436.9 748 437.3C750.6 437.4 752.4 436.2 753.2 434" fill="none" stroke="#57636f" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M737.5 431.5C740.5 434.6 744.2 436.9 748 437.3C750.6 437.4 752.4 436.2 753.2 434" fill="none" stroke="#cfd6dd" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="737.6" cy="431.4" r="2.2" fill="#cfd6dd" stroke="#57636f" stroke-width="0.9"/>
+<circle cx="753" cy="433.8" r="1.5" fill="#cfd6dd" stroke="#57636f" stroke-width="0.7"/>
+<!-- front-brake cable: leaves the hood, runs down the front, is clipped to the fork crown and curves to the caliper -->
+<path d="M755.6 430.4C762.6 436.2 766.8 446 766 458C765.2 471 758.6 484 747.6 494C737.2 503.4 726 512 719.4 522C716.4 526.4 715.2 531.4 716.2 537C717 541.6 719.6 546.4 723.6 550" fill="none" stroke="#15151a" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M755.6 430.4C762.6 436.2 766.8 446 766 458C765.2 471 758.6 484 747.6 494C737.2 503.4 726 512 719.4 522C716.4 526.4 715.2 531.4 716.2 537C717 541.6 719.6 546.4 723.6 550" fill="none" stroke="#5a5a68" stroke-width="0.8" stroke-linecap="round" opacity="0.85"/>
+<!-- cable clips -->
+<rect x="711.2" y="521" width="9.4" height="4.2" rx="1.6" fill="#cfd6dd" stroke="#57636f" stroke-width="0.9" transform="rotate(42 715.9 523.1)"/>
+<circle cx="760.4" cy="472" r="2.1" fill="#cfd6dd" stroke="#57636f" stroke-width="0.8"/>
 </g>
 <g id="bike-basket">
 <path d="M748 548C744 566 742 586 742 604C742 620 738 634 732 646" fill="none" stroke="#57636f" stroke-width="3.0" stroke-linecap="round"/>
@@ -440,22 +509,7 @@
 <rect x="785" y="487" width="6" height="9" rx="2" fill="#8a96a3" stroke="#3d4650" stroke-width="0.9"/>
 </g>
 <g id="bike-bar-front">
-<path d="M788 484C796 472 793 456 779 444C769 436 755 431.8 744 431" fill="none" stroke="#57636f" stroke-width="4.0" stroke-linecap="round"/>
-<path d="M788 484C796 472 793 456 779 444C769 436 755 431.8 744 431" fill="none" stroke="#8a96a3" stroke-width="2.0" stroke-linecap="round"/>
-<path d="M785 486C793 474 790 457 777 445C767 437 754 432.6 742 431" fill="none" stroke="#57636f" stroke-width="6.6" stroke-linecap="round"/>
-<path d="M785 486C793 474 790 457 777 445C767 437 754 432.6 742 431" fill="none" stroke="url(#bike-chromeGrad)" stroke-width="3.8" stroke-linecap="round"/>
-<path d="M785 486C793 474 790 457 777 445C767 437 754 432.6 742 431" fill="none" stroke="#f4f7fa" stroke-width="1.0" stroke-linecap="round" opacity="0.85" transform="translate(-0.6 -1.2)"/>
-<line x1="758" y1="434" x2="747" y2="431.6" stroke="#3a2318" stroke-width="11.2" stroke-linecap="round"/><line x1="758" y1="434" x2="747" y2="431.6" stroke="#5a3a2a" stroke-width="9" stroke-linecap="round"/><line x1="755.1" y1="429.5" x2="753.5" y2="436.9" stroke="#3a2318" stroke-width="1.1" opacity="0.85"/><line x1="751.5" y1="428.7" x2="749.9" y2="436.1" stroke="#3a2318" stroke-width="1.1" opacity="0.85"/><line x1="757.5" y1="436.4" x2="746.5" y2="434" stroke="#8a5a3c" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
-<g transform="rotate(-20 736 428)">
-<rect x="721.6" y="421.6" width="29" height="12.8" rx="6.4" fill="#4b3c31" stroke="#17120e" stroke-width="1.3"/>
-<path d="M727 426.4C734 424.8 742 423.4 746.6 423.4" fill="none" stroke="#9a8a7a" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
-<path d="M727.4 431.4C734 431.8 742 431.2 747 430" fill="none" stroke="#1c1512" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-</g>
-<circle cx="749" cy="425.4" r="3.0" fill="#cfd6dd" stroke="#57636f" stroke-width="1"/>
-<circle cx="749" cy="425.4" r="0.9" fill="#57636f"/>
-<path d="M750 428C751.4 433.6 753.4 439 756.4 444" fill="none" stroke="#57636f" stroke-width="3.8" stroke-linecap="round"/>
-<path d="M750 428C751.4 433.6 753.4 439 756.4 444" fill="none" stroke="#f4f7fa" stroke-width="1.6" stroke-linecap="round"/>
-<circle cx="756.8" cy="444.6" r="2.6" fill="#cfd6dd" stroke="#57636f" stroke-width="1"/>
+<!-- the basket and its mount sit in front of the bar, so the front part of the bar is only the bell side and the struts -->
 <g id="bike-bell">
 <path d="M792 474L790 466" stroke="#57636f" stroke-width="2.6" stroke-linecap="round"/>
 <path d="M776 458C775 448 779 443 786 443C793 443 798 448 798 458Z" fill="url(#bike-bellGrad)" stroke="#7a5410" stroke-width="1.3" stroke-linejoin="round"/>
@@ -463,17 +517,12 @@
 <rect x="774" y="457" width="26" height="2.8" rx="1.4" fill="#7a5410"/>
 <circle cx="787" cy="441.6" r="1.6" fill="#7a5410"/>
 </g>
-<path d="M752 431C778 438 796 454 796 478C796 504 791 532 785 554C776 584 753 608 727 631" fill="none" stroke="#15151a" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M752 431C778 438 796 454 796 478C796 504 791 532 785 554C776 584 753 608 727 631" fill="none" stroke="#4a4a56" stroke-width="0.85" stroke-linecap="round" opacity="0.85"/>
-<path d="M695 575L600 570.6L520 567C504 566 482 564.6 468 562.6" fill="none" stroke="#15151a" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M695 575L600 570.6L520 567C504 566 482 564.6 468 562.6" fill="none" stroke="#4a4a56" stroke-width="0.85" stroke-linecap="round" opacity="0.85"/>
-<circle cx="640" cy="571.8" r="2.8" fill="#8a96a3" stroke="#57636f" stroke-width="0.9"/>
-<circle cx="562" cy="568.6" r="2.8" fill="#8a96a3" stroke="#57636f" stroke-width="0.9"/>
 </g>
 <g id="bike-chain">
-<path d="M571.8 629L398.6 646.7M398.6 673.3L571.8 691" fill="none" stroke="#2a3037" stroke-width="5.0" stroke-linecap="butt" opacity="0.28" transform="translate(0 2)"/>
-<path d="M571.8 629L398.6 646.7M398.6 673.3L571.8 691M571.8 691A31.2 31.2 0 1 1 571.8 629M398.6 646.7A13.4 13.4 0 1 1 398.6 673.3" fill="none" stroke="#1d2226" stroke-width="4.2" stroke-linecap="butt"/>
-<path d="M571.8 629L398.6 646.7M398.6 673.3L571.8 691M571.8 691A31.2 31.2 0 1 1 571.8 629M398.6 646.7A13.4 13.4 0 1 1 398.6 673.3" fill="none" stroke="#9aa3ab" stroke-width="2.3" stroke-linecap="butt"/>
-<path d="M571.8 629L398.6 646.7M398.6 673.3L571.8 691M571.8 691A31.2 31.2 0 1 1 571.8 629M398.6 646.7A13.4 13.4 0 1 1 398.6 673.3" fill="none" stroke="#cfd7de" stroke-width="1.0" stroke-dasharray="0.1 4.4" stroke-dashoffset="0.6" stroke-linecap="round" opacity="0.9"/>
+<!-- chain: top and bottom runs are exact external tangents to the 34px chainring (575,660) and the 14px cog (400,656); the path closes around both so it runs over the rear cog and the front half of the ring -->
+<path d="M401.28 669.94L578.11 693.86A34 34 0 0 1 570.34 693.68L398.08 669.87A14 14 0 1 1 401.28 669.94Z" fill="none" stroke="#2a3037" stroke-width="5.0" stroke-linecap="butt" opacity="0.28" transform="translate(0 2)"/>
+<path d="M401.28 669.94L578.11 693.86A34 34 0 0 1 570.34 693.68L398.08 669.87A14 14 0 1 1 401.28 669.94Z" fill="none" stroke="#1d2226" stroke-width="4.2" stroke-linecap="butt"/>
+<path d="M401.28 669.94L578.11 693.86A34 34 0 0 1 570.34 693.68L398.08 669.87A14 14 0 1 1 401.28 669.94Z" fill="none" stroke="#9aa3ab" stroke-width="2.3" stroke-linecap="butt"/>
+<path d="M401.28 669.94L578.11 693.86A34 34 0 0 1 570.34 693.68L398.08 669.87A14 14 0 1 1 401.28 669.94Z" fill="none" stroke="#cfd7de" stroke-width="1.0" stroke-dasharray="0.1 4.36" stroke-dashoffset="0.6" stroke-linecap="round" opacity="0.9"/>
 </g>
 </g>
