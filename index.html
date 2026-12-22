@@ -9,7 +9,7 @@
   :root {
     /* --speed is the seconds of ONE animation "period" (one wheel revolution). The slider sets it
        from 0..3x: 1x = 0.5s/rev. Everything else derives its duration from it with calc(). */
-    --speed: 0.5s;
+    --speed: 0.62s;
     --ink: #f4ecdb;
     --ink-dim: #b9ab95;
     --accent: #f6a623;
@@ -252,8 +252,6 @@
   #pel-eye     { transform-origin: 60% 40%; }
   /* the legs pivot at the hip; the shell's solver (§ leg kinematics) rewrites these two origins and
      generates a per-cycle keyframe set for each leg — see `--leg-near` / `--leg-far` below. */
-  #pel-leg-near { transform-origin: 540px 500px; }
-  #pel-leg-far  { transform-origin: 556px 498px; }
   #env-sun     { transform-origin: 50% 50%; }
   #env-clouds  { transform-origin: 50% 50%; }
   #env-scroll  { transform-origin: 0 0; }
@@ -300,86 +298,6 @@
     76%      { transform: rotate(-2deg) scale(1, 1); }
   }
 
-  /* leg kinematics, precomputed (same model as the JS solver: translate+rotate about the knee? no: about the hip, counter-rotated at the sole so the foot stays flat) */
-  @keyframes leg-cycle-near {
-    0.000% { transform: translate(636.05px, 644.21px) rotate(-2.695deg) translate(-610.00px, -599.00px); }
-    2.778% { transform: translate(637.00px, 654.97px) rotate(-4.232deg) translate(-610.00px, -599.00px); }
-    5.556% { transform: translate(636.06px, 665.74px) rotate(-6.031deg) translate(-610.00px, -599.00px); }
-    8.333% { transform: translate(633.27px, 676.18px) rotate(-8.038deg) translate(-610.00px, -599.00px); }
-    11.111% { transform: translate(628.71px, 685.98px) rotate(-10.206deg) translate(-610.00px, -599.00px); }
-    13.889% { transform: translate(622.51px, 694.83px) rotate(-12.495deg) translate(-610.00px, -599.00px); }
-    16.667% { transform: translate(614.87px, 702.48px) rotate(-14.871deg) translate(-610.00px, -599.00px); }
-    19.444% { transform: translate(606.02px, 708.68px) rotate(-17.300deg) translate(-610.00px, -599.00px); }
-    22.222% { transform: translate(596.23px, 713.25px) rotate(-19.754deg) translate(-610.00px, -599.00px); }
-    25.000% { transform: translate(585.79px, 716.05px) rotate(-22.204deg) translate(-610.00px, -599.00px); }
-    27.778% { transform: translate(575.03px, 717.00px) rotate(-24.620deg) translate(-610.00px, -599.00px); }
-    30.556% { transform: translate(564.26px, 716.06px) rotate(-26.972deg) translate(-610.00px, -599.00px); }
-    33.333% { transform: translate(553.82px, 713.27px) rotate(-29.228deg) translate(-610.00px, -599.00px); }
-    36.111% { transform: translate(544.02px, 708.71px) rotate(-31.350deg) translate(-610.00px, -599.00px); }
-    38.889% { transform: translate(535.17px, 702.51px) rotate(-33.298deg) translate(-610.00px, -599.00px); }
-    41.667% { transform: translate(527.52px, 694.87px) rotate(-35.022deg) translate(-610.00px, -599.00px); }
-    44.444% { transform: translate(521.32px, 686.02px) rotate(-36.465deg) translate(-610.00px, -599.00px); }
-    47.222% { transform: translate(516.75px, 676.23px) rotate(-37.559deg) translate(-610.00px, -599.00px); }
-    50.000% { transform: translate(513.95px, 665.79px) rotate(-38.223deg) translate(-610.00px, -599.00px); }
-    52.778% { transform: translate(513.00px, 655.03px) rotate(-38.363deg) translate(-610.00px, -599.00px); }
-    55.556% { transform: translate(513.94px, 644.26px) rotate(-37.873deg) translate(-610.00px, -599.00px); }
-    58.333% { transform: translate(516.73px, 633.82px) rotate(-36.645deg) translate(-610.00px, -599.00px); }
-    61.111% { transform: translate(521.29px, 624.02px) rotate(-34.584deg) translate(-610.00px, -599.00px); }
-    63.889% { transform: translate(527.49px, 615.17px) rotate(-31.640deg) translate(-610.00px, -599.00px); }
-    66.667% { transform: translate(535.13px, 607.52px) rotate(-27.856deg) translate(-610.00px, -599.00px); }
-    69.444% { transform: translate(543.98px, 601.32px) rotate(-23.410deg) translate(-610.00px, -599.00px); }
-    72.222% { transform: translate(553.77px, 596.75px) rotate(-18.622deg) translate(-610.00px, -599.00px); }
-    75.000% { transform: translate(564.21px, 593.95px) rotate(-13.899deg) translate(-610.00px, -599.00px); }
-    77.778% { transform: translate(574.97px, 593.00px) rotate(-9.631deg) translate(-610.00px, -599.00px); }
-    80.556% { transform: translate(585.74px, 593.94px) rotate(-6.096deg) translate(-610.00px, -599.00px); }
-    83.333% { transform: translate(596.18px, 596.73px) rotate(-3.427deg) translate(-610.00px, -599.00px); }
-    86.111% { transform: translate(605.98px, 601.29px) rotate(-1.633deg) translate(-610.00px, -599.00px); }
-    88.889% { transform: translate(614.83px, 607.49px) rotate(-0.646deg) translate(-610.00px, -599.00px); }
-    91.667% { transform: translate(622.48px, 615.13px) rotate(-0.363deg) translate(-610.00px, -599.00px); }
-    94.444% { transform: translate(628.68px, 623.98px) rotate(-0.677deg) translate(-610.00px, -599.00px); }
-    97.222% { transform: translate(633.25px, 633.77px) rotate(-1.484deg) translate(-610.00px, -599.00px); }
-    100.000% { transform: translate(636.05px, 644.21px) rotate(-2.695deg) translate(-610.00px, -599.00px); }
-  }
-  @keyframes leg-cycle-far {
-    0.000% { transform: translate(513.95px, 665.79px) rotate(-36.913deg) translate(-618.50px, -615.00px); }
-    2.778% { transform: translate(513.00px, 655.03px) rotate(-37.053deg) translate(-618.50px, -615.00px); }
-    5.556% { transform: translate(513.94px, 644.26px) rotate(-36.564deg) translate(-618.50px, -615.00px); }
-    8.333% { transform: translate(516.73px, 633.82px) rotate(-35.335deg) translate(-618.50px, -615.00px); }
-    11.111% { transform: translate(521.29px, 624.02px) rotate(-33.274deg) translate(-618.50px, -615.00px); }
-    13.889% { transform: translate(527.49px, 615.17px) rotate(-30.330deg) translate(-618.50px, -615.00px); }
-    16.667% { transform: translate(535.13px, 607.52px) rotate(-26.546deg) translate(-618.50px, -615.00px); }
-    19.444% { transform: translate(543.98px, 601.32px) rotate(-22.100deg) translate(-618.50px, -615.00px); }
-    22.222% { transform: translate(553.77px, 596.75px) rotate(-17.312deg) translate(-618.50px, -615.00px); }
-    25.000% { transform: translate(564.21px, 593.95px) rotate(-12.589deg) translate(-618.50px, -615.00px); }
-    27.778% { transform: translate(574.97px, 593.00px) rotate(-8.321deg) translate(-618.50px, -615.00px); }
-    30.556% { transform: translate(585.74px, 593.94px) rotate(-4.787deg) translate(-618.50px, -615.00px); }
-    33.333% { transform: translate(596.18px, 596.73px) rotate(-2.118deg) translate(-618.50px, -615.00px); }
-    36.111% { transform: translate(605.98px, 601.29px) rotate(-0.323deg) translate(-618.50px, -615.00px); }
-    38.889% { transform: translate(614.83px, 607.49px) rotate(0.664deg) translate(-618.50px, -615.00px); }
-    41.667% { transform: translate(622.48px, 615.13px) rotate(0.946deg) translate(-618.50px, -615.00px); }
-    44.444% { transform: translate(628.68px, 623.98px) rotate(0.633deg) translate(-618.50px, -615.00px); }
-    47.222% { transform: translate(633.25px, 633.77px) rotate(-0.175deg) translate(-618.50px, -615.00px); }
-    50.000% { transform: translate(636.05px, 644.21px) rotate(-1.385deg) translate(-618.50px, -615.00px); }
-    52.778% { transform: translate(637.00px, 654.97px) rotate(-2.922deg) translate(-618.50px, -615.00px); }
-    55.556% { transform: translate(636.06px, 665.74px) rotate(-4.722deg) translate(-618.50px, -615.00px); }
-    58.333% { transform: translate(633.27px, 676.18px) rotate(-6.728deg) translate(-618.50px, -615.00px); }
-    61.111% { transform: translate(628.71px, 685.98px) rotate(-8.896deg) translate(-618.50px, -615.00px); }
-    63.889% { transform: translate(622.51px, 694.83px) rotate(-11.185deg) translate(-618.50px, -615.00px); }
-    66.667% { transform: translate(614.87px, 702.48px) rotate(-13.561deg) translate(-618.50px, -615.00px); }
-    69.444% { transform: translate(606.02px, 708.68px) rotate(-15.990deg) translate(-618.50px, -615.00px); }
-    72.222% { transform: translate(596.23px, 713.25px) rotate(-18.445deg) translate(-618.50px, -615.00px); }
-    75.000% { transform: translate(585.79px, 716.05px) rotate(-20.894deg) translate(-618.50px, -615.00px); }
-    77.778% { transform: translate(575.03px, 717.00px) rotate(-23.310deg) translate(-618.50px, -615.00px); }
-    80.556% { transform: translate(564.26px, 716.06px) rotate(-25.662deg) translate(-618.50px, -615.00px); }
-    83.333% { transform: translate(553.82px, 713.27px) rotate(-27.918deg) translate(-618.50px, -615.00px); }
-    86.111% { transform: translate(544.02px, 708.71px) rotate(-30.040deg) translate(-618.50px, -615.00px); }
-    88.889% { transform: translate(535.17px, 702.51px) rotate(-31.988deg) translate(-618.50px, -615.00px); }
-    91.667% { transform: translate(527.52px, 694.87px) rotate(-33.712deg) translate(-618.50px, -615.00px); }
-    94.444% { transform: translate(521.32px, 686.02px) rotate(-35.155deg) translate(-618.50px, -615.00px); }
-    97.222% { transform: translate(516.75px, 676.23px) rotate(-36.249deg) translate(-618.50px, -615.00px); }
-    100.000% { transform: translate(513.95px, 665.79px) rotate(-36.913deg) translate(-618.50px, -615.00px); }
-  }
-
   /* ---- paused / stopped ---- */
   #pelican-on-a-bicycle { --p: paused; }
   #pelican-on-a-bicycle.riding { --p: running; }
@@ -388,7 +306,7 @@
 
   #bike-wheel-rear, #bike-wheel-front, #bike-crank, #bike-pedal-near,
   #bike-crank [data-role="pedal-far"],
-  #pel-bob, #pel-head, #pel-wing-fold, #pel-leg-near, #pel-leg-far,
+  #pel-bob, #pel-head, #pel-wing-fold,
   #env-sun, #env-clouds, #env-gulls { animation-timing-function: linear; animation-iteration-count: infinite; }
 
   .riding #bike-wheel-rear, .riding #bike-wheel-front { animation-name: spin-cw; animation-duration: var(--speed); }
@@ -401,15 +319,12 @@
   .riding #pel-head    { animation-name: head-nod; animation-duration: calc(var(--speed) * 0.752); animation-delay: calc(var(--speed) * -0.12); }
   .riding #pel-wing-fold { animation-name: wing-breathe; animation-duration: calc(var(--speed) * 10.4); animation-timing-function: ease-in-out; }
   #pel-wing-fold, #pel-arm { animation-timing-function: linear; animation-iteration-count: infinite; }
-  /* the legs. The keyframes (leg-cycle-near/far) are generated by the kinematics solver in the
-     script below — they depend on the drawn geometry of the parts.
-     Unlike the drivetrain these are always assigned: the page-wide animation-play-state is what
-     stops them, and their 0% keyframe is the crank-at-rest pose (feet flat on the pedals), so a
-     paused page shows the legs exactly as the crank's own 0° rest pose. */
-  #pel-leg-near { animation-name: leg-cycle-near; animation-duration: calc(var(--speed) * 1.6); }
-  #pel-leg-far  { animation-name: leg-cycle-far;  animation-duration: calc(var(--speed) * 1.6); }
-  /* the near thigh rides in #pel-bob as its own group and must turn with the leg */
-  .riding #pel-thigh-near { animation-name: leg-cycle-near; animation-duration: calc(var(--speed) * 1.6); }
+  /* the legs: always assigned (their 0% frame is the drawn rest pose); the page-wide
+     animation-play-state is what stops them, so a paused page shows the legs at rest. */
+  #pel-leg-near, #pel-leg-far { animation-timing-function: linear; animation-iteration-count: infinite; }
+  .riding #pel-leg-near { animation-name: leg-cycle-near; animation-duration: calc(var(--speed) * 1.6); }
+  .riding #pel-leg-far  { animation-name: leg-cycle-far;  animation-duration: calc(var(--speed) * 1.6); }
+  .riding #pel-thigh-near { animation-name: thigh-cycle-near; animation-duration: calc(var(--speed) * 1.6); }
   #pel-thigh-near { animation-timing-function: linear; animation-iteration-count: infinite; }
   .riding #env-sun     { animation-name: sun-pulse; animation-duration: calc(var(--speed) * 17.6); animation-timing-function: ease-in-out; }
   .riding #env-clouds  { animation-name: cloud-drift; animation-duration: calc(var(--speed) * 113); }
@@ -5188,7 +5103,7 @@
     const fxLayer = $("#fx-layer");
     const announce = $("#announce");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const BASE_SECONDS = 0.5;   // 1x -> one wheel revolution every 0.5s
+    const BASE_SECONDS = 0.62;  // 1x -> one wheel revolution every 0.62s (matches --speed in :root)
 
     if (!svg) return;
 
@@ -5239,11 +5154,20 @@
       //        far:  foot path spans x 582..655, y 590..615 -> sole middle (618.5, 615)
       // `pedal` the pedal's centre at t=0 (the platform rect's centre), `top` its top face y —
       //        the sole rests there, so the target T = (pedal.x, top) rides the circle with it.
+      // The legs are flat drawings (no joints): a solve of rotate+stretch about the hip puts the
+      // sole on the pedal's top face. `sole` = the drawn sole (bottom of the webbed foot), `pedal`
+      // = the platform rect centre at t=0, `top` = the platform's top face at t=0.
+      // Each leg is a flat drawing; the thigh group lives in the body and does NOT animate, so
+      // the leg is re-posed so that its TOP (the hip/ankle end, where it tucks under the thigh)
+      // stays put and the leg pivots about it to reach the pedal with its sole. The pivot is
+      // `top` (the leg group's upper end in the drawing); `sole` is the webbed foot.
+      //   near: leg spans y≈472..607; the shin's top is (556, 484); sole ≈ (610, 596)
+      //   far : leg spans y≈472..615; top ≈ (556, 484); sole ≈ (618.5, 614)
       legs: [
-        { name: "near", sel: "#pel-leg-near", hip: [505, 478], sole: [610, 599],
-          pedal: [636.1, 649.2], top: 644.2, extra: "#pel-thigh-near" },
-        { name: "far",  sel: "#pel-leg-far",  hip: [505, 478], sole: [618.5, 615],
-          pedal: [513.9, 670.8], top: 665.8 },
+        { name: "near", sel: "#pel-leg-near", hip: [556, 486], sole: [610, 596],
+          pedal: [636.1, 649.2], top: 644.2, maxScale: 1.28, extra: "#pel-thigh-near", extraMax: 1.12 },
+        { name: "far",  sel: "#pel-leg-far",  hip: [556, 486], sole: [618.5, 614],
+          pedal: [513.9, 670.8], top: 665.8, maxScale: 1.28, extra: "#pel-thigh-near", extraMax: 1.12 },
       ],
       K: 36,
     };
@@ -5264,72 +5188,65 @@
     }
     flagParts();
 
-    // Where the sole has to be at crank angle theta: the middle of the pedal's top face.
+    // Where the sole's rest point goes at crank angle theta: the pedal rides the crank circle
+    // (counter-rotated, so it keeps its level), and the sole keeps its rest offset from the
+    // pedal centre, rotating with the platform's frame (which is fixed in the world: the pedal
+    // counter-rotates and the foot stays flat).
     function soleTarget(leg, theta) {
       const [ax, ay] = RIG.axle;
       const a0 = Math.atan2(leg.pedal[1] - ay, leg.pedal[0] - ax);       // rest angle of its pedal
       const a = a0 + theta * Math.PI / 180;
-      return [
-        ax + RIG.arm * Math.cos(a),
-        ay + RIG.arm * Math.sin(a) + (leg.top - leg.pedal[1]),
-      ];
+      const pc = [ax + RIG.arm * Math.cos(a), ay + RIG.arm * Math.sin(a)];
+      const [ox, oy] = [leg.sole[0] - leg.pedal[0], leg.sole[1] - leg.pedal[1]];
+      const c = Math.cos(-theta * Math.PI / 180), s = Math.sin(-theta * Math.PI / 180);
+      return [pc[0] + ox * c - oy * s, pc[1] + ox * s + oy * c];
     }
 
-    // One pose of a leg at crank angle theta: rotate β about the hip, scale s about the hip.
-    function legPose(leg, theta) {
-      const t = soleTarget(leg, theta);
+    // One pose at theta as an affine map about the hip: rotate the limb to point at the target,
+    // then scale it radially by |T−H|/|S−H| (the limb telescopes). matrix(a,b,c,d,e,f) is linear in
+    // the interpolated quantities, so K frames per turn reproduce the circle (error < 0.1px).
+    function legMatrix(leg, theta, maxScale) {
       const [hx, hy] = leg.hip;
-      const rest = Math.atan2(leg.sole[1] - hy, leg.sole[0] - hx);
+      const T = soleTarget(leg, theta);
       const r0 = Math.hypot(leg.sole[0] - hx, leg.sole[1] - hy);
-      const now = Math.atan2(t[1] - hy, t[0] - hx);
-      const r = Math.hypot(t[0] - hx, t[1] - hy);
-      return { rot: wrap(deg(now - rest)), scale: r / r0 };
+      const th0 = Math.atan2(leg.sole[1] - hy, leg.sole[0] - hx);
+      const r = Math.hypot(T[0] - hx, T[1] - hy);
+      const beta = Math.atan2(T[1] - hy, T[0] - hx) - th0;
+      const sigma = Math.min(maxScale || Infinity, r / r0);   // the limb may stretch only so far
+      const cb = Math.cos(beta) * sigma, sb = Math.sin(beta) * sigma;
+      return [cb, sb, -sb, cb, hx - (cb * hx - sb * hy), hy - (sb * hx + cb * hy)];
     }
 
-    // Generate the keyframe sets and the hip origins, and push them into the document.
+    // Generate the keyframe sets, push them into the document. transform-origin is 0 0: the
+    // matrix is about the origin in user space, independent of the element's own box.
     function installLegKeyframes() {
       const K = RIG.K;
       let css = "";
       for (const leg of RIG.legs) {
-        // the leg is a flat drawing: a rigid rotate+scale about the hip would turn the foot
-        // (and the thigh) upside down as the pedal comes round — give the whole pose a
-        // counter-rotation of the same angle at the sole so the foot stays flat on the
-        // platform while the limb follows the pedal circle.
-        const [hx, hy] = leg.hip;
         let frames = "";
         for (let k = 0; k <= K; k++) {
-          const p = legPose(leg, k === K ? 0 : k * 360 / K);      // k=K repeats k=0: no seam
-          const tx = hx + p.scale * Math.cos(p.rot * Math.PI / 180) * (leg.sole[0] - hx)
-                       - p.scale * Math.sin(p.rot * Math.PI / 180) * (leg.sole[1] - hy);
-          const ty = hy + p.scale * Math.sin(p.rot * Math.PI / 180) * (leg.sole[0] - hx)
-                       + p.scale * Math.cos(p.rot * Math.PI / 180) * (leg.sole[1] - hy);
-          frames += `  ${(k * 100 / K).toFixed(3)}% { transform: translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) ` +
-                    `rotate(${(-p.rot).toFixed(3)}deg) translate(${(-leg.sole[0]).toFixed(2)}px, ${(-leg.sole[1]).toFixed(2)}px); }\n`;
+          const m = legMatrix(leg, k === K ? 0 : k * 360 / K, leg.maxScale);   // k=K repeats k=0: no seam
+          frames += `  ${(k * 100 / K).toFixed(3)}% { transform: matrix(${m.map((v) => v.toFixed(5)).join(",")}); }\n`;
         }
-        css += `@keyframes leg-cycle-${leg.name} {\n${frames}}\n`;
-
-        // the hip is the pivot for the leg group and (near leg) its feathered thigh. The parts
-        // carry an inline transform-origin on these groups, so set it inline (important).
-        for (const sel of [leg.sel, leg.extra].filter(Boolean)) {
-          const el = svg.querySelector(sel);
-          if (el) el.style.setProperty("transform-origin", `${leg.hip[0]}px ${leg.hip[1]}px`, "important");
+        css += `@keyframes leg-cycle-${leg.name} {\n${frames}\n}\n`;
+        const el = svg.querySelector(leg.sel);
+        if (el) el.style.setProperty("transform-origin", "0 0", "important");
+        // the near thigh (in the body, over the leg) stretches a little with the leg
+        if (leg.extra) {
+          let f2 = "";
+          for (let k = 0; k <= K; k++) {
+            const m = legMatrix(leg, k === K ? 0 : k * 360 / K, leg.extraMax);
+            f2 += `  ${(k * 100 / K).toFixed(3)}% { transform: matrix(${m.map((v) => v.toFixed(5)).join(",")}); }\n`;
+          }
+          css += `@keyframes thigh-cycle-${leg.name} {\n${f2}}\n`;
+          const te = svg.querySelector(leg.extra);
+          if (te) te.style.setProperty("transform-origin", "0 0", "important");
         }
       }
       const st = document.createElement("style");
       st.id = "pab-leg-keyframes";
       st.textContent = css;
       document.head.appendChild(st);
-
-      // the near thigh lives in its own group inside #pel-bob: it must turn with the leg
-      const leg = RIG.legs.find((l) => l.extra);
-      if (leg) {
-        const st2 = document.createElement("style");
-        st2.id = "pab-leg-rules";
-        st2.textContent = `${leg.extra} { animation-name: leg-cycle-${leg.name}; ` +
-          `animation-duration: calc(var(--speed) * 1.6); animation-timing-function: linear; ` +
-          `animation-iteration-count: infinite; }`;
-        document.head.appendChild(st2);
-      }
     }
     installLegKeyframes();
 
