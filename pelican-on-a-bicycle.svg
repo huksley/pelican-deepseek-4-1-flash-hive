@@ -1496,10 +1496,6 @@
 <path d="M800 660L887.4 604.6" fill="none" stroke="#cfd6dd" stroke-width="1.4" stroke-linecap="round"/>
 <circle cx="887.4" cy="604.6" r="2.4" fill="#8a96a3" stroke="#57636f" stroke-width="0.8"/>
 <circle cx="800" cy="660" r="2.6" fill="#8a96a3" stroke="#57636f" stroke-width="0.8"/>
-
-<path d="M712.4 616C716.6 602 723 589.6 731.6 579.4" fill="none" stroke="#57636f" stroke-width="3.0" stroke-linecap="round"/>
-<path d="M712.4 616C716.6 602 723 589.6 731.6 579.4" fill="none" stroke="#cfd6dd" stroke-width="1.5" stroke-linecap="round"/>
-<circle cx="731.6" cy="579.4" r="2.4" fill="#8a96a3" stroke="#57636f" stroke-width="0.8"/>
 </g>
 <g id="bike-fork">
 
@@ -1728,8 +1724,6 @@
 <path d="M782.6 542.6C778.6 548 774 551.8 768.6 555.4C758.4 562.2 748.6 566.6 740.4 573.6C732.4 580.4 726.4 588.6 722.6 596.6C721.4 599.4 721 602 721.4 604.6" fill="none" stroke="#cfd6dd" stroke-width="1.6" stroke-linecap="round"/>
 <circle cx="739.6" cy="542.4" r="2.2" fill="#8a96a3" stroke="#57636f" stroke-width="0.8"/>
 <circle cx="782.6" cy="542.6" r="2.2" fill="#8a96a3" stroke="#57636f" stroke-width="0.8"/>
-<circle cx="712" cy="602.6" r="2.4" fill="#cfd6dd" stroke="#57636f" stroke-width="0.8"/>
-<circle cx="721.4" cy="604.6" r="2.4" fill="#cfd6dd" stroke="#57636f" stroke-width="0.8"/>
 <clipPath id="bike-basketClip"><path d="M730 500L737 487L783 487L790 500L787 538C777 547 752 549 734 540Z"/></clipPath>
 <path d="M730 500L737 487L783 487L790 500L787 538C777 547 752 549 734 540Z" fill="#8a5f2a"/>
 <g clip-path="url(#bike-basketClip)">
