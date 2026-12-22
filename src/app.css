@@ -100,5 +100,6 @@ body.is-riding .bar #ride .glyph { color: #fff; }
 
 @media (max-width: 720px) {
   .hud { padding: 10px; }
-  .hud .right { display: none; }
+  .hud .stat .v { font-size: 15px; }
+  .bar .speed input { width: 96px; }
 }
