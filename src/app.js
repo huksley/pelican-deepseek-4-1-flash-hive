@@ -49,12 +49,12 @@ const state = {
   speedX: 1,            // the slider value (0..3)
   curX: 0,              // eased current speed multiplier
   dist: 0,
-  fish: 0,
   best: 0,
   t0: 0,
   last: 0,
   fishTimer: 1.2,
-  fish: [],             // active fish in flight
+  inFlight: [],          // active fish in flight
+  eaten: 0,              // fish eaten this session
   shake: 0,
   bell: 0,
 };
@@ -159,7 +159,7 @@ function spawnFish() {
     // svg-space path for collision: y in % of the 900-unit viewBox
     caught: false,
   };
-  state.fish.push(f);
+  state.inFlight.push(f);
   return f;
 }
 
@@ -185,15 +185,15 @@ function renderFish(f) {
 
 function catchFish(f) {
   f.caught = true;
-  state.fish = state.fish.filter((x) => x !== f);
+  state.inFlight = state.inFlight.filter((x) => x !== f);
   f.el.classList.add("caught");
   // the pelican snaps at it: a short bite on the pouch
   svg.classList.remove("biting");
   void svg.getBoundingClientRect();
   svg.classList.add("biting");
   setTimeout(() => svg.classList.remove("biting"), 420);
-  state.fish += 1;
-  if (els.hudFish) els.hudFish.textContent = String(state.fish);
+  state.eaten += 1;
+  if (els.hudFish) els.hudFish.textContent = String(state.eaten);
   bumpHud(els.hudFish);
   state.shake = 1;
   flyToPouch(f.el);
@@ -257,9 +257,9 @@ function frame() {
   state.fishTimer -= dt;
   if (state.fishTimer <= 0) {
     state.fishTimer = (PHYS.fishEvery[0] + Math.random() * (PHYS.fishEvery[1] - PHYS.fishEvery[0])) / Math.max(0.7, state.curX);
-    if (state.fish.length < 4) spawnFish();
+    if (state.inFlight.length < 4) spawnFish();
   }
-  for (const f of state.fish) {
+  for (const f of state.inFlight) {
     f.t += dt;
     renderFish(f);
     if (!f.caught && f.t > f.dur * 0.12 && f.t < f.dur * 0.88) {
@@ -269,7 +269,7 @@ function frame() {
       const dx = (x - px) * 12, dy = (y - py) * 9;   // to svg units
       if (Math.hypot(dx, dy) < PHYS.fishRadius) catchFish(f);
     }
-    if (f.t > f.dur) { f.el.remove(); state.fish = state.fish.filter((x) => x !== f); }
+    if (f.t > f.dur) { f.el.remove(); state.inFlight = state.inFlight.filter((x) => x !== f); }
   }
 
   updateHud();
