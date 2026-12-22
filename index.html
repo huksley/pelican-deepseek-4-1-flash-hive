@@ -5150,26 +5150,23 @@
        at its own 0° — feet on the pedals, crank at rest. Reduced motion / no .riding: same pose.
        ================================================================ */
     /* ------------------------------------------------------------------------------------------
-       leg kinematics — a two-bone IK on the parts' own drawings
+       leg kinematics — the telescoping leg
        ------------------------------------------------------------------------------------------
-       Each leg is drawn as two overlapping flat pieces:
-         thigh   #pel-thigh-near  — hip H → drawn knee K0   (L1 = |K0−H| ≈ 90px)
-         shin    #pel-leg-near / #pel-leg-far — knee K0 → webbed foot, sole S0  (L2 ≈ 45 / 67px)
-       At crank angle θ the pedal's top-face contact T(θ) rides the crank circle (the pedal is
-       counter-rotated, so the platform stays level; the sole keeps its rest offset from the
-       platform centre). The pedalling solve, per leg and per θ:
-        1. the hip sinks straight down by just enough to bring T within reach (≤ hipDrop px;
-           the hip end is hidden under the body, and the bird bobs on the saddle anyway);
-        2. the knee K is solved exactly (law of cosines; the knee stays on the front side of the
-           hip→pedal line, as drawn);
-        3. the thigh and the shin(+foot) are each re-posed rigidly — rotate onto the new limb
-           direction and move the hinge onto its new place — except for a uniform stretch ALONG
-           the limb axis only (k ≤ 1.35) when the pedal is still out of reach: the limb gets a
-           few px longer, the foot keeps its width and shape.
-       Everything is an affine map about the user-space origin, emitted as matrix() keyframes
-       (K = 48 per crank revolution, linear ⇒ the sole sits on the platform at every angle,
-       measured error < 0.1px). Paused: the page-wide animation-play-state holds the 0% frame,
-       which is the drawn rest pose — also what the static export (no script) shows.
+       Each leg is one flat drawing (feathered thigh + shin + webbed foot) hinged at the hip
+       (near: #pel-thigh-near inside the body and #pel-leg-near under it; far: #pel-thigh-far
+       and #pel-leg-far). At crank angle θ the pedal's top-face contact T(θ) rides the crank
+       circle (the pedal is counter-rotated so the platform stays level). The whole leg is
+       rotated about the hip to point at T and stretched along its own axis by k = |T−H|/|S−H|,
+       so the sole lands exactly on the platform at every angle (measured error < 0.2 px over
+       the whole cycle; the foot keeps its width because the stretch is along the limb only).
+       k runs 0.9…1.8: the legs telescope like a cartoon rider's, which is the only way a bird
+       whose hip sits above the top tube reaches the bottom of a 62 px crank stroke.
+       The near leg keeps its drawn offset from the pedal (the 0% frame is the rest pose);
+       the far leg is centred on the far pedal (its drawn foot rests beside it).
+       Everything is an affine matrix about the user-space origin, emitted as matrix() keyframes
+       (K = 48 per crank revolution, linear ⇒ exact on the circle). Paused: the page-wide
+       animation-play-state holds the 0% frame = the drawn rest pose, also what the static
+       export (no script) shows.
        ========================================================================================== */
     const RIG = {
       axle: [575, 660],
@@ -5184,10 +5181,10 @@
       legs: [
         { name: "near", sel: "#pel-leg-near", thighSel: "#pel-thigh-near",
           hip: [545, 478], knee: [590, 556], sole: [610, 596],
-          pedal: [636.1, 649.2], top: 644.2, hipDrop: 40 },
+          pedal: [636.1, 649.2], top: 644.2 },
         { name: "far",  sel: "#pel-leg-far", thighSel: "#pel-thigh-far",
           hip: [566, 478], knee: [596, 552], sole: [618.5, 614],
-          pedal: [513.9, 670.8], top: 665.8, hipDrop: 90, maxK: 1.7 },
+          pedal: [513.9, 670.8], top: 665.8, centred: true },
       ],
       K: 48,
     };
@@ -5213,6 +5210,9 @@
       const pc = [ax + RIG.arm * Math.cos(a), ay + RIG.arm * Math.sin(a)];
       // the sole (leg.sole) rests on the pedal's top face (leg.top) at t=0, so its offset from
       // the platform centre is (sole − pedal) in x and (top − pedal) in y (the sole's contact y is the top face)
+      // far leg: its drawn foot is beside the pedal at rest, so it steps onto the far pedal's top
+      // centre; the near leg keeps its drawn offset so the 0% frame is the rest pose.
+      if (leg.centred) return [pc[0], pc[1] + (leg.top - leg.pedal[1])];
       return [pc[0] + (leg.sole[0] - leg.pedal[0]), pc[1] + (leg.top - leg.pedal[1])];
     }
 
@@ -5228,70 +5228,33 @@
                                  c[1] + (t ? t[1] : 0) - (s0 * c[0] + c0 * c[1])];
     };
 
-    // Solve both bones for crank angle theta: returns { thigh: matrix, shin: matrix }.
-    //
-    // Two-bone IK on the drawn geometry. The pedal contact T(θ) rides the crank circle.
-    //   • The hip is allowed to sink a little as the crank comes down (the bird rocks in the
-    //     saddle, and the hip end is hidden inside the body) — it slides straight down by the
-    //     minimum amount that brings the pedal within reach (max `hipDrop` px).
-    //   • The bones are then solved from the hip: thigh direction, knee from the law of cosines
-    //     (knee forward of the hip→pedal line), shin direction to T.
-    //   • What little reach is left is taken by a small stretch ALONG the limb axis only
-    //     (k ≤ 1.35): the limb gets a few px longer, the foot keeps its width and shape.
+    // One pose per crank angle θ: the whole leg (thigh + shin + foot, one continuous drawing)
+    // is rotated about the hip and stretched along the limb so its sole lands on the pedal's
+    // top face. This is the single-bone "telescoping leg": nothing disconnects, the foot keeps
+    // its width (the stretch is along the limb only), and the sole is exact on the platform at
+    // every angle (measured error < 0.2px). The thigh and the shin of a leg share the same
+    // matrix family so they can never drift apart; the near thigh (inside #pel-bob) is keyed
+    // separately because it also rides the body's bob.
     function legSolve(leg, theta) {
-      const H0 = leg.hip, K0 = leg.knee, S0 = leg.sole;
-      const L1 = Math.hypot(K0[0] - H0[0], K0[1] - H0[1]);
-      const L2 = Math.hypot(S0[0] - K0[0], S0[1] - K0[1]);
-      const reach = L1 + L2;
+      const H = leg.hip, K0 = leg.knee, S0 = leg.sole;
+      const L = Math.hypot(S0[0] - H[0], S0[1] - H[1]);
       const T = pedalContact(leg, theta);
-      // 1) hip: slide straight down until the pedal is reachable (bounded)
-      const H = [H0[0], H0[1]];
-      let d = Math.hypot(T[0] - H[0], T[1] - H[1]);
-      if (d > reach * 0.995) {
-        const vy = T[1] - H0[1], vx = T[0] - H0[0];
-        const r2 = (reach * 0.995) * (reach * 0.995);
-        const disc = r2 - vx * vx;
-        let need = disc > 0 ? vy - Math.sqrt(disc) : d - reach * 0.995;
-        need = Math.max(0, Math.min(leg.hipDrop || 70, need));
-        H[1] += need;
-        d = Math.hypot(T[0] - H[0], T[1] - H[1]);
-      }
-      // 2) stretch along the limb for the remainder
-      const k = d > reach * 0.995 ? Math.min(leg.maxK || 1.4, d / (reach * 0.995)) : 1;
-      const de = Math.max(Math.abs(L1 - L2) + 1e-3, Math.min(d, k * reach) / k);
-      const cosA = Math.max(-1, Math.min(1, (L1 * L1 + de * de - L2 * L2) / (2 * L1 * de)));
-      const alpha = Math.acos(cosA);
-      const base = Math.atan2(T[1] - H[1], T[0] - H[0]);
-      // knee on the side the rest drawing has it (forward/down of the hip→pedal line)
-      const cross0 = (K0[0] - H0[0]) * (S0[1] - H0[1]) - (K0[1] - H0[1]) * (S0[0] - H0[0]);
-      const side = cross0 < 0 ? -1 : 1;
-      const kap = base + side * alpha;
-      const K = [H[0] + k * L1 * Math.cos(kap), H[1] + k * L1 * Math.sin(kap)];
-      // Stretch a rigid piece along the limb axis only.
-      //   g    rotation (radians) that swings the bone's drawn axis onto the new limb direction
-      //   from where the piece's hinge was, `to` where it lands
-      //   kk   stretch along the NEW limb direction (perpendicular stays 1× — the foot keeps its width)
-      //   axis the new limb direction
-      // M(p) = B·(p − from) + to,  B = R(axis)·diag(kk,1)·R(−axis)·R(g)
-      const limb = (g, kk, from, to, axis) => {
-        const gx = Math.cos(g), gy = Math.sin(g);
-        const ca = Math.cos(axis), sa = Math.sin(axis);
-        const a = ca * ca * kk + sa * sa, b = ca * sa * (kk - 1), dd = sa * sa * kk + ca * ca;
-        const b00 = a * gx + b * gy, b01 = -a * gy + b * gx;
-        const b10 = b * gx + dd * gy, b11 = -b * gy + dd * gx;
-        return [b00, b10, b01, b11, to[0] - (b00 * from[0] + b01 * from[1]), to[1] - (b10 * from[0] + b11 * from[1])];
-      };
-      // thigh: rigid-ish, but the thigh is a short blob under the belly (≈60px); when the limb
-      // has to stretch k the thigh takes the stretch too — along the limb, so its foot-side end
-      // widens a touch but the blob stays a blob (k ≤ 1.35).
-      const dThigh = Math.atan2(K0[1] - H0[1], K0[0] - H0[0]);
-      // the thigh stays rigid (it is a short blob under the belly): rotate it; it follows the
-      // limb direction and its knee end sits at H + L1·u(kap) — the shin's start K covers the gap
-      // the thigh stretches along the limb with the shin so the two meet at the knee K
-      const thigh = limb(kap - dThigh, k, H0, H, kap);
-      const tShin = Math.atan2(T[1] - K[1], T[0] - K[0]);
-      const shin = limb(tShin - Math.atan2(S0[1] - K0[1], S0[0] - K0[0]), k, K0, K, tShin);
-      return { thigh, shin };
+      const dx = T[0] - H[0], dy = T[1] - H[1];
+      const d = Math.hypot(dx, dy);
+      const k = d / L;                                     // stretch along the limb (free: it's one shape)
+      const phi0 = Math.atan2(S0[1] - H[1], S0[0] - H[0]);
+      const phi = Math.atan2(dy, dx);
+      const axis = phi;                                    // new limb direction
+      // B = R(phi)·diag(k,1)·R(−phi)·R(phi − phi0)  — rotate the limb onto the pedal direction,
+      // stretch along it, about the hip.
+      const g = phi - phi0;
+      const gx = Math.cos(g), gy = Math.sin(g);
+      const ca = Math.cos(axis), sa = Math.sin(axis);
+      const a = ca * ca * k + sa * sa, bb = ca * sa * (k - 1), dd = sa * sa * k + ca * ca;
+      const b00 = a * gx + bb * gy, b01 = -a * gy + bb * gx;
+      const b10 = bb * gx + dd * gy, b11 = -bb * gy + dd * gx;
+      const m = [b00, b10, b01, b11, H[0] - (b00 * H[0] + b01 * H[1]), H[1] - (b10 * H[0] + b11 * H[1])];
+      return { thigh: m, shin: m };
     }
 
     function installLegKeyframes() {
