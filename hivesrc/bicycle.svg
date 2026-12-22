@@ -18,6 +18,24 @@
   <radialGradient id="bike-hubGrad" cx="0.4" cy="0.35" r="0.75">
     <stop offset="0" stop-color="#b9c2cb"/><stop offset="1" stop-color="#6f7a86"/>
   </radialGradient>
+  <linearGradient id="bike-basketShade" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3a2208" stop-opacity="0.42"/><stop offset="0.16" stop-color="#3a2208" stop-opacity="0.16"/>
+    <stop offset="0.34" stop-color="#3a2208" stop-opacity="0.04"/><stop offset="0.52" stop-color="#fff6dc" stop-opacity="0.0"/>
+    <stop offset="0.68" stop-color="#fff6dc" stop-opacity="0.20"/><stop offset="0.84" stop-color="#fff6dc" stop-opacity="0.08"/>
+    <stop offset="1" stop-color="#3a2208" stop-opacity="0.34"/>
+  </linearGradient>
+  <linearGradient id="bike-basketFoot" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a1606" stop-opacity="0"/><stop offset="0.62" stop-color="#2a1606" stop-opacity="0.05"/><stop offset="1" stop-color="#2a1606" stop-opacity="0.3"/>
+  </linearGradient>
+  <linearGradient id="bike-basketInL" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2a1606" stop-opacity="0.55"/><stop offset="1" stop-color="#2a1606" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="bike-basketInR" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff6dc" stop-opacity="0"/><stop offset="0.65" stop-color="#fff6dc" stop-opacity="0.16"/><stop offset="1" stop-color="#3a2208" stop-opacity="0.2"/>
+  </linearGradient>
+  <radialGradient id="bike-basketFloor" cx="0.42" cy="0.3" r="0.75">
+    <stop offset="0" stop-color="#7a5528"/><stop offset="0.55" stop-color="#5a3a18"/><stop offset="1" stop-color="#2e1a08"/>
+  </radialGradient>
 </defs>
 <!-- wheels: all geometry radiates from the hub centres (400,660) / (800,660) -->
 <g id="bike-wheels">
@@ -205,15 +223,29 @@
 <path d="M708.4 605.4L715.6 605.4" stroke="#57636f" stroke-width="0.8" opacity="0.7"/>
 </g>
 <g id="bike-saddle">
-<!-- saddle on its post head: top line at y=505 across the hammock, nose at x=560, back at x=450, rails and coil springs under it -->
-<path d="M455 520L463 522.2M455 523.6L463 529M455 527.2L463 533M455 530.8L463 537" fill="none" stroke="#57636f" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M455 520L463 522.2M455 523.6L463 529M455 527.2L463 533M455 530.8L463 537" fill="none" stroke="#cfd6dd" stroke-width="1.0" stroke-linecap="round"/>
-<path d="M466 520L474 522.2M466 523.6L474 529M466 527.2L474 533M466 530.8L474 537" fill="none" stroke="#57636f" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M466 520L474 522.2M466 523.6L474 529M466 527.2L474 533M466 530.8L474 537" fill="none" stroke="#cfd6dd" stroke-width="1.0" stroke-linecap="round"/>
-<path d="M452 534.4L474 534.4" stroke="#57636f" stroke-width="3.4" stroke-linecap="round"/>
-<path d="M452 534.4L474 534.4" stroke="#cfd6dd" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M500 533.6L548 515.4C552 514 553 512 551.6 510.6" fill="none" stroke="#57636f" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M500 533.6L548 515.4C552 514 553 512 551.6 510.6" fill="none" stroke="#cfd6dd" stroke-width="1.1" stroke-linecap="round"/>
+<!-- saddle on its post head: top line at y=505 across the hammock, nose at x=560, back at x=450;
+     two coil springs under the black cantle (stacked turns, drawn in front of the rail), sitting on a rear
+     rail bar; the rail bar meets the rail that sweeps forward to the post clamp, and the post head is at (511,521) -->
+<!-- coil springs: back spring (cx 458.6) and front spring (cx 470.4), their tops tucked under the leather at y 521 -->
+<g fill="none" stroke="#3d4650" stroke-width="2.1">
+  <ellipse cx="458.6" cy="522" rx="4.9" ry="1.8"/><ellipse cx="458.6" cy="524.3" rx="4.9" ry="1.8"/><ellipse cx="458.6" cy="526.6" rx="4.9" ry="1.8"/><ellipse cx="458.6" cy="528.9" rx="4.9" ry="1.8"/><ellipse cx="458.6" cy="531.2" rx="4.9" ry="1.8"/>
+  <ellipse cx="470.6" cy="522" rx="4.9" ry="1.8"/><ellipse cx="470.6" cy="524.3" rx="4.9" ry="1.8"/><ellipse cx="470.6" cy="526.6" rx="4.9" ry="1.8"/><ellipse cx="470.6" cy="528.9" rx="4.9" ry="1.8"/><ellipse cx="470.6" cy="531.2" rx="4.9" ry="1.8"/>
+</g>
+<g fill="none" stroke="#d3dae1" stroke-width="0.9" stroke-dasharray="2.6 1.9" opacity="0.9">
+  <ellipse cx="458.6" cy="521.6" rx="4.9" ry="1.6"/><ellipse cx="458.6" cy="523.9" rx="4.9" ry="1.6"/><ellipse cx="458.6" cy="526.2" rx="4.9" ry="1.6"/><ellipse cx="458.6" cy="528.5" rx="4.9" ry="1.6"/>
+  <ellipse cx="470.6" cy="521.6" rx="4.9" ry="1.6"/><ellipse cx="470.6" cy="523.9" rx="4.9" ry="1.6"/><ellipse cx="470.6" cy="526.2" rx="4.9" ry="1.6"/><ellipse cx="470.6" cy="528.5" rx="4.9" ry="1.6"/>
+</g>
+<!-- rear rail bar the springs stand on: from the back eyelet (452,534.4) under both coils to the clamp block at (476.5,534.2) -->
+<path d="M452 534.2L477 534.2" stroke="#57636f" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M452 534.2L477 534.2" stroke="#cfd6dd" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="452" cy="534.2" r="2.6" fill="#8a96a3" stroke="#57636f" stroke-width="0.8"/>
+<!-- clamp block on the rail bar + the rail sweeping forward to the post head / nose bracket -->
+<rect x="476.4" y="531.2" width="7.2" height="6.4" rx="1.8" fill="#8a96a3" stroke="#57636f" stroke-width="1.0"/>
+<circle cx="480" cy="534.4" r="1.5" fill="#57636f"/>
+<path d="M483.4 534C497 529.4 520 522.4 538 516.6C546.6 514 551.6 512.6 552.4 510.6" fill="none" stroke="#57636f" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M483.4 534C497 529.4 520 522.4 538 516.6C546.6 514 551.6 512.6 552.4 510.6" fill="none" stroke="#cfd6dd" stroke-width="1.2" stroke-linecap="round"/>
+<!-- nose bracket (the tiny clamp under the nose) -->
+<path d="M548.4 512.4L553 512.8" stroke="#57636f" stroke-width="3.0" stroke-linecap="round"/>
 <!-- leather cover: back at x=450, highest at y=505, nose at x=560 -->
 <path d="M449.6 513.4C447.4 507.6 450.6 503.6 456.4 502.6C473 500 490 499.6 510 500.2C526 500.6 540 500.4 548.6 501.6C555.4 502.8 560.2 505.4 560 508.8C559.8 512 556.4 513.6 550.4 513.4L532 512.6C514 517.6 490 522.6 470 522.6C458.6 522.6 451.4 518.6 449.6 513.4Z" fill="url(#bike-saddleGrad)" stroke="#2a1810" stroke-width="1.8" stroke-linejoin="round"/>
 <path d="M456 504.6C475 500.8 510 500 536 501.8C545 502.4 552 504.6 556.6 507.8" fill="none" stroke="#9a6a48" stroke-width="2.0" stroke-linecap="round" opacity="0.9"/>
@@ -316,12 +348,12 @@
 <path d="M737.5 431.5C740.5 434.6 744.2 436.9 748 437.3C750.6 437.4 752.4 436.2 753.2 434" fill="none" stroke="#cfd6dd" stroke-width="1.8" stroke-linecap="round"/>
 <circle cx="737.6" cy="431.4" r="2.2" fill="#cfd6dd" stroke="#57636f" stroke-width="0.9"/>
 <circle cx="753" cy="433.8" r="1.5" fill="#cfd6dd" stroke="#57636f" stroke-width="0.7"/>
-<!-- front-brake cable: leaves the hood, runs down the front, is clipped to the fork crown and curves to the caliper -->
-<path d="M755.6 430.4C762.6 436.2 766.8 446 766 458C765.2 471 758.6 484 747.6 494C737.2 503.4 726 512 719.4 522C716.4 526.4 715.2 531.4 716.2 537C717 541.6 719.6 546.4 723.6 550" fill="none" stroke="#15151a" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M755.6 430.4C762.6 436.2 766.8 446 766 458C765.2 471 758.6 484 747.6 494C737.2 503.4 726 512 719.4 522C716.4 526.4 715.2 531.4 716.2 537C717 541.6 719.6 546.4 723.6 550" fill="none" stroke="#5a5a68" stroke-width="0.8" stroke-linecap="round" opacity="0.85"/>
+<!-- front-brake cable: leaves the lever blade, drops in front of the head tube (clear of the basket stays), is clipped to the head tube and runs straight down into the caliper's barrel adjuster -->
+<path d="M752.6 434.6C749.4 442 744.4 452 738.4 462C730.6 474.6 722 488 717.2 504C714.6 514 713.4 528 713.6 544C713.8 558 714 574 713.8 590C713.8 594 713.8 597 714 600" fill="none" stroke="#15151a" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M752.6 434.6C749.4 442 744.4 452 738.4 462C730.6 474.6 722 488 717.2 504C714.6 514 713.4 528 713.6 544C713.8 558 714 574 713.8 590C713.8 594 713.8 597 714 600" fill="none" stroke="#5a5a68" stroke-width="0.8" stroke-linecap="round" opacity="0.85"/>
 <!-- cable clips -->
-<rect x="711.2" y="521" width="9.4" height="4.2" rx="1.6" fill="#cfd6dd" stroke="#57636f" stroke-width="0.9" transform="rotate(42 715.9 523.1)"/>
-<circle cx="760.4" cy="472" r="2.1" fill="#cfd6dd" stroke="#57636f" stroke-width="0.8"/>
+<rect x="709.6" y="536" width="9.4" height="4.2" rx="1.6" fill="#cfd6dd" stroke="#57636f" stroke-width="0.9" transform="rotate(86 714.3 538.1)"/>
+<circle cx="722.6" cy="486" r="2.1" fill="#cfd6dd" stroke="#57636f" stroke-width="0.8"/>
 </g>
 <g id="bike-basket">
 <!-- basket stays: the left one drops from the back of the basket base straight to the fork-crown eyelet;
@@ -503,11 +535,9 @@
 <line x1="777.4" y1="537" x2="777.4" y2="539" stroke="#5e3f1a" stroke-width="1.7" opacity="0.5"/>
 <line x1="778" y1="541" x2="778" y2="543" stroke="#5e3f1a" stroke-width="1.7" opacity="0.5"/>
 <line x1="777.5" y1="545" x2="777.5" y2="547" stroke="#5e3f1a" stroke-width="1.7" opacity="0.5"/>
-<rect x="724" y="486" width="18" height="64" fill="#3a2208" opacity="0.32"/>
-<rect x="742" y="486" width="7" height="64" fill="#3a2208" opacity="0.10"/>
-<rect x="760" y="486" width="20" height="64" fill="#fff6dc" opacity="0.17"/>
-<rect x="782" y="486" width="12" height="64" fill="#3a2208" opacity="0.26"/>
-<rect x="730" y="530" width="62" height="20" fill="#2a1606" opacity="0.22"/>
+<!-- soft shading on the body: a left-to-right dark->light->dark gradient (basket is a cylinder), and a bottom shadow -->
+<rect x="724" y="486" width="72" height="66" fill="url(#bike-basketShade)"/>
+<rect x="724" y="486" width="72" height="66" fill="url(#bike-basketFoot)"/>
 </g>
 <path d="M730 500L737 487L783 487L790 500L787 538C777 547 752 549 734 540Z" fill="none" stroke="#5e3f1a" stroke-width="1.9" stroke-linejoin="round"/>
 <clipPath id="bike-basketIn"><ellipse cx="760" cy="487.4" rx="30.6" ry="8"/></clipPath>
@@ -518,32 +548,42 @@
 <rect x="728" y="484.4" width="66" height="2" fill="#7a5528"/>
 <rect x="728" y="487.6" width="66" height="2" fill="#8a6234"/>
 <rect x="728" y="490.8" width="66" height="2" fill="#7a5528"/>
-<rect x="728" y="476" width="15" height="18" fill="#2a1606" opacity="0.45"/>
-<rect x="772" y="476" width="20" height="18" fill="#fff6dc" opacity="0.15"/>
+<!-- inner wall shading: dark at the back/left, a soft light on the right -->
+<rect x="728" y="476" width="22" height="18" fill="url(#bike-basketInL)"/>
+<rect x="764" y="476" width="30" height="18" fill="url(#bike-basketInR)"/>
+<!-- the floor of the basket, a dark bowl seen from above -->
+<ellipse cx="760" cy="490.4" rx="26.4" ry="5.4" fill="url(#bike-basketFloor)"/>
 <ellipse cx="760" cy="486.8" rx="30.6" ry="7.8" fill="none" stroke="#e6bb72" stroke-width="1.8" opacity="0.9"/>
 </g>
 <path d="M730.6 487.2C730.6 494.6 744 499.4 760 499.4C776 499.4 789.4 494.6 789.4 487.2" fill="none" stroke="#5e3f1a" stroke-width="10.2" stroke-linecap="round"/>
 <path d="M730.8 487.2C730.8 494.4 744 499 760 499C776 499 789.2 494.4 789.2 487.2" fill="none" stroke="url(#bike-wickerGrad)" stroke-width="7.6" stroke-linecap="round"/>
 <path d="M732 489.2C736.4 494 747 497.6 760 497.8C773 497.8 785.4 494 789.6 489.2" fill="none" stroke="#5e3f1a" stroke-width="0.9" stroke-dasharray="1.5 4.2" opacity="0.6" transform="translate(-0.4 1)"/>
-<path d="M731.6 485.6C733 480.6 746 478.4 760 478.4C774 478.4 787 480.6 788.4 485.6" fill="none" stroke="#e6bb72" stroke-width="1.4" opacity="0.85" transform="translate(0 -1)"/>
-<path d="M731 518C748 525 770 525 786 517" fill="none" stroke="#e6d6b4" stroke-width="1.5" opacity="0.75"/>
-<rect x="785" y="487" width="6" height="9" rx="2" fill="#8a96a3" stroke="#3d4650" stroke-width="0.9"/>
+<rect x="786.4" y="489.4" width="3.6" height="6.4" rx="1.5" fill="#8a96a3" stroke="#3d4650" stroke-width="0.8"/>
 </g>
 <g id="bike-bar-front">
 <!-- the basket and its mount sit in front of the bar, so the front part of the bar is only the bell side and the struts -->
 <g id="bike-bell">
-<path d="M792 474L790 466" stroke="#57636f" stroke-width="2.6" stroke-linecap="round"/>
+<!-- ding-dong bell clamped to the bar just before the bar-end cap: a small bracket wraps the bar at (763,418), rises to the dome base at (786,459) -->
+<path d="M762.2 418.4C770 418.6 778.6 422.4 785.6 430.6C789.6 435.4 791.4 442 790.6 450.6C790.4 453 789.4 455.4 787.4 457.6" fill="none" stroke="#57636f" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M762.2 418.4C770 418.6 778.6 422.4 785.6 430.6C789.6 435.4 791.4 442 790.6 450.6C790.4 453 789.4 455.4 787.4 457.6" fill="none" stroke="#cfd6dd" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="758.6" y="414.4" width="7.4" height="7.4" rx="2.4" fill="#8a96a3" stroke="#3d4650" stroke-width="0.9" transform="rotate(-24 762.3 418.1)"/>
+<!-- dome: half-sphere with rim, sitting on the bracket top -->
 <path d="M776 458C775 448 779 443 786 443C793 443 798 448 798 458Z" fill="url(#bike-bellGrad)" stroke="#7a5410" stroke-width="1.3" stroke-linejoin="round"/>
 <path d="M779 455C780 449 783 447 787 447" fill="none" stroke="#ffe9a8" stroke-width="1.6" stroke-linecap="round" opacity="0.95"/>
 <rect x="774" y="457" width="26" height="2.8" rx="1.4" fill="#7a5410"/>
 <circle cx="787" cy="441.6" r="1.6" fill="#7a5410"/>
+<!-- thumb lever on the rim -->
+<path d="M800.6 459.4L806 462.4" stroke="#7a5410" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="806.6" cy="462.8" r="1.5" fill="#d9a83c" stroke="#7a5410" stroke-width="0.7"/>
 </g>
 </g>
 <g id="bike-chain">
-<!-- chain: top and bottom runs are exact external tangents to the 34px chainring (575,660) and the 14px cog (400,656); the path closes around both so it runs over the rear cog and the front half of the ring -->
-<path d="M401.28 669.94L578.11 693.86A34 34 0 0 1 570.34 693.68L398.08 669.87A14 14 0 1 1 401.28 669.94Z" fill="none" stroke="#2a3037" stroke-width="5.0" stroke-linecap="butt" opacity="0.28" transform="translate(0 2)"/>
-<path d="M401.28 669.94L578.11 693.86A34 34 0 0 1 570.34 693.68L398.08 669.87A14 14 0 1 1 401.28 669.94Z" fill="none" stroke="#1d2226" stroke-width="4.2" stroke-linecap="butt"/>
-<path d="M401.28 669.94L578.11 693.86A34 34 0 0 1 570.34 693.68L398.08 669.87A14 14 0 1 1 401.28 669.94Z" fill="none" stroke="#9aa3ab" stroke-width="2.3" stroke-linecap="butt"/>
-<path d="M401.28 669.94L578.11 693.86A34 34 0 0 1 570.34 693.68L398.08 669.87A14 14 0 1 1 401.28 669.94Z" fill="none" stroke="#cfd7de" stroke-width="1.0" stroke-dasharray="0.1 4.36" stroke-dashoffset="0.6" stroke-linecap="round" opacity="0.9"/>
+<!-- chain: a closed loop of exact external tangents between the chainring (R 34 at (575,660)) and the rear cog (r 14 at (400,656)):
+     upper run cog->ring (401.9,642.1)-(579.7,626.3), wrap round the front of the ring to the lower tangent (578.1,693.9),
+     lower run back to the cog (401.3,669.9), wrap round the back of the cog to the start. Static: it does not move -->
+<path d="M401.92 642.13L579.66 626.32A34 34 0 0 1 578.11 693.86L401.28 669.94A14 14 0 0 1 401.92 642.13Z" fill="none" stroke="#2a3037" stroke-width="5.0" stroke-linecap="butt" opacity="0.28" transform="translate(0 2)"/>
+<path d="M401.92 642.13L579.66 626.32A34 34 0 0 1 578.11 693.86L401.28 669.94A14 14 0 0 1 401.92 642.13Z" fill="none" stroke="#1d2226" stroke-width="4.4" stroke-linecap="butt"/>
+<path d="M401.92 642.13L579.66 626.32A34 34 0 0 1 578.11 693.86L401.28 669.94A14 14 0 0 1 401.92 642.13Z" fill="none" stroke="#9aa3ab" stroke-width="2.5" stroke-linecap="butt"/>
+<path d="M401.92 642.13L579.66 626.32A34 34 0 0 1 578.11 693.86L401.28 669.94A14 14 0 0 1 401.92 642.13Z" fill="none" stroke="#cfd7de" stroke-width="1.0" stroke-dasharray="0.1 4.2" stroke-dashoffset="0.6" stroke-linecap="round" opacity="0.9"/>
 </g>
 </g>
