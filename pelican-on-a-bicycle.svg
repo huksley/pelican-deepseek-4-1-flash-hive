@@ -1550,7 +1550,7 @@
 </g>
 <g id="bike-crank">
 <path d="M575.9 665.1L636.8 653.2L635.4 645.3L574.1 654.9Z" fill="#8a96a3" stroke="#57636f" stroke-width="1.8" stroke-linejoin="round"/><line x1="574.7" y1="658.2" x2="635.8" y2="647.9" stroke="#f4f7fa" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
-<g>
+<g id="bike-pedal-near">
     <rect x="613.1" y="644.2" width="46" height="10" rx="3.2" fill="#66707c" stroke="#2c333a" stroke-width="1.4"/>
     <rect x="616.1" y="645.4" width="40" height="2.0" rx="1" fill="#9aa4af" opacity="0.95"/>
     <circle cx="621.1" cy="648.6" r="1.0" fill="#2c333a"/><circle cx="628.6" cy="648.6" r="1.0" fill="#2c333a"/><circle cx="636.1" cy="648.6" r="1.0" fill="#2c333a"/><circle cx="643.6" cy="648.6" r="1.0" fill="#2c333a"/><circle cx="651.1" cy="648.6" r="1.0" fill="#2c333a"/>
