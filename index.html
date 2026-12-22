@@ -2428,8 +2428,15 @@
     <radialGradient id="pel-cheek-grad" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0" stop-color="#ffe0cc" stop-opacity="0.6"/><stop offset="1" stop-color="#ffe0cc" stop-opacity="0"/>
     </radialGradient>
+    <clipPath id="pel-pouch-clip"><path d="M770 268 C752 282 746 302 754 322 C766 350 800 366 842 362 C868 360 892 344 900 320 C904 306 892 296 880 294 C850 288 812 280 790 272 C782 268 776 267 770 268 Z"/></clipPath>
     <clipPath id="pel-body-clip"><path d="M338,416 C339.67,406 341,390.67 350,380 C359,369.33 375,358.67 392,352 C409,345.33 430.67,342 452,340 C473.33,338 498,337.33 520,340 C542,342.67 566,348.67 584,356 C602,363.33 618.67,374.67 628,384 C637.33,393.33 639,401.33 640,412 C641,422.67 639.67,436 634,448 C628.33,460 618.33,474 606,484 C593.67,494 577,502.33 560,508 C543,513.67 523,517.67 504,518 C485,518.33 464.33,514.33 446,510 C427.67,505.67 409,500 394,492 C379,484 365,470.67 356,462 C347,453.33 343,447.67 340,440 C337,432.33 336.33,426 338,416 Z"/></clipPath>
-    <clipPath id="pel-pouch-clip"><path d="M752 276 C752 302 764 326 790 342 C812 356 842 360 866 352 C880 347 892 334 898 318 C884 316 866 312 846 306 C820 298 786 288 752 276 Z"/></clipPath>
+    <radialGradient id="pel-eyering-grad" cx="0.45" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#ffc070"/><stop offset="0.7" stop-color="#ff9d3c"/><stop offset="1" stop-color="#e97f28"/>
+    </radialGradient>
+    <linearGradient id="pel-nail-grad" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#f28a3a"/><stop offset="0.55" stop-color="#d85a22"/><stop offset="1" stop-color="#a84316"/>
+    </linearGradient>
+    
   </defs>
 <g id="pel-leg-far" style="transform-origin:558px 500px">
     <path d="M582,598 C583.07,596.13 589.07,590.8 592,590 C594.93,589.2 600.27,591.07 604,592 C607.73,592.93 615.2,595.67 620,597 C624.8,598.33 635.47,600.4 640,602 C644.53,603.6 652.67,607.27 654,609 C655.33,610.73 652.67,614.47 650,615 C647.33,615.53 638.53,613.53 634,613 C629.47,612.47 620.8,611.8 616,611 C611.2,610.2 602.27,607.93 598,607 C593.73,606.07 586.13,605.2 584,604 C581.87,602.8 580.93,599.87 582,598 Z" fill="#b9621a" stroke="#5c2f0c" stroke-width="1.4" stroke-linejoin="round"/>
@@ -2483,15 +2490,14 @@
       </g>
     </g>
     <g id="pel-breast">
-      <path d="M630,400 C629.33,389.67 628.67,380.67 632,372 C635.33,363.33 643.33,353.67 650,348 C656.67,342.33 664,338.67 672,338 C680,337.33 690.33,339 698,344 C705.67,349 714,359 718,368 C722,377 723,388 722,398 C721,408 718,420 712,428 C706,436 696,442.33 686,446 C676,449.67 660.33,452 652,450 C643.67,448 639.67,442.33 636,434 C632.33,425.67 630.67,410.33 630,400 Z" fill="url(#pel-body-grad)"/>
-      <clipPath id="pel-breast-clip"><path d="M630,400 C629.33,389.67 628.67,380.67 632,372 C635.33,363.33 643.33,353.67 650,348 C656.67,342.33 664,338.67 672,338 C680,337.33 690.33,339 698,344 C705.67,349 714,359 718,368 C722,377 723,388 722,398 C721,408 718,420 712,428 C706,436 696,442.33 686,446 C676,449.67 660.33,452 652,450 C643.67,448 639.67,442.33 636,434 C632.33,425.67 630.67,410.33 630,400 Z"/></clipPath>
-      <g clip-path="url(#pel-breast-clip)">
-        <ellipse cx="660" cy="364" rx="30" ry="26" fill="url(#pel-soft-grad)" opacity=".7"/>
-        <ellipse cx="708" cy="396" rx="14" ry="36" fill="url(#pel-light-grad)" opacity=".85"/>
-        <path d="M624 430 C648 448 684 448 726 428 L726 476 L624 476 Z" fill="#b9b09e" opacity=".3"/>
+      
+      <ellipse cx="712" cy="396" rx="8" ry="30" fill="url(#pel-light-grad)" opacity=".6" transform="rotate(-6 712 396)"/>
+      <ellipse cx="690" cy="436" rx="30" ry="12" fill="url(#pel-soft-grad)" opacity=".35"/>
+      <g fill="none" stroke="#c8bfae" stroke-width="1.2" stroke-linecap="round" opacity=".65">
+        <path d="M702 412 C710 408 719 408 726 412"/>
+        <path d="M704 428 C712 424 721 424 728 427"/>
+        <path d="M708 444 C716 440 723 440 730 443"/>
       </g>
-      <path d="M630 400 C632 372 650 348 672 338" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>
-      <path d="M672 338 C698 344 718 368 722 398 C712 428 686 446 652 450" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
     </g>
     <g id="pel-thigh-near">
       <path d="M546.87,470.84 C556.19,466.96 557.96,487.51 563.28,495.26 C568.61,503.01 576.33,514.48 582.37,522.53 C588.4,530.57 601.97,542.78 603.49,548.87 C605.01,554.96 598.79,563.04 592.51,563.13 C586.23,563.22 571.2,553.43 561.63,549.47 C552.07,545.52 537.79,540.99 528.72,536.74 C519.64,532.49 498.41,531.04 501.13,521.16 C503.85,511.27 537.55,474.73 546.87,470.84 Z" fill="url(#pel-thigh-grad2)" stroke="#8a8170" stroke-width="1.5" stroke-linejoin="round"/>
@@ -2507,16 +2513,27 @@
       <path d="M514 486 C518 502 532 520 552 534" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
     </g>
     <g id="pel-neck">
-      <path d="M598.52,379.98 C593.41,371.52 612.15,356.83 619.42,347.65 C626.69,338.47 639.27,326.05 646.99,318.79 C654.7,311.52 665.18,304.9 670.84,299.23 C676.5,293.57 681.29,286.71 684.71,281.04 C688.13,275.37 690.89,266.18 693.65,261.41 C696.4,256.64 698.38,248.45 703.07,249.25 C707.76,250.05 722.64,262.95 724.93,266.75 C727.22,270.55 720.4,270.36 718.35,274.59 C716.31,278.82 714.47,288.03 711.29,294.96 C708.11,301.89 702.3,313.23 697.16,320.77 C692.02,328.3 682.5,337.48 677.01,345.21 C671.53,352.95 664.11,363.53 660.58,372.35 C657.05,381.17 662.79,402.88 653.48,404.02 C644.18,405.17 603.62,388.43 598.52,379.98 Z" fill="url(#pel-neck-grad)"/>
       
-      <path d="M601.74,381.34 C599.96,374.36 613.44,357.53 620.11,348.05 C626.79,338.57 638.88,325.7 646.22,318.15 C653.56,310.6 663.71,303.51 669.05,297.72 C674.39,291.93 678.61,285.28 681.82,279.56 C685.02,273.85 687.65,264.52 690.4,259.64 C693.15,254.76 696.84,247.48 700.12,247.01 C703.4,246.54 711.68,253.5 712.26,256.49 C712.83,259.48 706.32,262.35 703.95,266.95 C701.58,271.55 699.54,280.76 696.47,287.15 C693.4,293.55 688.53,302.79 683.48,309.61 C678.42,316.44 668.88,324.83 662.77,332.64 C656.66,340.45 647.36,352.36 642.74,361.66 C638.11,370.96 638.09,391.69 631.94,394.64 C625.79,397.59 603.51,388.33 601.74,381.34 Z" fill="#cfc6b4" opacity=".55"/>
+      <path d="M600,376 C592,338 606,296 646,266 C670,248 706,236 748,232 L760,272 C734,278 708,290 688,306 C666,324 652,352 654,396 C654,406 646,412 636,412 C618,410 604,398 600,376 Z" fill="url(#pel-neck-grad)"/>
+      <clipPath id="pel-neck-clip"><path d="M600,376 C592,338 606,296 646,266 C670,248 706,236 748,232 L760,272 C734,278 708,290 688,306 C666,324 652,352 654,396 C654,406 646,412 636,412 C618,410 604,398 600,376 Z"/></clipPath>
+      <g clip-path="url(#pel-neck-clip)">
+        
+        <path d="M594,402 C584,340 600,284 648,260 L660,257 C616,290 606,340 612,402 Z" fill="#c6bdaa" opacity=".85"/>
+        <path d="M620,398 C618,340 634,296 670,268 L676,266 C646,296 628,340 630,398 Z" fill="#ffffff" opacity=".6"/>
+        <path d="M672,424 C670,372 660,344 682,318 C700,298 722,288 752,278 L764,300 C742,320 714,334 698,354 C676,380 656,390 658,424 Z" fill="#c9c0ae" opacity=".8"/>
+        
+        <ellipse cx="712" cy="286" rx="46" ry="14" fill="#a89f8e" opacity=".22" transform="rotate(-24 712 286)"/>
+      </g>
       
-      <path d="M636.08,396.41 C638.3,391.28 643.74,375.18 649.43,365.66 C655.13,356.14 663.08,347.38 670.26,339.27 C677.44,331.15 686.27,324.66 692.51,316.97 C698.76,309.27 705.21,297.08 707.74,293.1" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
-      <path d="M598.52,379.98 C593.41,371.52 612.15,356.83 619.42,347.65 C626.69,338.47 639.27,326.05 646.99,318.79 C654.7,311.52 665.18,304.9 670.84,299.23 C676.5,293.57 681.29,286.71 684.71,281.04 C688.13,275.37 690.89,266.18 693.65,261.41 C696.4,256.64 698.38,248.45 703.07,249.25 C707.76,250.05 722.64,262.95 724.93,266.75 C727.22,270.55 720.4,270.36 718.35,274.59 C716.31,278.82 714.47,288.03 711.29,294.96 C708.11,301.89 702.3,313.23 697.16,320.77 C692.02,328.3 682.5,337.48 677.01,345.21 C671.53,352.95 664.11,363.53 660.58,372.35 C657.05,381.17 662.79,402.88 653.48,404.02 C644.18,405.17 603.62,388.43 598.52,379.98 Z" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linejoin="round" opacity=".9"/>
-      <g fill="none" stroke="#b9b09e" stroke-width="1.1" stroke-linecap="round" opacity=".7">
-        <path d="M660 350 Q672 354 676 366"/>
-        <path d="M684 326 Q694 332 698 342"/>
-        <path d="M696 304 Q704 310 706 320"/>
+      <path d="M600,376 C592,338 606,296 646,266" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linecap="round" opacity=".9"/>
+      
+      <path d="M738,276 C716,282 698,292 688,306 C666,324 652,352 654,396" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>
+      
+      <g fill="none" stroke="#b9b09e" stroke-width="1.1" stroke-linecap="round" opacity=".55">
+        <path d="M628 330 C639 338 643 349 642 361"/>
+        <path d="M644 302 C656 309 662 320 663 332"/>
+        <path d="M672 280 C684 286 692 295 695 306"/>
+        <path d="M608 372 C618 382 628 386 640 384"/>
       </g>
     </g>
   </g>
@@ -2637,59 +2654,80 @@
     </g>
   </g>
   <g id="pel-head" style="transform-origin:710px 268px">
+      <g id="pel-head-shape">
+        <path d="M690,262 C678,246 678,222 690,206 C702,192 722,186 742,190 C760,194 774,206 781,222 C782,240 776,256 764,268 C752,280 730,288 708,284 C698,280 692,272 690,262 Z" fill="url(#pel-head-grad)"/>
+        
+        <path d="M706,256 C722,260 742,262 762,258 C770,256 776,250 780,244 C780,256 772,268 758,276 C744,284 720,286 700,278 C700,270 702,262 706,256 Z" fill="#e9e2d3" opacity=".6"/>
+        
+        <path d="M726,230 C740,222 758,221 772,227 C778,234 778,246 770,256 C760,268 746,274 736,272 C728,268 724,258 723,246 C722,238 723,234 726,230 Z" fill="#ffb85e" opacity=".92"/>
+        <path d="M728,231 C740,225 756,224 770,229" fill="none" stroke="#ffd18c" stroke-width="3.2" stroke-linecap="round" opacity=".65"/>
+        <path d="M750,248 C758,252 766,258 770,266" fill="none" stroke="#d98a3a" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="724" cy="212" rx="34" ry="14" fill="url(#pel-light-grad)" opacity=".95"/>
+        <ellipse cx="740" cy="264" rx="22" ry="10" fill="url(#pel-cheek-grad)"/>
+        <path d="M682,238 C678,252 686,266 698,276" fill="none" stroke="#c2b9a8" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+      </g>
     <g id="pel-beak" data-beak="1" class="pel-beak-host" style="cursor:pointer">
+      
       <g id="pel-pouch" class="pel-pouch-host">
-        <path d="M752 276 C752 302 764 326 790 342 C812 356 842 360 866 352 C880 347 892 334 898 318 C884 316 866 312 846 306 C820 298 786 288 752 276 Z" fill="url(#pel-pouch-grad)"/>
+        
+        <path d="M768 264 C752 280 750 300 756 318 C768 344 800 362 842 360 C868 359 892 342 900 320 C904 308 894 298 880 296 C850 290 812 280 790 270 C780 266 772 263 768 264 Z" fill="url(#pel-pouch-grad)"/>
         <g clip-path="url(#pel-pouch-clip)">
-          <ellipse cx="822" cy="322" rx="52" ry="30" fill="url(#pel-glow-grad)" transform="rotate(8 822 322)"/>
-          <g fill="none" stroke="#e9973f" stroke-width="1.4" stroke-linecap="round" opacity=".5">
-            <path d="M768 292 C782 316 806 336 838 348"/>
-            <path d="M796 300 C812 320 834 336 862 344"/>
-            <path d="M826 306 C842 320 860 330 880 334"/>
+          
+          <ellipse cx="826" cy="328" rx="44" ry="24" fill="url(#pel-glow-grad)" transform="rotate(12 826 328)"/>
+          <path d="M764 264 C820 280 870 292 902 300 L902 312 C866 304 818 292 764 278 Z" fill="#d0761f" opacity=".45"/>
+          <path d="M772 334 C790 354 814 364 846 362 C868 361 888 350 900 334 C882 350 852 358 822 350 C804 345 786 340 772 334 Z" fill="#e07a2e" opacity=".55"/>
+          <g fill="none" stroke="#e08a3a" stroke-width="1.2" stroke-linecap="round" opacity=".45">
+            <path d="M776 300 C788 322 810 340 840 350"/>
+            <path d="M806 306 C820 326 842 340 868 348"/>
+            <path d="M836 312 C852 326 870 336 888 340"/>
           </g>
-          <path d="M752 276 C790 290 836 302 898 318 L898 330 C836 318 790 304 756 290 Z" fill="#cf721f" opacity=".5"/>
-          <path d="M778 332 C800 354 838 360 862 354 C878 350 890 338 896 324 C880 342 848 350 820 344 C804 340 790 336 778 332 Z" fill="#d26f22" opacity=".55"/>
-          <path d="M806 346 C824 354 846 356 862 350 C846 352 824 350 806 346 Z" fill="#ffe9c2" opacity=".5"/>
         </g>
-        <path d="M752 276 C752 302 764 326 790 342 C812 356 842 360 866 352 C880 347 892 334 898 318" fill="none" stroke="#9c4c16" stroke-width="1.5" stroke-linejoin="round" opacity=".9"/>
+        
+        <path d="M758 284 C750 300 752 312 758 322 C770 346 800 362 842 360 C866 358 890 342 900 322" fill="none" stroke="#9c4c16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
       </g>
-      <path d="M750 268 C792 280 844 296 896 312 L894 319 C842 304 792 288 752 278 Z" fill="#e07a2c" stroke="#8a4416" stroke-width="1.4" stroke-linejoin="round"/>
-      <path d="M756 273 C798 285 846 299 888 312" fill="none" stroke="#ffb768" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+      
+      <path d="M764 261 C780 260 800 264 820 270 C846 277 870 285 892 295 C900 298 902 304 896 308 C886 310 870 306 854 300 C826 292 796 282 776 276 C766 273 758 266 764 261 Z" fill="#d9661f" stroke="#8a4416" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M776 264 C806 270 846 284 884 300" fill="none" stroke="#ffb868" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
       <g id="pel-beak-upper">
-        <path d="M734 240 C748 232 766 229 784 232 C808 236 832 246 856 259 C876 269 894 281 906 290 C910 296 908 303 901 306 C896 308 890 307 886 303 L880 296 C858 293 832 286 806 277 L734 256 Z" fill="url(#pel-bill-grad)" stroke="#8a4416" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M744 240 C762 234 784 234 806 240 C830 247 852 258 874 270 C886 277 896 284 902 289" fill="none" stroke="#ffe6ad" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-        <path d="M758 264 C796 276 836 289 880 303" fill="none" stroke="#c96a20" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>
-        <path d="M766 270 C804 281 844 294 886 306" fill="none" stroke="#b5651f" stroke-width="3.2" stroke-linecap="round" opacity=".35"/>
-        <path d="M776 250 C808 258 840 270 870 284" fill="none" stroke="#ffd591" stroke-width="1.3" stroke-linecap="round" opacity=".5"/>
-        <path d="M894 284 C906 290 913 298 912 307 C910 314 902 315 897 309 C892 302 890 292 894 284 Z" fill="#c05f1b" stroke="#7a3f12" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M898 288 C904 292 908 298 908 303" fill="none" stroke="#ffb14a" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
-        <path d="M760 252 C768 253 776 255 782 258" fill="none" stroke="#8a4416" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-        <path d="M750 254 C790 262 840 276 888 292" fill="none" stroke="#a8561a" stroke-width="1" stroke-linecap="round" opacity=".45"/>
-      </g>
-      <path d="M676 236 C674 212 694 194 722 192 C748 190 772 204 778 228 C782 246 774 266 756 278 C740 288 716 290 700 280 C686 272 678 256 676 236 Z" fill="url(#pel-head-grad)" stroke="#7a7163" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M742 238 C754 244 762 256 760 270 C756 280 746 286 736 288 C738 278 742 268 742 258 C742 250 740 244 738 240 Z" fill="#ffb85e" opacity=".95"/>
-      <path d="M752 248 C758 256 758 268 750 276" fill="none" stroke="#e09a3e" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
-      <ellipse cx="708" cy="206" rx="30" ry="12" fill="url(#pel-light-grad)" opacity=".95"/>
-      <ellipse cx="730" cy="268" rx="22" ry="10" fill="url(#pel-cheek-grad)"/>
-      <path d="M686 268 C696 280 716 288 740 284 C724 294 700 288 686 268 Z" fill="#c2b9a8" opacity=".7"/>
-      <path d="M694 204 C682 198 664 198 650 206 C660 211 672 217 680 226 C684 216 688 209 694 204 Z" fill="#f1ece2" stroke="#7a7163" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="M676 218 C666 220 658 224 654 230 C662 231 670 231 678 228 Z" fill="#e6dfd0" stroke="#7a7163" stroke-width="1.1" stroke-linejoin="round"/>
-      <g fill="none" stroke="#b3aa98" stroke-width="1.1" stroke-linecap="round" opacity=".8">
-        <path d="M700 210 C694 214 690 220 688 226"/>
-        <path d="M684 206 C676 208 668 212 662 216"/>
-      </g>
-      <g id="pel-eye" style="transform-origin:722px 240px">
-        <ellipse cx="722" cy="240" rx="7.6" ry="7.2" fill="#ff9d3c"/>
-        <ellipse cx="722" cy="240" rx="7.6" ry="7.2" fill="none" stroke="#a8561a" stroke-width="1.1"/>
-        <ellipse cx="722" cy="241" rx="4.6" ry="4.6" fill="#141418"/>
-        <circle cx="723.6" cy="239.2" r="1.4" fill="#ffffff" opacity=".95"/>
-        <path d="M709 238 C712 228 726 224 738 230 C732 230 720 233 713 241 Z" fill="#f1ece2" stroke="#7a7163" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M712 238 C717 231 728 228 737 231" fill="none" stroke="#7a3f12" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
-        <path d="M712 243 C706 244 700 246 695 250" fill="none" stroke="#b35f16" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
-        <path d="M716 249 C722 252 728 252 734 249" fill="none" stroke="#c56a1c" stroke-width="1" stroke-linecap="round" opacity=".45"/>
+        
+        <path d="M760 250 C764 237 778 229 790 231 C802 231 818 235 834 243 C852 250 870 260 886 270 C896 276 904 282 910 290 C914 297 911 305 903 307 C896 309 888 304 880 299 C868 291 848 285 824 279 C808 275 790 271 778 268 C768 265 758 262 760 250 Z" fill="url(#pel-bill-grad)" stroke="#8a4416" stroke-width="1.6" stroke-linejoin="round"/>
+        
+        <path d="M764 243 C772 234 790 232 806 237 C830 244 854 255 876 268 C888 275 898 283 904 289" fill="none" stroke="#fff0c4" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+        <path d="M774 262 C814 272 856 284 894 299" fill="none" stroke="#c96a20" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+        <path d="M778 250 C800 250 824 258 848 268 C866 275 882 283 894 291" fill="none" stroke="#ffe0a0" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+        
+        <path d="M778 250 C786 250 794 253 800 257" fill="none" stroke="#a85a1e" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+        
+        <path d="M886 275 C898 278 910 285 915 296 C919 306 913 317 902 318 C894 318 887 312 884 302 C881 294 881 283 886 275 Z" fill="url(#pel-nail-grad)" stroke="#8a4416" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M892 284 C899 288 905 294 908 302" fill="none" stroke="#ffd28a" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>
+        <path d="M904 300 C906 306 906 310 902 313" fill="none" stroke="#b5501c" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
       </g>
     </g>
-  </g>
+      
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M694,204 C681,195 663,193 648,198 C657,204 665,210 670,220 C676,212 684,207 694,204 Z" fill="#f8f4eb" stroke="#7a7163" stroke-width="1.2"/>
+        <path d="M686,219 C673,217 661,221 653,229 C663,232 674,231 686,228 Z" fill="#efeadd" stroke="#7a7163" stroke-width="1.1"/>
+        <path d="M690,237 C680,241 671,249 665,258 C675,257 685,252 693,245 Z" fill="#e4dccb" stroke="#7a7163" stroke-width="1.1"/>
+        <g fill="none" stroke="#b3aa98" stroke-width="1" opacity=".8">
+          <path d="M686 203 C676 200 667 199 657 201"/>
+          <path d="M682 225 C674 225 667 227 661 230"/>
+        </g>
+      </g>
+      
+      <path d="M676,248 C673,236 676,218 688,203 C700,189 720,184 742,188 C757,191 769,200 776,213" fill="none" stroke="#7a7163" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M684,272 C688,280 698,286 710,287" fill="none" stroke="#7a7163" stroke-width="1.8" stroke-linecap="round"/>
+      <g id="pel-eye" style="transform-origin:724px 228px">
+        <ellipse cx="724" cy="228" rx="12.5" ry="11" fill="url(#pel-eyering-grad)"/>
+        <ellipse cx="724" cy="228" rx="12.5" ry="11" fill="none" stroke="#b5641a" stroke-width="1" opacity=".75"/>
+        <circle cx="726" cy="228.6" r="5.6" fill="#141418"/>
+        <circle cx="726" cy="228.6" r="5.6" fill="none" stroke="#3a2a1a" stroke-width=".9" opacity=".7"/>
+        <circle cx="728.1" cy="226.8" r="1.75" fill="#ffffff" opacity=".95"/>
+        <circle cx="723.8" cy="231" r="0.8" fill="#bfa98a" opacity=".6"/>
+        
+        <path d="M710,222 C715,212 728,208 740,214 C733,214 721,217 714,226 Z" fill="#f6f1e7" stroke="#7a7163" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M711.5,221 C716,214 727,210.5 738,214.5" fill="none" stroke="#7a3f12" stroke-width="1.9" stroke-linecap="round" opacity=".9"/>
+      </g>
+    </g>
   <g id="pel-leg-near" style="transform-origin:530px 500px">
     <path d="M601.82,561.26 C599.63,565.17 583.93,575.97 579.53,576.85 C575.13,577.74 570.27,571.06 572.47,567.15 C574.67,563.23 589.77,551.63 594.18,550.74 C598.58,549.86 604.02,557.34 601.82,561.26 Z" fill="url(#pel-leg-grad)" stroke="#7a3f12" stroke-width="1.4" stroke-linejoin="round"/>
     <g fill="none" stroke="#c9721f" stroke-width="0.9" stroke-linecap="round" opacity=".85">
@@ -4682,8 +4720,15 @@
     <radialGradient id="tpl-pel-cheek-grad" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0" stop-color="#ffe0cc" stop-opacity="0.6"/><stop offset="1" stop-color="#ffe0cc" stop-opacity="0"/>
     </radialGradient>
+    <clipPath id="tpl-pel-pouch-clip"><path d="M770 268 C752 282 746 302 754 322 C766 350 800 366 842 362 C868 360 892 344 900 320 C904 306 892 296 880 294 C850 288 812 280 790 272 C782 268 776 267 770 268 Z"/></clipPath>
     <clipPath id="tpl-pel-body-clip"><path d="M338,416 C339.67,406 341,390.67 350,380 C359,369.33 375,358.67 392,352 C409,345.33 430.67,342 452,340 C473.33,338 498,337.33 520,340 C542,342.67 566,348.67 584,356 C602,363.33 618.67,374.67 628,384 C637.33,393.33 639,401.33 640,412 C641,422.67 639.67,436 634,448 C628.33,460 618.33,474 606,484 C593.67,494 577,502.33 560,508 C543,513.67 523,517.67 504,518 C485,518.33 464.33,514.33 446,510 C427.67,505.67 409,500 394,492 C379,484 365,470.67 356,462 C347,453.33 343,447.67 340,440 C337,432.33 336.33,426 338,416 Z"/></clipPath>
-    <clipPath id="tpl-pel-pouch-clip"><path d="M752 276 C752 302 764 326 790 342 C812 356 842 360 866 352 C880 347 892 334 898 318 C884 316 866 312 846 306 C820 298 786 288 752 276 Z"/></clipPath>
+    <radialGradient id="tpl-pel-eyering-grad" cx="0.45" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#ffc070"/><stop offset="0.7" stop-color="#ff9d3c"/><stop offset="1" stop-color="#e97f28"/>
+    </radialGradient>
+    <linearGradient id="tpl-pel-nail-grad" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#f28a3a"/><stop offset="0.55" stop-color="#d85a22"/><stop offset="1" stop-color="#a84316"/>
+    </linearGradient>
+    
   </defs>
 <g id="tpl-pel-leg-far" style="transform-origin:558px 500px">
     <path d="M582,598 C583.07,596.13 589.07,590.8 592,590 C594.93,589.2 600.27,591.07 604,592 C607.73,592.93 615.2,595.67 620,597 C624.8,598.33 635.47,600.4 640,602 C644.53,603.6 652.67,607.27 654,609 C655.33,610.73 652.67,614.47 650,615 C647.33,615.53 638.53,613.53 634,613 C629.47,612.47 620.8,611.8 616,611 C611.2,610.2 602.27,607.93 598,607 C593.73,606.07 586.13,605.2 584,604 C581.87,602.8 580.93,599.87 582,598 Z" fill="#b9621a" stroke="#5c2f0c" stroke-width="1.4" stroke-linejoin="round"/>
@@ -4737,15 +4782,14 @@
       </g>
     </g>
     <g id="tpl-pel-breast">
-      <path d="M630,400 C629.33,389.67 628.67,380.67 632,372 C635.33,363.33 643.33,353.67 650,348 C656.67,342.33 664,338.67 672,338 C680,337.33 690.33,339 698,344 C705.67,349 714,359 718,368 C722,377 723,388 722,398 C721,408 718,420 712,428 C706,436 696,442.33 686,446 C676,449.67 660.33,452 652,450 C643.67,448 639.67,442.33 636,434 C632.33,425.67 630.67,410.33 630,400 Z" fill="url(#pel-body-grad)"/>
-      <clipPath id="tpl-pel-breast-clip"><path d="M630,400 C629.33,389.67 628.67,380.67 632,372 C635.33,363.33 643.33,353.67 650,348 C656.67,342.33 664,338.67 672,338 C680,337.33 690.33,339 698,344 C705.67,349 714,359 718,368 C722,377 723,388 722,398 C721,408 718,420 712,428 C706,436 696,442.33 686,446 C676,449.67 660.33,452 652,450 C643.67,448 639.67,442.33 636,434 C632.33,425.67 630.67,410.33 630,400 Z"/></clipPath>
-      <g clip-path="url(#pel-breast-clip)">
-        <ellipse cx="660" cy="364" rx="30" ry="26" fill="url(#pel-soft-grad)" opacity=".7"/>
-        <ellipse cx="708" cy="396" rx="14" ry="36" fill="url(#pel-light-grad)" opacity=".85"/>
-        <path d="M624 430 C648 448 684 448 726 428 L726 476 L624 476 Z" fill="#b9b09e" opacity=".3"/>
+      
+      <ellipse cx="712" cy="396" rx="8" ry="30" fill="url(#pel-light-grad)" opacity=".6" transform="rotate(-6 712 396)"/>
+      <ellipse cx="690" cy="436" rx="30" ry="12" fill="url(#pel-soft-grad)" opacity=".35"/>
+      <g fill="none" stroke="#c8bfae" stroke-width="1.2" stroke-linecap="round" opacity=".65">
+        <path d="M702 412 C710 408 719 408 726 412"/>
+        <path d="M704 428 C712 424 721 424 728 427"/>
+        <path d="M708 444 C716 440 723 440 730 443"/>
       </g>
-      <path d="M630 400 C632 372 650 348 672 338" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>
-      <path d="M672 338 C698 344 718 368 722 398 C712 428 686 446 652 450" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
     </g>
     <g id="tpl-pel-thigh-near">
       <path d="M546.87,470.84 C556.19,466.96 557.96,487.51 563.28,495.26 C568.61,503.01 576.33,514.48 582.37,522.53 C588.4,530.57 601.97,542.78 603.49,548.87 C605.01,554.96 598.79,563.04 592.51,563.13 C586.23,563.22 571.2,553.43 561.63,549.47 C552.07,545.52 537.79,540.99 528.72,536.74 C519.64,532.49 498.41,531.04 501.13,521.16 C503.85,511.27 537.55,474.73 546.87,470.84 Z" fill="url(#pel-thigh-grad2)" stroke="#8a8170" stroke-width="1.5" stroke-linejoin="round"/>
@@ -4761,16 +4805,27 @@
       <path d="M514 486 C518 502 532 520 552 534" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
     </g>
     <g id="tpl-pel-neck">
-      <path d="M598.52,379.98 C593.41,371.52 612.15,356.83 619.42,347.65 C626.69,338.47 639.27,326.05 646.99,318.79 C654.7,311.52 665.18,304.9 670.84,299.23 C676.5,293.57 681.29,286.71 684.71,281.04 C688.13,275.37 690.89,266.18 693.65,261.41 C696.4,256.64 698.38,248.45 703.07,249.25 C707.76,250.05 722.64,262.95 724.93,266.75 C727.22,270.55 720.4,270.36 718.35,274.59 C716.31,278.82 714.47,288.03 711.29,294.96 C708.11,301.89 702.3,313.23 697.16,320.77 C692.02,328.3 682.5,337.48 677.01,345.21 C671.53,352.95 664.11,363.53 660.58,372.35 C657.05,381.17 662.79,402.88 653.48,404.02 C644.18,405.17 603.62,388.43 598.52,379.98 Z" fill="url(#pel-neck-grad)"/>
       
-      <path d="M601.74,381.34 C599.96,374.36 613.44,357.53 620.11,348.05 C626.79,338.57 638.88,325.7 646.22,318.15 C653.56,310.6 663.71,303.51 669.05,297.72 C674.39,291.93 678.61,285.28 681.82,279.56 C685.02,273.85 687.65,264.52 690.4,259.64 C693.15,254.76 696.84,247.48 700.12,247.01 C703.4,246.54 711.68,253.5 712.26,256.49 C712.83,259.48 706.32,262.35 703.95,266.95 C701.58,271.55 699.54,280.76 696.47,287.15 C693.4,293.55 688.53,302.79 683.48,309.61 C678.42,316.44 668.88,324.83 662.77,332.64 C656.66,340.45 647.36,352.36 642.74,361.66 C638.11,370.96 638.09,391.69 631.94,394.64 C625.79,397.59 603.51,388.33 601.74,381.34 Z" fill="#cfc6b4" opacity=".55"/>
+      <path d="M600,376 C592,338 606,296 646,266 C670,248 706,236 748,232 L760,272 C734,278 708,290 688,306 C666,324 652,352 654,396 C654,406 646,412 636,412 C618,410 604,398 600,376 Z" fill="url(#pel-neck-grad)"/>
+      <clipPath id="tpl-pel-neck-clip"><path d="M600,376 C592,338 606,296 646,266 C670,248 706,236 748,232 L760,272 C734,278 708,290 688,306 C666,324 652,352 654,396 C654,406 646,412 636,412 C618,410 604,398 600,376 Z"/></clipPath>
+      <g clip-path="url(#pel-neck-clip)">
+        
+        <path d="M594,402 C584,340 600,284 648,260 L660,257 C616,290 606,340 612,402 Z" fill="#c6bdaa" opacity=".85"/>
+        <path d="M620,398 C618,340 634,296 670,268 L676,266 C646,296 628,340 630,398 Z" fill="#ffffff" opacity=".6"/>
+        <path d="M672,424 C670,372 660,344 682,318 C700,298 722,288 752,278 L764,300 C742,320 714,334 698,354 C676,380 656,390 658,424 Z" fill="#c9c0ae" opacity=".8"/>
+        
+        <ellipse cx="712" cy="286" rx="46" ry="14" fill="#a89f8e" opacity=".22" transform="rotate(-24 712 286)"/>
+      </g>
       
-      <path d="M636.08,396.41 C638.3,391.28 643.74,375.18 649.43,365.66 C655.13,356.14 663.08,347.38 670.26,339.27 C677.44,331.15 686.27,324.66 692.51,316.97 C698.76,309.27 705.21,297.08 707.74,293.1" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
-      <path d="M598.52,379.98 C593.41,371.52 612.15,356.83 619.42,347.65 C626.69,338.47 639.27,326.05 646.99,318.79 C654.7,311.52 665.18,304.9 670.84,299.23 C676.5,293.57 681.29,286.71 684.71,281.04 C688.13,275.37 690.89,266.18 693.65,261.41 C696.4,256.64 698.38,248.45 703.07,249.25 C707.76,250.05 722.64,262.95 724.93,266.75 C727.22,270.55 720.4,270.36 718.35,274.59 C716.31,278.82 714.47,288.03 711.29,294.96 C708.11,301.89 702.3,313.23 697.16,320.77 C692.02,328.3 682.5,337.48 677.01,345.21 C671.53,352.95 664.11,363.53 660.58,372.35 C657.05,381.17 662.79,402.88 653.48,404.02 C644.18,405.17 603.62,388.43 598.52,379.98 Z" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linejoin="round" opacity=".9"/>
-      <g fill="none" stroke="#b9b09e" stroke-width="1.1" stroke-linecap="round" opacity=".7">
-        <path d="M660 350 Q672 354 676 366"/>
-        <path d="M684 326 Q694 332 698 342"/>
-        <path d="M696 304 Q704 310 706 320"/>
+      <path d="M600,376 C592,338 606,296 646,266" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linecap="round" opacity=".9"/>
+      
+      <path d="M738,276 C716,282 698,292 688,306 C666,324 652,352 654,396" fill="none" stroke="#7a7163" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>
+      
+      <g fill="none" stroke="#b9b09e" stroke-width="1.1" stroke-linecap="round" opacity=".55">
+        <path d="M628 330 C639 338 643 349 642 361"/>
+        <path d="M644 302 C656 309 662 320 663 332"/>
+        <path d="M672 280 C684 286 692 295 695 306"/>
+        <path d="M608 372 C618 382 628 386 640 384"/>
       </g>
     </g>
   </g>
@@ -4891,59 +4946,80 @@
     </g>
   </g>
   <g id="tpl-pel-head" style="transform-origin:710px 268px">
+      <g id="tpl-pel-head-shape">
+        <path d="M690,262 C678,246 678,222 690,206 C702,192 722,186 742,190 C760,194 774,206 781,222 C782,240 776,256 764,268 C752,280 730,288 708,284 C698,280 692,272 690,262 Z" fill="url(#pel-head-grad)"/>
+        
+        <path d="M706,256 C722,260 742,262 762,258 C770,256 776,250 780,244 C780,256 772,268 758,276 C744,284 720,286 700,278 C700,270 702,262 706,256 Z" fill="#e9e2d3" opacity=".6"/>
+        
+        <path d="M726,230 C740,222 758,221 772,227 C778,234 778,246 770,256 C760,268 746,274 736,272 C728,268 724,258 723,246 C722,238 723,234 726,230 Z" fill="#ffb85e" opacity=".92"/>
+        <path d="M728,231 C740,225 756,224 770,229" fill="none" stroke="#ffd18c" stroke-width="3.2" stroke-linecap="round" opacity=".65"/>
+        <path d="M750,248 C758,252 766,258 770,266" fill="none" stroke="#d98a3a" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="724" cy="212" rx="34" ry="14" fill="url(#pel-light-grad)" opacity=".95"/>
+        <ellipse cx="740" cy="264" rx="22" ry="10" fill="url(#pel-cheek-grad)"/>
+        <path d="M682,238 C678,252 686,266 698,276" fill="none" stroke="#c2b9a8" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+      </g>
     <g id="tpl-pel-beak" data-beak="1" class="pel-beak-host" style="cursor:pointer">
+      
       <g id="tpl-pel-pouch" class="pel-pouch-host">
-        <path d="M752 276 C752 302 764 326 790 342 C812 356 842 360 866 352 C880 347 892 334 898 318 C884 316 866 312 846 306 C820 298 786 288 752 276 Z" fill="url(#pel-pouch-grad)"/>
+        
+        <path d="M768 264 C752 280 750 300 756 318 C768 344 800 362 842 360 C868 359 892 342 900 320 C904 308 894 298 880 296 C850 290 812 280 790 270 C780 266 772 263 768 264 Z" fill="url(#pel-pouch-grad)"/>
         <g clip-path="url(#pel-pouch-clip)">
-          <ellipse cx="822" cy="322" rx="52" ry="30" fill="url(#pel-glow-grad)" transform="rotate(8 822 322)"/>
-          <g fill="none" stroke="#e9973f" stroke-width="1.4" stroke-linecap="round" opacity=".5">
-            <path d="M768 292 C782 316 806 336 838 348"/>
-            <path d="M796 300 C812 320 834 336 862 344"/>
-            <path d="M826 306 C842 320 860 330 880 334"/>
+          
+          <ellipse cx="826" cy="328" rx="44" ry="24" fill="url(#pel-glow-grad)" transform="rotate(12 826 328)"/>
+          <path d="M764 264 C820 280 870 292 902 300 L902 312 C866 304 818 292 764 278 Z" fill="#d0761f" opacity=".45"/>
+          <path d="M772 334 C790 354 814 364 846 362 C868 361 888 350 900 334 C882 350 852 358 822 350 C804 345 786 340 772 334 Z" fill="#e07a2e" opacity=".55"/>
+          <g fill="none" stroke="#e08a3a" stroke-width="1.2" stroke-linecap="round" opacity=".45">
+            <path d="M776 300 C788 322 810 340 840 350"/>
+            <path d="M806 306 C820 326 842 340 868 348"/>
+            <path d="M836 312 C852 326 870 336 888 340"/>
           </g>
-          <path d="M752 276 C790 290 836 302 898 318 L898 330 C836 318 790 304 756 290 Z" fill="#cf721f" opacity=".5"/>
-          <path d="M778 332 C800 354 838 360 862 354 C878 350 890 338 896 324 C880 342 848 350 820 344 C804 340 790 336 778 332 Z" fill="#d26f22" opacity=".55"/>
-          <path d="M806 346 C824 354 846 356 862 350 C846 352 824 350 806 346 Z" fill="#ffe9c2" opacity=".5"/>
         </g>
-        <path d="M752 276 C752 302 764 326 790 342 C812 356 842 360 866 352 C880 347 892 334 898 318" fill="none" stroke="#9c4c16" stroke-width="1.5" stroke-linejoin="round" opacity=".9"/>
+        
+        <path d="M758 284 C750 300 752 312 758 322 C770 346 800 362 842 360 C866 358 890 342 900 322" fill="none" stroke="#9c4c16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
       </g>
-      <path d="M750 268 C792 280 844 296 896 312 L894 319 C842 304 792 288 752 278 Z" fill="#e07a2c" stroke="#8a4416" stroke-width="1.4" stroke-linejoin="round"/>
-      <path d="M756 273 C798 285 846 299 888 312" fill="none" stroke="#ffb768" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+      
+      <path d="M764 261 C780 260 800 264 820 270 C846 277 870 285 892 295 C900 298 902 304 896 308 C886 310 870 306 854 300 C826 292 796 282 776 276 C766 273 758 266 764 261 Z" fill="#d9661f" stroke="#8a4416" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M776 264 C806 270 846 284 884 300" fill="none" stroke="#ffb868" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
       <g id="tpl-pel-beak-upper">
-        <path d="M734 240 C748 232 766 229 784 232 C808 236 832 246 856 259 C876 269 894 281 906 290 C910 296 908 303 901 306 C896 308 890 307 886 303 L880 296 C858 293 832 286 806 277 L734 256 Z" fill="url(#pel-bill-grad)" stroke="#8a4416" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M744 240 C762 234 784 234 806 240 C830 247 852 258 874 270 C886 277 896 284 902 289" fill="none" stroke="#ffe6ad" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-        <path d="M758 264 C796 276 836 289 880 303" fill="none" stroke="#c96a20" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>
-        <path d="M766 270 C804 281 844 294 886 306" fill="none" stroke="#b5651f" stroke-width="3.2" stroke-linecap="round" opacity=".35"/>
-        <path d="M776 250 C808 258 840 270 870 284" fill="none" stroke="#ffd591" stroke-width="1.3" stroke-linecap="round" opacity=".5"/>
-        <path d="M894 284 C906 290 913 298 912 307 C910 314 902 315 897 309 C892 302 890 292 894 284 Z" fill="#c05f1b" stroke="#7a3f12" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M898 288 C904 292 908 298 908 303" fill="none" stroke="#ffb14a" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
-        <path d="M760 252 C768 253 776 255 782 258" fill="none" stroke="#8a4416" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-        <path d="M750 254 C790 262 840 276 888 292" fill="none" stroke="#a8561a" stroke-width="1" stroke-linecap="round" opacity=".45"/>
-      </g>
-      <path d="M676 236 C674 212 694 194 722 192 C748 190 772 204 778 228 C782 246 774 266 756 278 C740 288 716 290 700 280 C686 272 678 256 676 236 Z" fill="url(#pel-head-grad)" stroke="#7a7163" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M742 238 C754 244 762 256 760 270 C756 280 746 286 736 288 C738 278 742 268 742 258 C742 250 740 244 738 240 Z" fill="#ffb85e" opacity=".95"/>
-      <path d="M752 248 C758 256 758 268 750 276" fill="none" stroke="#e09a3e" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
-      <ellipse cx="708" cy="206" rx="30" ry="12" fill="url(#pel-light-grad)" opacity=".95"/>
-      <ellipse cx="730" cy="268" rx="22" ry="10" fill="url(#pel-cheek-grad)"/>
-      <path d="M686 268 C696 280 716 288 740 284 C724 294 700 288 686 268 Z" fill="#c2b9a8" opacity=".7"/>
-      <path d="M694 204 C682 198 664 198 650 206 C660 211 672 217 680 226 C684 216 688 209 694 204 Z" fill="#f1ece2" stroke="#7a7163" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="M676 218 C666 220 658 224 654 230 C662 231 670 231 678 228 Z" fill="#e6dfd0" stroke="#7a7163" stroke-width="1.1" stroke-linejoin="round"/>
-      <g fill="none" stroke="#b3aa98" stroke-width="1.1" stroke-linecap="round" opacity=".8">
-        <path d="M700 210 C694 214 690 220 688 226"/>
-        <path d="M684 206 C676 208 668 212 662 216"/>
-      </g>
-      <g id="tpl-pel-eye" style="transform-origin:722px 240px">
-        <ellipse cx="722" cy="240" rx="7.6" ry="7.2" fill="#ff9d3c"/>
-        <ellipse cx="722" cy="240" rx="7.6" ry="7.2" fill="none" stroke="#a8561a" stroke-width="1.1"/>
-        <ellipse cx="722" cy="241" rx="4.6" ry="4.6" fill="#141418"/>
-        <circle cx="723.6" cy="239.2" r="1.4" fill="#ffffff" opacity=".95"/>
-        <path d="M709 238 C712 228 726 224 738 230 C732 230 720 233 713 241 Z" fill="#f1ece2" stroke="#7a7163" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M712 238 C717 231 728 228 737 231" fill="none" stroke="#7a3f12" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
-        <path d="M712 243 C706 244 700 246 695 250" fill="none" stroke="#b35f16" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
-        <path d="M716 249 C722 252 728 252 734 249" fill="none" stroke="#c56a1c" stroke-width="1" stroke-linecap="round" opacity=".45"/>
+        
+        <path d="M760 250 C764 237 778 229 790 231 C802 231 818 235 834 243 C852 250 870 260 886 270 C896 276 904 282 910 290 C914 297 911 305 903 307 C896 309 888 304 880 299 C868 291 848 285 824 279 C808 275 790 271 778 268 C768 265 758 262 760 250 Z" fill="url(#pel-bill-grad)" stroke="#8a4416" stroke-width="1.6" stroke-linejoin="round"/>
+        
+        <path d="M764 243 C772 234 790 232 806 237 C830 244 854 255 876 268 C888 275 898 283 904 289" fill="none" stroke="#fff0c4" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+        <path d="M774 262 C814 272 856 284 894 299" fill="none" stroke="#c96a20" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+        <path d="M778 250 C800 250 824 258 848 268 C866 275 882 283 894 291" fill="none" stroke="#ffe0a0" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+        
+        <path d="M778 250 C786 250 794 253 800 257" fill="none" stroke="#a85a1e" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+        
+        <path d="M886 275 C898 278 910 285 915 296 C919 306 913 317 902 318 C894 318 887 312 884 302 C881 294 881 283 886 275 Z" fill="url(#pel-nail-grad)" stroke="#8a4416" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M892 284 C899 288 905 294 908 302" fill="none" stroke="#ffd28a" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>
+        <path d="M904 300 C906 306 906 310 902 313" fill="none" stroke="#b5501c" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
       </g>
     </g>
-  </g>
+      
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M694,204 C681,195 663,193 648,198 C657,204 665,210 670,220 C676,212 684,207 694,204 Z" fill="#f8f4eb" stroke="#7a7163" stroke-width="1.2"/>
+        <path d="M686,219 C673,217 661,221 653,229 C663,232 674,231 686,228 Z" fill="#efeadd" stroke="#7a7163" stroke-width="1.1"/>
+        <path d="M690,237 C680,241 671,249 665,258 C675,257 685,252 693,245 Z" fill="#e4dccb" stroke="#7a7163" stroke-width="1.1"/>
+        <g fill="none" stroke="#b3aa98" stroke-width="1" opacity=".8">
+          <path d="M686 203 C676 200 667 199 657 201"/>
+          <path d="M682 225 C674 225 667 227 661 230"/>
+        </g>
+      </g>
+      
+      <path d="M676,248 C673,236 676,218 688,203 C700,189 720,184 742,188 C757,191 769,200 776,213" fill="none" stroke="#7a7163" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M684,272 C688,280 698,286 710,287" fill="none" stroke="#7a7163" stroke-width="1.8" stroke-linecap="round"/>
+      <g id="tpl-pel-eye" style="transform-origin:724px 228px">
+        <ellipse cx="724" cy="228" rx="12.5" ry="11" fill="url(#pel-eyering-grad)"/>
+        <ellipse cx="724" cy="228" rx="12.5" ry="11" fill="none" stroke="#b5641a" stroke-width="1" opacity=".75"/>
+        <circle cx="726" cy="228.6" r="5.6" fill="#141418"/>
+        <circle cx="726" cy="228.6" r="5.6" fill="none" stroke="#3a2a1a" stroke-width=".9" opacity=".7"/>
+        <circle cx="728.1" cy="226.8" r="1.75" fill="#ffffff" opacity=".95"/>
+        <circle cx="723.8" cy="231" r="0.8" fill="#bfa98a" opacity=".6"/>
+        
+        <path d="M710,222 C715,212 728,208 740,214 C733,214 721,217 714,226 Z" fill="#f6f1e7" stroke="#7a7163" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M711.5,221 C716,214 727,210.5 738,214.5" fill="none" stroke="#7a3f12" stroke-width="1.9" stroke-linecap="round" opacity=".9"/>
+      </g>
+    </g>
   <g id="tpl-pel-leg-near" style="transform-origin:530px 500px">
     <path d="M601.82,561.26 C599.63,565.17 583.93,575.97 579.53,576.85 C575.13,577.74 570.27,571.06 572.47,567.15 C574.67,563.23 589.77,551.63 594.18,550.74 C598.58,549.86 604.02,557.34 601.82,561.26 Z" fill="url(#pel-leg-grad)" stroke="#7a3f12" stroke-width="1.4" stroke-linejoin="round"/>
     <g fill="none" stroke="#c9721f" stroke-width="0.9" stroke-linecap="round" opacity=".85">
