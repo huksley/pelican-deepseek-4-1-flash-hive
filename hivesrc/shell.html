@@ -325,7 +325,13 @@
   @keyframes sun-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.055); opacity: 0.94; } }
   @keyframes cloud-drift { from { transform: translateX(0); } to { transform: translateX(-140px); } }
   @keyframes gull-glide { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 30% { transform: translate(-26px, -10px) rotate(-2deg); } 65% { transform: translate(-52px, 4px) rotate(2deg); } }
-  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-600px); } }
+  /* the road band's details (speckles, stripes, pebbles, tufts) are authored for x=0..1200 and
+     written twice — env-scroll-a and env-scroll-b shifted by +1200 — so the band scrolls
+     seamlessly: the second copy slides in behind the first. */
+  #env-scroll-b { display: inline; }
+  .riding #env-scroll-a { animation-name: scroll; animation-duration: calc(var(--speed) * 2.08); }
+  .riding #env-scroll-b { animation-name: scroll; animation-duration: calc(var(--speed) * 2.08); }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-1200px); } }
 
   /* ---- the fish that flops out of the pouch ---- */
   #fx-fish { pointer-events: none; display: none; }

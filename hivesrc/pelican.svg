@@ -254,7 +254,7 @@
     </g>
   </g>
   <g id="pel-head" style="transform-origin:710px 268px">
-    <g id="pel-beak">
+    <g id="pel-beak" data-beak="1" class="pel-beak-host" style="cursor:pointer">
       <g id="pel-pouch" class="pel-pouch-host">
         <path d="M752 276 C752 302 764 326 790 342 C812 356 842 360 866 352 C880 347 892 334 898 318 C884 316 866 312 846 306 C820 298 786 288 752 276 Z" fill="url(#pel-pouch-grad)"/>
         <g clip-path="url(#pel-pouch-clip)">
