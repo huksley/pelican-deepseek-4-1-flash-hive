@@ -239,20 +239,45 @@
   #env-scroll  { transform-origin: 0 0; }
   #env-gulls   { transform-origin: 50% 50%; }
 
-  /* one visible wing beat when [Flap!] is pressed, on top of whatever the ride is doing */
-  #pelican-on-a-bicycle.flapping #pel-wing {
-    animation-name: flap-one;
-    animation-duration: calc(var(--speed) * 1.55);
-    animation-timing-function: cubic-bezier(0.3, 0.75, 0.4, 1);
+  /* the wing is two layers. Rest pose: pel-wing-fold (the folded wing on the flank, bobs
+     with the body) + pel-arm (the sleeve that reaches to the handlebar, the "hand" gripping
+     it stays visible). "Flap!" swaps the fold for pel-wing-flap — a fully extended wing
+     stretched over the bird's back — and pivots it about the shoulder: a real wing beat. */
+  #pel-wing-fold { transform-origin: 560px 392px; }
+  #pel-wing-flap { transform-origin: 666px 448px; }
+  #pel-wing-flap #pel-flap-primaries { transform-origin: 500px 440px; }
+
+  #pelican-on-a-bicycle.flapping #pel-wing-fold,
+  #pelican-on-a-bicycle.flapping #pel-arm { visibility: hidden; }
+  #pelican-on-a-bicycle.flapping #pel-wing-flap {
+    display: inline;
+    animation-name: wing-beat;
+    animation-duration: calc(var(--speed) * 2.4);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1);
     animation-iteration-count: 1;
     animation-fill-mode: both;
   }
-  @keyframes flap-one {
-    0%, 100% { transform: rotate(0deg) translate(0, 0); }
-    18%      { transform: rotate(10deg) translate(-9px, -8px); }
-    46%      { transform: rotate(-13deg) translate(11px, -13px); }
-    72%      { transform: rotate(5deg) translate(-4px, 2px); }
-    86%      { transform: rotate(-2deg) translate(2px, -2px); }
+  #pelican-on-a-bicycle.flapping #pel-flap-primaries {
+    animation-name: primary-fan;
+    animation-duration: calc(var(--speed) * 2.4);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1);
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+  }
+  /* starts folded up along the body line, snaps up, beats down, rises, settles */
+  @keyframes wing-beat {
+    0%   { transform: rotate(4deg) scale(1, 0.55); }
+    22%  { transform: rotate(10deg) scale(1, 1.04); }
+    42%  { transform: rotate(-6deg) scale(1, 1.06); }
+    64%  { transform: rotate(9deg) scale(1, 1.0); }
+    84%  { transform: rotate(-2deg) scale(1, 0.9); }
+    100% { transform: rotate(4deg) scale(1, 0.55); }
+  }
+  @keyframes primary-fan {
+    0%, 100% { transform: rotate(8deg) scale(0.9, 0.9); }
+    26%      { transform: rotate(-5deg) scale(1, 1); }
+    50%      { transform: rotate(-11deg) scale(1.02, 1.03); }
+    76%      { transform: rotate(-2deg) scale(1, 1); }
   }
 
   /* ---- paused / stopped ---- */
@@ -261,14 +286,15 @@
 
   #pelican-on-a-bicycle * { animation-play-state: var(--p); }
 
-  #bike-wheels, #bike-crank, #pel-bob, #pel-head, #pel-wing, #pel-leg-near, #pel-leg-far,
+  #bike-wheels, #bike-crank, #pel-bob, #pel-head, #pel-wing-fold, #pel-leg-near, #pel-leg-far,
   #env-sun, #env-clouds, #env-gulls { animation-timing-function: linear; animation-iteration-count: infinite; }
 
   .riding #bike-wheels { animation-name: spin-cw; animation-duration: var(--speed); }
   .riding #bike-crank  { animation-name: spin-cw; animation-duration: calc(var(--speed) * 1.6); }
   .riding #pel-bob     { animation-name: bob; animation-duration: calc(var(--speed) * 0.752); }
   .riding #pel-head    { animation-name: head-nod; animation-duration: calc(var(--speed) * 0.752); animation-delay: calc(var(--speed) * -0.12); }
-  .riding #pel-wing    { animation-name: flap; animation-duration: calc(var(--speed) * 33.4); animation-timing-function: ease-in-out; }
+  .riding #pel-wing-fold { animation-name: wing-breathe; animation-duration: calc(var(--speed) * 10.4); animation-timing-function: ease-in-out; }
+  #pel-wing-fold, #pel-arm { animation-timing-function: linear; animation-iteration-count: infinite; }
   .riding #pel-leg-near { animation-name: leg-near; animation-duration: calc(var(--speed) * 1.6); }
   .riding #pel-leg-far  { animation-name: leg-far; animation-duration: calc(var(--speed) * 1.6); }
   .riding #env-sun     { animation-name: sun-pulse; animation-duration: calc(var(--speed) * 17.6); animation-timing-function: ease-in-out; }
@@ -279,11 +305,10 @@
   @keyframes spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes bob { 0%, 100% { transform: translateY(0); } 25%, 75% { transform: translateY(-3px); } 50% { transform: translateY(0); } }
   @keyframes head-nod { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(1.6deg); } 65% { transform: rotate(-1.2deg); } 85% { transform: rotate(0.5deg); } }
-  @keyframes flap {
-    0%, 88%, 100% { transform: rotate(0deg) translate(0, 0); }
-    91% { transform: rotate(9deg) translate(-0.4em, -0.4em); }
-    94% { transform: rotate(-11deg) translate(0.5em, -0.6em); }
-    97% { transform: rotate(4deg) translate(-0.2em, 0.1em); }
+  @keyframes wing-breathe {
+    0%, 100% { transform: rotate(0deg) scale(1, 1); }
+    45%      { transform: rotate(-2.4deg) scale(1.01, 0.97); }
+    70%      { transform: rotate(0.6deg) scale(1, 1); }
   }
   @keyframes leg-near {
     0%, 100% { transform: rotate(0deg) translate(0, 0); }

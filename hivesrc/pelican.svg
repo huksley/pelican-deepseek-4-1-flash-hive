@@ -138,6 +138,29 @@
     </g>
   </g>
   <g id="pel-wing" style="transform-origin:560px 390px">
+    <g id="pel-wing-flap" display="none">
+      <g id="pel-flap-primaries">
+        <path d="M872,404 L480,344 C420,338 372,342 340,356 C372,362 410,360 470,370 L868,420 Z" fill="url(#pel-prime-grad)" stroke="#101014" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M868,412 L500,392 C440,392 392,402 358,418 C394,414 436,412 496,418 L868,428 Z" fill="url(#pel-prime-grad)" stroke="#101014" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M864,420 L540,432 C480,438 436,452 404,470 C444,458 486,452 544,450 L864,432 Z" fill="url(#pel-sec-grad)" stroke="#101014" stroke-width="1.6" stroke-linejoin="round"/>
+        <g fill="none" stroke="#77778a" stroke-width="1.1" stroke-linecap="round" opacity=".8">
+          <path d="M840 408 L520 362"/>
+          <path d="M840 418 L530 404"/>
+          <path d="M840 426 L560 440"/>
+        </g>
+      </g>
+      <path d="M905,436 C868,414 800,392 722,384 C660,380 600,388 560,400 C520,412 490,432 470,452 C520,470 600,472 680,462 C760,452 860,448 905,436 Z" fill="url(#pel-fold-grad)" stroke="#7a7163" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M870,424 C800,398 700,384 600,398 C560,404 530,414 506,428" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+      <path d="M520,456 C580,462 660,456 720,444" fill="none" stroke="#b9af9d" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+      <g fill="none" stroke="#c2b9a7" stroke-width="1.2" stroke-linecap="round" opacity=".7">
+        <path d="M600,394 C584,406 566,420 552,436"/>
+        <path d="M660,388 C644,402 628,418 614,438"/>
+        <path d="M724,386 C708,400 696,416 684,436"/>
+        <path d="M786,392 C772,406 760,420 750,436"/>
+        <path d="M840,404 C828,414 818,424 810,436"/>
+      </g>
+    </g>
+    <g id="pel-wing-fold">
     <!-- shadow of the folded wing on the flank -->
     <path d="M404 432 C400 456 418 472 432 462 C440 478 466 482 478 468 C490 486 520 486 532 470 C546 482 572 476 580 460 C596 452 606 432 602 412 C600 444 578 466 544 472 C500 484 448 470 428 446 Z" fill="#a89f8e" opacity=".5"/>
     <g id="pel-secondaries" stroke-linejoin="round">
@@ -210,6 +233,7 @@
       <path d="M596 398 C600 406 604 414 606 422" fill="none" stroke="#a89f8e" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
       <path d="M562,390 C566.67,388 579.67,378.33 590,378 C600.33,377.67 612.33,384.33 624,388 C635.67,391.67 648.67,396.33 660,400 C671.33,403.67 683.33,407 692,410 C700.67,413 708.67,416.67 712,418" fill="none" stroke="#7a7163" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
       <path d="M712,418 C709,420 703.33,428.33 694,430 C684.67,431.67 668.33,429 656,428 C643.67,427 631,425 620,424 C609,423 599,424.33 590,422 C581,419.67 570.67,415.33 566,410 C561.33,404.67 562.67,393.33 562,390" fill="none" stroke="#7a7163" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+    </g>
     </g>
     <g id="pel-hand">
       <!-- fingers: three white covert "feathers" that curl over the top of the grip and hook down in front of it -->
