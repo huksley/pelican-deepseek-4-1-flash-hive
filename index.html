@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A pelican riding a bicycle</title>
+<!-- tools/build.mjs replaces the three PART markers with the part markup. -->
+<style>
+  :root {
+    /* --speed is the seconds of ONE animation "period" (one wheel revolution). The slider sets it
+       from 0..3x: 1x = 0.5s/rev. Everything else derives its duration from it with calc(). */
+    --speed: 0.5s;
+    --ink: #f4ecdb;
+    --ink-dim: #b9ab95;
+    --accent: #f6a623;
+    --accent-hot: #e8772e;
+    --panel: rgba(28, 21, 16, 0.72);
+    --panel-line: rgba(255, 226, 180, 0.14);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { height: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    display: grid;
+    align-content: center;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    justify-items: center;
+    gap: clamp(10px, 2vh, 24px);
+    padding: clamp(14px, 2.5vh, 28px) clamp(12px, 3vw, 40px);
+    color: var(--ink);
+    font: 500 16px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(1100px 620px at 50% 34%, #3a2318 0%, rgba(58, 35, 24, 0.55) 38%, transparent 70%),
+      radial-gradient(900px 500px at 84% 10%, rgba(255, 177, 110, 0.16), transparent 60%),
+      radial-gradient(700px 500px at 12% 90%, rgba(60, 120, 150, 0.16), transparent 60%),
+      linear-gradient(180deg, #1b130e 0%, #120c09 55%, #0b0806 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- header ---- */
+  .head { text-align: center; }
+  .head h1 {
+    margin: 0;
+    font: 600 clamp(22px, 3.2vw, 40px)/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    letter-spacing: 0.012em;
+    color: #fdf6e7;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45), 0 0 26px rgba(255, 196, 120, 0.16);
+  }
+  .head p {
+    margin: 6px 0 0;
+    font: italic 400 clamp(12px, 1.25vw, 15px)/1.3 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    letter-spacing: 0.06em;
+    color: var(--ink-dim);
+  }
+  .head h1::after {
+    content: "";
+    display: block;
+    width: min(52%, 280px);
+    height: 1px;
+    margin: 10px auto 0;
+    background: linear-gradient(90deg, transparent, rgba(246, 166, 35, 0.55), transparent);
+  }
+
+  /* ---- stage ---- */
+  .stage {
+    position: relative;
+    /* big as the viewport allows, but never so small the illustration is unreadable;
+       on short viewports the page scrolls instead of shrinking the art to a thumbnail */
+    width: min(100%, clamp(680px, calc((100vh - 250px) * 4 / 3), 1180px));
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #2a1a12;
+    box-shadow:
+      0 0 0 1px rgba(255, 224, 176, 0.12),
+      0 1px 0 rgba(255, 240, 214, 0.08) inset,
+      0 30px 70px -28px rgba(0, 0, 0, 0.85),
+      0 10px 26px -14px rgba(0, 0, 0, 0.7);
+  }
+  .stage svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* a soft foot-of-frame vignette so the art blends into the dark page */
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 -30px 60px -34px rgba(0, 0, 0, 0.55);
+  }
+  .stage .sr {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%);
+  }
+
+  /* the beak is the click target; the peek flips the pouch/fish on */
+  #pel-head .pel-beak-host, #pel-head .pel-pouch-host { cursor: pointer; }
+  .peek #pel-beak-open, .peek .pel-pouch-lower { display: inline; }
+  #pel-beak-open, .pel-pouch-lower { display: none; }
+
+  /* ---- control bar ---- */
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 10px;
+    width: min(100%, 1180px);
+    margin: 0 auto;
+    padding: 8px;
+    border-radius: 16px;
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 233, 196, 0.06);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .bar button, .bar a.btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 226, 180, 0.2);
+    background: linear-gradient(180deg, rgba(255, 236, 205, 0.1), rgba(255, 236, 205, 0.03));
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .bar button:hover, .bar a.btn:hover { border-color: rgba(255, 226, 180, 0.42); background: rgba(255, 236, 205, 0.14); }
+  .bar button:active, .bar a.btn:active { transform: translateY(1px) scale(0.985); }
+  .bar button:focus-visible, .bar a.btn:focus-visible, .bar input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bar button[aria-pressed="true"] {
+    background: linear-gradient(180deg, var(--accent), var(--accent-hot));
+    border-color: #ffcf82;
+    color: #2a1608;
+    text-shadow: none;
+    box-shadow: 0 6px 18px -8px rgba(246, 166, 35, 0.7);
+  }
+  .bar .glyph { font-size: 13px; line-height: 1; transform: translateY(-0.5px); }
+  .bar .sep { width: 1px; height: 24px; background: var(--panel-line); margin: 0 2px; }
+  .bar .speed { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--panel-line); background: rgba(10, 7, 5, 0.3); font-size: 13px; color: var(--ink-dim); }
+  .bar .speed b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 3.4em; text-align: right; }
+  .bar input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: clamp(110px, 18vw, 190px);
+    height: 22px;
+    background: transparent;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .bar input[type="range"]::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-hot)); opacity: 0.55; }
+  .bar input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5.5px; border-radius: 50%; background: #ffe9c2; border: 2px solid var(--accent-hot); box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+  .bar input[type="range"]::-moz-range-track { height: 5px; border-radius: 3px; background: rgba(246, 166, 35, 0.55); }
+  .bar input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #ffe9c2; border: 2px solid var(--accent-hot); }
+
+  /* ---- user-triggered effects (flap + fish), layered above the SVG ---- */
+  #fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .feather {
+    position: absolute;
+    width: 12px; height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 70% 30% 60% 40% / 60% 60% 40% 40%;
+    background: linear-gradient(160deg, #fbf7ee, #d9d2c3);
+    box-shadow: 0 0 0 1px rgba(43, 43, 51, 0.12);
+    opacity: 0;
+    animation: feather-burst var(--speed) calc(var(--speed) * 0.199) cubic-bezier(0.22, 0.7, 0.35, 1) 1 both;
+  }
+  .droplet {
+    position: absolute;
+    width: 9px; height: 9px;
+    margin: -4.5px 0 0 -4.5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e8fbff, #7fdbee 55%, #2b9bbd);
+    opacity: 0;
+    animation: droplet-burst var(--speed) calc(var(--speed) * 0.199) ease-out 1 both;
+  }
+  .splash-ring {
+    position: absolute;
+    width: 0; height: 0;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    border: 2px solid rgba(224, 248, 255, 0.9);
+    background: radial-gradient(ellipse at 50% 80%, rgba(127, 219, 238, 0.55), transparent 70%);
+    opacity: 0;
+    animation: splash-ring var(--speed) 1 both;
+  }
+  @keyframes feather-burst {
+    0%   { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+    12%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); }
+  }
+  @keyframes droplet-burst {
+    0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+    15%  { opacity: 1; }
+    70%  { opacity: 0.9; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.65); }
+  }
+  @keyframes splash-ring {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+    25%  { opacity: 0.85; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.35); }
+  }
+
+  /* ---- animated ids: explicit origins in user units (or percentage of the element's own box) ---- */
+  #bike-wheels { transform-origin: 50% 50%; }
+  #bike-crank  { transform-origin: 575px 660px; }
+  #bike-chain  { transform-origin: 487px 660px; }
+  #pel-bob     { transform-origin: 540px 500px; }
+  #pel-wing    { transform-origin: 560px 390px; }
+  #pel-head    { transform-origin: 690px 290px; }
+  #pel-eye     { transform-origin: 60% 40%; }
+  #pel-leg-near, #pel-leg-far { transform-origin: 50% 50%; }
+  #env-sun     { transform-origin: 50% 50%; }
+  #env-clouds  { transform-origin: 50% 50%; }
+  #env-scroll  { transform-origin: 0 0; }
+  #env-gulls   { transform-origin: 50% 50%; }
+
+  /* one visible wing beat when [Flap!] is pressed, on top of whatever the ride is doing */
+  #pelican-on-a-bicycle.flapping #pel-wing {
+    animation-name: flap-one;
+    animation-duration: calc(var(--speed) * 1.55);
+    animation-timing-function: cubic-bezier(0.3, 0.75, 0.4, 1);
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+  }
+  @keyframes flap-one {
+    0%, 100% { transform: rotate(0deg) translate(0, 0); }
+    18%      { transform: rotate(10deg) translate(-9px, -8px); }
+    46%      { transform: rotate(-13deg) translate(11px, -13px); }
+    72%      { transform: rotate(5deg) translate(-4px, 2px); }
+    86%      { transform: rotate(-2deg) translate(2px, -2px); }
+  }
+
+  /* ---- paused / stopped ---- */
+  #pelican-on-a-bicycle { --p: paused; }
+  #pelican-on-a-bicycle.riding { --p: running; }
+
+  #pelican-on-a-bicycle * { animation-play-state: var(--p); }
+
+  #bike-wheels, #bike-crank, #pel-bob, #pel-head, #pel-wing, #pel-leg-near, #pel-leg-far,
+  #env-sun, #env-clouds, #env-gulls { animation-timing-function: linear; animation-iteration-count: infinite; }
+
+  .riding #bike-wheels { animation-name: spin-cw; animation-duration: var(--speed); }
+  .riding #bike-crank  { animation-name: spin-cw; animation-duration: calc(var(--speed) * 1.6); }
+  .riding #pel-bob     { animation-name: bob; animation-duration: calc(var(--speed) * 0.752); }
+  .riding #pel-head    { animation-name: head-nod; animation-duration: calc(var(--speed) * 0.752); animation-delay: calc(var(--speed) * -0.12); }
+  .riding #pel-wing    { animation-name: flap; animation-duration: calc(var(--speed) * 33.4); animation-timing-function: ease-in-out; }
+  .riding #pel-leg-near { animation-name: leg-near; animation-duration: calc(var(--speed) * 1.6); }
+  .riding #pel-leg-far  { animation-name: leg-far; animation-duration: calc(var(--speed) * 1.6); }
+  .riding #env-sun     { animation-name: sun-pulse; animation-duration: calc(var(--speed) * 17.6); animation-timing-function: ease-in-out; }
+  .riding #env-clouds  { animation-name: cloud-drift; animation-duration: calc(var(--speed) * 113); }
+  .riding #env-gulls   { animation-name: gull-glide; animation-duration: calc(var(--speed) * 40); animation-timing-function: ease-in-out; }
+  .riding #env-scroll  { animation-name: scroll; animation-duration: calc(var(--speed) * 2.08); }
+
+  @keyframes spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 25%, 75% { transform: translateY(-3px); } 50% { transform: translateY(0); } }
+  @keyframes head-nod { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(1.6deg); } 65% { transform: rotate(-1.2deg); } 85% { transform: rotate(0.5deg); } }
+  @keyframes flap {
+    0%, 88%, 100% { transform: rotate(0deg) translate(0, 0); }
+    91% { transform: rotate(9deg) translate(-0.4em, -0.4em); }
+    94% { transform: rotate(-11deg) translate(0.5em, -0.6em); }
+    97% { transform: rotate(4deg) translate(-0.2em, 0.1em); }
+  }
+  @keyframes leg-near {
+    0%, 100% { transform: rotate(0deg) translate(0, 0); }
+    25% { transform: rotate(14deg) translate(0.45em, -0.15em); }
+    50% { transform: rotate(0deg) translate(0.8em, -0.35em); }
+    75% { transform: rotate(-14deg) translate(0.45em, -0.15em); }
+  }
+  @keyframes leg-far {
+    0%, 100% { transform: rotate(0deg) translate(0, 0); }
+    25% { transform: rotate(-14deg) translate(-0.45em, 0.15em); }
+    50% { transform: rotate(0deg) translate(-0.8em, 0.35em); }
+    75% { transform: rotate(14deg) translate(-0.45em, 0.15em); }
+  }
+  @keyframes sun-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.055); opacity: 0.94; } }
+  @keyframes cloud-drift { from { transform: translateX(0); } to { transform: translateX(-140px); } }
+  @keyframes gull-glide { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 30% { transform: translate(-26px, -10px) rotate(-2deg); } 65% { transform: translate(-52px, 4px) rotate(2deg); } }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-600px); } }
+
+  /* ---- the fish that flops out of the pouch ---- */
+  #fx-fish { pointer-events: none; display: none; }
+  /* the pouch hangs at ~(792,318) per the contract; the shell parks the fish there */
+  .fished #fx-fish { display: inline; transform: translate(792px, 318px); }
+  #fx-fish .fish-fly { transform-origin: 0 0; animation-play-state: paused; animation-fill-mode: both; }
+  #fx-fish .fish-body { transform-origin: 20px 0; animation-play-state: paused; animation-fill-mode: both; }
+  .fished #fx-fish .fish-fly,
+  .fished #fx-fish .fish-body { animation-play-state: running; }
+  .fished #fx-fish .fish-fly  { animation-name: fish-fly; animation-duration: calc(var(--speed) * 2); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  .fished #fx-fish .fish-body { animation-name: fish-flop; animation-duration: calc(var(--speed) * 0.5); animation-timing-function: ease-in-out; }
+  /* the pouch gap opens and the pouch sags as the fish escapes */
+  .peek #pel-head .pel-beak-host, .peek #pel-head .pel-pouch-host { animation: beak-open var(--speed) 2.4 ease-out 1 both; }
+  @keyframes beak-open { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(-4deg); } 70% { transform: rotate(2.5deg); } }
+  @keyframes fish-fly {
+    0%   { transform: translate(0, 0) rotate(0deg) scale(0.55); opacity: 0.9; }
+    8%   { opacity: 1; transform: translate(8px, 10px) rotate(-8deg) scale(0.85); }
+    40%  { transform: translate(-30px, -96px) rotate(-52deg) scale(1.2); opacity: 1; }
+    72%  { transform: translate(-78px, -44px) rotate(24deg) scale(1.1); opacity: 1; }
+    100% { transform: translate(-104px, 66px) rotate(96deg) scale(0.95); opacity: 0; }
+  }
+  @keyframes fish-flop {
+    0%, 100% { transform: scaleX(1) rotate(0deg); }
+    25% { transform: scaleX(0.8) rotate(-10deg); }
+    50% { transform: scaleX(1.12) rotate(8deg); }
+    75% { transform: scaleX(0.84) rotate(-6deg); }
+  }
+
+  /* ---- reduced motion: nothing moves, toggle off ---- */
+  @media (prefers-reduced-motion: reduce) {
+    #pelican-on-a-bicycle * { animation-play-state: paused !important; }
+    #pelican-on-a-bicycle.riding * { animation-name: none !important; }
+    #pelican-on-a-bicycle .feather, #pelican-on-a-bicycle .droplet, #pelican-on-a-bicycle .splash-ring,
+    #fx-layer *, #fx-fish * { animation: none !important; }
+    .bar button, .bar a.btn { transition: none; }
+  }
+  @media (max-width: 720px) {
+    .stage { width: 100%; min-width: 0; }
+    .bar { gap: 6px 6px; padding: 6px; }
+    .bar button, .bar a.btn { height: 34px; padding: 0 11px; font-size: 13px; }
+    .bar .speed { height: 34px; padding: 0 8px; }
+    .bar .sep { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="head">
+    <h1>A pelican riding a bicycle</h1>
+    <p>Pelecanus erythrorhynchos · velocipede</p>
+  </header>
+
+  <main class="stage" id="stage">
+    <svg xmlns="http://www.w3.org/2000/svg" id="pelican-on-a-bicycle" viewBox="0 0 1200 900" width="1200" height="900" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="pab-title pab-desc">
+<title id="pab-title">A pelican riding a bicycle</title>
+<desc id="pab-desc">A brown pelican pedals a red bicycle along a late-afternoon seaside road.</desc>
+<g id="environment" data-part="environment">
+  
+  <rect x="0" y="0" width="1200" height="760" fill="#8e8e93" opacity="0.35"/>
+  
+  <g id="env-sun"><circle cx="930" cy="300" r="70" fill="#b8b8bd" opacity="0.8"/></g>
+  
+  <g id="env-clouds" fill="#c9c9ce" opacity="0.75">
+    <ellipse cx="240" cy="170" rx="70" ry="20"/>
+    <ellipse cx="640" cy="120" rx="52" ry="15"/>
+  </g>
+  
+  <g id="env-gulls" fill="none" stroke="#d5d5da" stroke-width="3" stroke-linecap="round">
+    <path d="M300 260 q14 -10 28 0 q14 -10 28 0"/>
+    <path d="M470 210 q10 -7 20 0 q10 -7 20 0"/>
+  </g>
+  
+  <rect x="0" y="560" width="1200" height="130" fill="#8a8a90" opacity="0.55"/>
+  
+  <rect x="0" y="760" width="1200" height="140" fill="#6e6e75"/>
+  
+  <g id="env-scroll">
+    <desc>scrolls left</desc>
+    <g fill="#a9a9b0">
+      <rect x="40" y="822" width="96" height="10" rx="5"/>
+      <rect x="340" y="822" width="96" height="10" rx="5"/>
+      <rect x="640" y="822" width="96" height="10" rx="5"/>
+      <rect x="940" y="822" width="96" height="10" rx="5"/>
+      <rect x="1240" y="822" width="96" height="10" rx="5"/>
+    </g>
+    <rect x="0" y="868" width="2400" height="32" fill="#5c5c63"/>
+  </g>
+  
+  <g stroke="#ffffff" stroke-width="1" opacity="0.25" fill="none">
+    <line x1="0" y1="760" x2="1200" y2="760" stroke-dasharray="6 8"/>
+  </g>
+</g>
+<g id="bicycle" data-part="bicycle" fill="none" stroke="#9a9aa2" stroke-width="4" stroke-linecap="round">
+  
+  <path d="M575 660 L505 505 M505 505 L735 425 M575 660 L735 425 M400 660 L575 660 M400 660 L505 505 M800 660 L753 437"/>
+  
+  <path d="M450 505 L560 505" stroke="#7c7c84" stroke-width="10"/>
+  
+  <path d="M725 425 L747 423" stroke="#7c7c84" stroke-width="12"/>
+  
+  <g id="bike-wheels">
+    <circle cx="400" cy="660" r="96" stroke="#6f6f77" stroke-width="8"/>
+    <path d="M400 564 L400 756 M304 660 L496 660" stroke="#bcbcc4" stroke-width="3"/>
+    <circle cx="800" cy="660" r="96" stroke="#6f6f77" stroke-width="8"/>
+    <path d="M800 564 L800 756 M704 660 L896 660" stroke="#bcbcc4" stroke-width="3"/>
+  </g>
+  
+  <g id="bike-crank">
+    <circle cx="575" cy="660" r="34" stroke="#8a8a92" stroke-width="3"/>
+    
+    <path d="M575 660 L580 734" stroke="#6f6f77" stroke-width="6"/>
+    <rect x="557" y="726" width="46" height="10" rx="4" fill="#77777f" stroke="none"/>
+    
+    <path d="M575 660 L571 586" stroke="#b4b4bc" stroke-width="7"/>
+    <rect x="548" y="580" width="46" height="10" rx="4" fill="#b4b4bc" stroke="none"/>
+    <circle cx="575" cy="660" r="7" fill="#c8c8d0" stroke="none"/>
+  </g>
+  
+  <g id="bike-chain">
+    <path d="M400 626 L575 626" stroke="#9aa3ab" stroke-width="3" stroke-dasharray="8 6"/>
+    <path d="M400 694 L575 694" stroke="#9aa3ab" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+</g>
+<g id="pelican" data-part="pelican">
+  
+  <g id="pel-bob">
+    
+    <ellipse cx="500" cy="440" rx="150" ry="85" fill="#b9b9c0"/>
+    
+    <path d="M355 415 L305 392 L322 415 L302 438 Z" fill="#9d9da5"/>
+    
+    <path d="M630 380 C668 372 652 300 700 268" fill="none" stroke="#c4c4cb" stroke-width="58" stroke-linecap="round"/>
+    
+    <g id="pel-head">
+      <circle cx="720" cy="250" r="45" fill="#d2d2d8"/>
+      
+      <path d="M755 243 L905 300 L760 268 Z" fill="#a8a8b0"/>
+      
+      <path d="M760 268 Q822 372 893 302 L760 268 Z" fill="#bfbfc6"/>
+      
+      <g id="pel-eye">
+        <circle cx="735" cy="240" r="10" fill="#ffffff"/>
+        <circle cx="736" cy="240" r="6" fill="#111111"/>
+      </g>
+    </g>
+    
+    <g id="pel-wing">
+      <path d="M560 390 C610 392 690 402 735 425 C668 440 540 470 400 430 C470 426 520 412 560 390 Z" fill="#8d8d96"/>
+      <path d="M470 440 L400 470 L420 436 Z" fill="#6f6f78"/>
+    </g>
+    
+    <g id="pel-leg-near">
+      <path d="M530 500 L600 560 L574 582" fill="none" stroke="#9a9aa2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M556 578 L604 578 L590 598 L546 596 Z" fill="#8a8a92"/>
+    </g>
+    <g id="pel-leg-far" opacity="0.65">
+      <path d="M545 505 L615 570 L590 650 L582 730" fill="none" stroke="#7f7f88" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M560 726 L612 726 L598 744 L552 742 Z" fill="#6f6f78"/>
+    </g>
+  </g>
+  
+  <g fill="#ffffff" opacity="0.5">
+    <circle cx="500" cy="440" r="3"/><circle cx="720" cy="250" r="3"/><circle cx="735" cy="240" r="2"/>
+    <circle cx="505" cy="505" r="3"/><circle cx="735" cy="425" r="3"/><circle cx="575" cy="660" r="3"/>
+    <circle cx="571" cy="586" r="3"/><circle cx="905" cy="300" r="3"/>
+  </g>
+</g>
+</svg>
+
+    <!-- the fish is created by the shell and inserted into the illustration svg (it is a <g>:
+         without an <svg> ancestor the browser has nothing to render) -->
+    <div id="fx-layer" aria-hidden="true"></div>
+    <span class="sr" id="announce" aria-live="polite"></span>
+  </main>
+
+  <footer class="bar" role="toolbar" aria-label="Animation controls">
+    <button id="ride" type="button" aria-pressed="false" title="Toggle the ride (R)"><span class="glyph">▶</span><span class="label">Ride</span></button>
+    <button id="flap" type="button" title="Flap the wing (F)"><span class="glyph">🪶</span><span class="label">Flap!</span></button>
+    <span class="sep" aria-hidden="true"></span>
+    <label class="speed" for="speed">
+      <span>Speed</span>
+      <input id="speed" type="range" min="0" max="3" step="0.05" value="1" aria-describedby="speedval">
+      <b id="speedval" aria-live="off">1.0×</b>
+    </label>
+    <span class="sep" aria-hidden="true"></span>
+    <a class="btn" id="save" href="#" download="pelican-on-a-bicycle.svg" title="Download the static SVG"><span class="glyph">⤓</span><span class="label">Save SVG</span></a>
+  </footer>
+
+  <!-- the static artwork, kept verbatim for the Save-SVG link (ids namespaced by tools/build.mjs) -->
+  <template id="pab-static"><svg xmlns="http://www.w3.org/2000/svg" id="tpl-pelican-on-a-bicycle" viewBox="0 0 1200 900" width="1200" height="900" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="pab-title pab-desc">
+<title id="tpl-pab-title">A pelican riding a bicycle</title>
+<desc id="tpl-pab-desc">A brown pelican pedals a red bicycle along a late-afternoon seaside road.</desc>
+<g id="tpl-environment" data-part="environment">
+  
+  <rect x="0" y="0" width="1200" height="760" fill="#8e8e93" opacity="0.35"/>
+  
+  <g id="tpl-env-sun"><circle cx="930" cy="300" r="70" fill="#b8b8bd" opacity="0.8"/></g>
+  
+  <g id="tpl-env-clouds" fill="#c9c9ce" opacity="0.75">
+    <ellipse cx="240" cy="170" rx="70" ry="20"/>
+    <ellipse cx="640" cy="120" rx="52" ry="15"/>
+  </g>
+  
+  <g id="tpl-env-gulls" fill="none" stroke="#d5d5da" stroke-width="3" stroke-linecap="round">
+    <path d="M300 260 q14 -10 28 0 q14 -10 28 0"/>
+    <path d="M470 210 q10 -7 20 0 q10 -7 20 0"/>
+  </g>
+  
+  <rect x="0" y="560" width="1200" height="130" fill="#8a8a90" opacity="0.55"/>
+  
+  <rect x="0" y="760" width="1200" height="140" fill="#6e6e75"/>
+  
+  <g id="tpl-env-scroll">
+    <desc>scrolls left</desc>
+    <g fill="#a9a9b0">
+      <rect x="40" y="822" width="96" height="10" rx="5"/>
+      <rect x="340" y="822" width="96" height="10" rx="5"/>
+      <rect x="640" y="822" width="96" height="10" rx="5"/>
+      <rect x="940" y="822" width="96" height="10" rx="5"/>
+      <rect x="1240" y="822" width="96" height="10" rx="5"/>
+    </g>
+    <rect x="0" y="868" width="2400" height="32" fill="#5c5c63"/>
+  </g>
+  
+  <g stroke="#ffffff" stroke-width="1" opacity="0.25" fill="none">
+    <line x1="0" y1="760" x2="1200" y2="760" stroke-dasharray="6 8"/>
+  </g>
+</g>
+<g id="tpl-bicycle" data-part="bicycle" fill="none" stroke="#9a9aa2" stroke-width="4" stroke-linecap="round">
+  
+  <path d="M575 660 L505 505 M505 505 L735 425 M575 660 L735 425 M400 660 L575 660 M400 660 L505 505 M800 660 L753 437"/>
+  
+  <path d="M450 505 L560 505" stroke="#7c7c84" stroke-width="10"/>
+  
+  <path d="M725 425 L747 423" stroke="#7c7c84" stroke-width="12"/>
+  
+  <g id="tpl-bike-wheels">
+    <circle cx="400" cy="660" r="96" stroke="#6f6f77" stroke-width="8"/>
+    <path d="M400 564 L400 756 M304 660 L496 660" stroke="#bcbcc4" stroke-width="3"/>
+    <circle cx="800" cy="660" r="96" stroke="#6f6f77" stroke-width="8"/>
+    <path d="M800 564 L800 756 M704 660 L896 660" stroke="#bcbcc4" stroke-width="3"/>
+  </g>
+  
+  <g id="tpl-bike-crank">
+    <circle cx="575" cy="660" r="34" stroke="#8a8a92" stroke-width="3"/>
+    
+    <path d="M575 660 L580 734" stroke="#6f6f77" stroke-width="6"/>
+    <rect x="557" y="726" width="46" height="10" rx="4" fill="#77777f" stroke="none"/>
+    
+    <path d="M575 660 L571 586" stroke="#b4b4bc" stroke-width="7"/>
+    <rect x="548" y="580" width="46" height="10" rx="4" fill="#b4b4bc" stroke="none"/>
+    <circle cx="575" cy="660" r="7" fill="#c8c8d0" stroke="none"/>
+  </g>
+  
+  <g id="tpl-bike-chain">
+    <path d="M400 626 L575 626" stroke="#9aa3ab" stroke-width="3" stroke-dasharray="8 6"/>
+    <path d="M400 694 L575 694" stroke="#9aa3ab" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+</g>
+<g id="tpl-pelican" data-part="pelican">
+  
+  <g id="tpl-pel-bob">
+    
+    <ellipse cx="500" cy="440" rx="150" ry="85" fill="#b9b9c0"/>
+    
+    <path d="M355 415 L305 392 L322 415 L302 438 Z" fill="#9d9da5"/>
+    
+    <path d="M630 380 C668 372 652 300 700 268" fill="none" stroke="#c4c4cb" stroke-width="58" stroke-linecap="round"/>
+    
+    <g id="tpl-pel-head">
+      <circle cx="720" cy="250" r="45" fill="#d2d2d8"/>
+      
+      <path d="M755 243 L905 300 L760 268 Z" fill="#a8a8b0"/>
+      
+      <path d="M760 268 Q822 372 893 302 L760 268 Z" fill="#bfbfc6"/>
+      
+      <g id="tpl-pel-eye">
+        <circle cx="735" cy="240" r="10" fill="#ffffff"/>
+        <circle cx="736" cy="240" r="6" fill="#111111"/>
+      </g>
+    </g>
+    
+    <g id="tpl-pel-wing">
+      <path d="M560 390 C610 392 690 402 735 425 C668 440 540 470 400 430 C470 426 520 412 560 390 Z" fill="#8d8d96"/>
+      <path d="M470 440 L400 470 L420 436 Z" fill="#6f6f78"/>
+    </g>
+    
+    <g id="tpl-pel-leg-near">
+      <path d="M530 500 L600 560 L574 582" fill="none" stroke="#9a9aa2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M556 578 L604 578 L590 598 L546 596 Z" fill="#8a8a92"/>
+    </g>
+    <g id="tpl-pel-leg-far" opacity="0.65">
+      <path d="M545 505 L615 570 L590 650 L582 730" fill="none" stroke="#7f7f88" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M560 726 L612 726 L598 744 L552 742 Z" fill="#6f6f78"/>
+    </g>
+  </g>
+  
+  <g fill="#ffffff" opacity="0.5">
+    <circle cx="500" cy="440" r="3"/><circle cx="720" cy="250" r="3"/><circle cx="735" cy="240" r="2"/>
+    <circle cx="505" cy="505" r="3"/><circle cx="735" cy="425" r="3"/><circle cx="575" cy="660" r="3"/>
+    <circle cx="571" cy="586" r="3"/><circle cx="905" cy="300" r="3"/>
+  </g>
+</g>
+</svg>
+</template>
+
+  <script>
+  (() => {
+    "use strict";
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const svg = $("#pelican-on-a-bicycle");
+    const stage = $("#stage");
+    const rideBtn = $("#ride");
+    const flapBtn = $("#flap");
+    const speed = $("#speed");
+    const speedVal = $("#speedval");
+    const saveLink = $("#save");
+    const fxLayer = $("#fx-layer");
+    const announce = $("#announce");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const BASE_SECONDS = 0.5;   // 1x -> one wheel revolution every 0.5s
+
+    if (!svg) return;
+
+    /* ---------- ride / pause ---------- */
+    let riding = false;
+    const speedX = () => parseFloat(speed.value) || 0;
+    function setRiding(on) {
+      // speed 0 is parked: there is nothing to animate, so refuse to start
+      riding = !!on && !reduce.matches && speedX() >= 0.05;
+      svg.classList.toggle("riding", riding);
+      rideBtn.setAttribute("aria-pressed", String(riding));
+      rideBtn.querySelector(".glyph").textContent = riding ? "❚❚" : "▶";
+      rideBtn.querySelector(".label").textContent = riding ? "Pause" : "Ride";
+    }
+    rideBtn.addEventListener("click", () => setRiding(!riding));
+
+    /* ---------- speed: 0..3x -> --speed seconds per wheel revolution ---------- */
+    function applySpeed() {
+      const x = Math.max(0, Math.min(3, parseFloat(speed.value) || 0));
+      // 3x -> 0.167s, 1x -> 0.5s, 0.25x -> 2s; never 0 (a 0s duration would divide by zero)
+      const secs = x === 0 ? 0 : BASE_SECONDS / x;
+      svg.style.setProperty("--speed", x === 0 ? "0.5s" : secs.toFixed(4) + "s");
+      speedVal.textContent = x.toFixed(1) + "×";
+      svg.style.setProperty("--speed-x", String(x));
+      // at 0x the ride is parked: pause so nothing crawls at the fallback cadence
+      if (x < 0.05 && riding) setRiding(false);
+    }
+    speed.addEventListener("input", applySpeed);
+
+    /* ---------- reduced motion ---------- */
+    reduce.addEventListener("change", () => { if (reduce.matches) setRiding(false); else setRiding(riding); });
+
+    /* ---------- flap! : one wing beat + feather/droplet burst ---------- */
+    const shot = (el, vars, lifetime) => {
+      for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v);
+      fxLayer.appendChild(el);
+      el.addEventListener("animationend", () => el.remove(), { once: true });
+      // safety net if animationend never fires (e.g. animations disabled)
+      setTimeout(() => el.remove(), lifetime);
+    };
+    function burst() {
+      if (reduce.matches) return;
+      const rect = stage.getBoundingClientRect();
+      const sx = rect.width / 1200, sy = rect.height / 900;
+      const at = (x, y) => ({ left: (x * sx) + "px", top: (y * sy) + "px" });
+      const per = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--speed")) || BASE_SECONDS;
+      // the px lifetime of a CSS animation scales with --speed; mirror that in the cleanup timers
+      const life = (base) => Math.max(700, per * base * 1000 * 2.2);
+
+      // ring + droplets at the saddle / wing tip, where the primaries droop
+      const ring = document.createElement("div");
+      ring.className = "splash-ring";
+      Object.assign(ring.style, at(452, 452));
+      ring.style.animationDuration = "calc(var(--speed) * 1.33)";
+      shot(ring, {}, life(1.5));
+
+      for (let i = 0; i < 9; i++) {
+        const a = -Math.PI * (0.12 + 0.76 * (i / 8));       // fan upward from the saddle
+        const d = 46 + Math.random() * 70;
+        const drop = document.createElement("div");
+        drop.className = "droplet";
+        Object.assign(drop.style, at(452 + Math.cos(a) * 14, 452 + Math.sin(a) * 10));
+        drop.style.setProperty("--dx", (Math.cos(a) * d).toFixed(1) + "px");
+        drop.style.setProperty("--dy", (Math.sin(a) * d - 16).toFixed(1) + "px");
+        drop.style.animationDuration = "calc(var(--speed) * " + (0.9 + Math.random() * 0.6).toFixed(2) + ")";
+        drop.style.animationDelay = "calc(var(--speed) * " + (0.199 + Math.random() * 0.08).toFixed(3) + ")";
+        shot(drop, {}, life(2));
+      }
+      for (let i = 0; i < 6; i++) {
+        const a = -Math.PI * (0.25 + 0.55 * Math.random());
+        const d = 60 + Math.random() * 90;
+        const f = document.createElement("div");
+        f.className = "feather";
+        Object.assign(f.style, at(470 + Math.random() * 60, 420 + Math.random() * 26));
+        f.style.setProperty("--dx", (Math.cos(a) * d).toFixed(1) + "px");
+        f.style.setProperty("--dy", (Math.sin(a) * d + 30).toFixed(1) + "px");
+        f.style.setProperty("--rot", (Math.random() * 540 - 270).toFixed(0) + "deg");
+        f.style.animationDuration = "calc(var(--speed) * " + (1.2 + Math.random() * 0.7).toFixed(2) + ")";
+        f.style.animationDelay = "calc(var(--speed) * " + (0.199 + Math.random() * 0.1).toFixed(3) + ")";
+        shot(f, {}, life(2.4));
+      }
+      // the wing itself gets one visible beat from the burst class (see .flapping #pel-wing)
+      svg.classList.remove("flapping");
+      void svg.getBoundingClientRect();          // restart the CSS animation
+      svg.classList.add("flapping");
+      setTimeout(() => svg.classList.remove("flapping"), life(1.6));
+    }
+    flapBtn.addEventListener("click", burst);
+
+    /* ---------- the beak: pouch opens, a fish flops out ---------- */
+    function mountFish() {
+      // the shell creates the fish group at runtime; it must live inside the illustration svg to paint
+      if (svg.querySelector("#fx-fish")) return;
+      const ns = "http://www.w3.org/2000/svg";
+      const g = (tag, attrs) => { const el = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
+      const fish = g("g", { id: "fx-fish", "aria-hidden": "true" });
+      const fly = g("g", { class: "fish-fly" });
+      const body = g("g", { class: "fish-body" });
+      body.append(
+        g("path", { d: "M0 0 C10 -9 28 -9 40 0 C28 9 10 9 0 0 Z", fill: "#f6a623", stroke: "#b35a17", "stroke-width": "2" }),
+        g("path", { d: "M40 0 L52 -9 L50 0 L52 9 Z", fill: "#e8772e", stroke: "#b35a17", "stroke-width": "2" }),
+        g("circle", { cx: "10", cy: "-2", r: "2.2", fill: "#111" }),
+        g("path", { d: "M16 -6 Q22 -12 28 -6", fill: "none", stroke: "#b35a17", "stroke-width": "1.6", "stroke-linecap": "round" }),
+      );
+      fly.appendChild(body); fish.appendChild(fly); svg.appendChild(fish);
+    }
+    mountFish();
+
+    let peekTimer = 0;
+    function beakPeek() {
+      if (peekTimer) clearTimeout(peekTimer);
+      const want = !svg.classList.contains("peek");
+      svg.classList.remove("peek", "fished");
+      void svg.getBoundingClientRect();          // restart the CSS animations
+      if (want) {
+        svg.classList.add("peek");
+        if (!reduce.matches) svg.classList.add("fished");
+      }
+      peekTimer = setTimeout(() => svg.classList.remove("peek", "fished"), reduce.matches ? 0 : 2600);
+      announce.textContent = "The pelican opens its pouch and a fish flops out.";
+    }
+    // the beak lives in the pelican part: [data-beak], .pel-beak, [id*="beak"], else the head's beak-ish children
+    function wireBeak() {
+      const pel = svg.querySelector("#pelican");
+      if (!pel) return null;
+      const cand = pel.querySelector('[data-beak], .pel-beak, #pel-beak, [id*="beak"]');
+      if (cand) return cand;
+      // no marker in the part: make the whole head/beak region clickable (cheap and harmless)
+      return pel.querySelector("#pel-head") || null;
+    }
+    const beak = wireBeak();
+    if (beak) {
+      if (!beak.hasAttribute("tabindex")) beak.setAttribute("tabindex", "0");
+      if (!beak.hasAttribute("role")) beak.setAttribute("role", "button");
+      beak.setAttribute("aria-label", "Open the pelican's pouch");
+      beak.addEventListener("click", () => { beakPeek(); });
+      beak.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); beakPeek(); }
+      });
+      beak.style.webkitTapHighlightColor = "transparent";
+    }
+
+    /* ---------- Save SVG: a real download built from the template copy ---------- */
+    function svgSource() {
+      const tpl = $("#pab-static");
+      let src = "";
+      if (tpl && tpl.content) {
+        const el = tpl.content.querySelector("svg");
+        if (el) src = el.outerHTML;
+      }
+      if (!src) src = svg.outerHTML;
+      // the template copy has namespaced ids (tpl-…); strip the prefix back off for the file
+      src = src.replace(/\bid="tpl-([^"]+)"/g, 'id="$1"')
+               .replace(/url\(#tpl-/g, "url(#")
+               .replace(/href="#tpl-/g, 'href="#');
+      return '<?xml version="1.0" encoding="UTF-8"?>\n' + src + "\n";
+    }
+    function refreshSave() {
+      const blob = new Blob([svgSource()], { type: "image/svg+xml;charset=utf-8" });
+      if (saveLink._url) URL.revokeObjectURL(saveLink._url);
+      saveLink._url = URL.createObjectURL(blob);
+      saveLink.href = saveLink._url;
+    }
+    saveLink.addEventListener("click", () => { refreshSave(); });   // also refresh just before download
+    refreshSave();
+
+    /* ---------- keys: R ride, F flap ---------- */
+    addEventListener("keydown", (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      const k = e.key.toLowerCase();
+      if (k === "r") { setRiding(!riding); }
+      else if (k === "f") { burst(); }
+    });
+
+    /* ---------- start ---- */
+    applySpeed();
+    setRiding(false);
+    document.documentElement.dataset.ready = "1";
+  })();
+  </script>
+</body>
+</html>

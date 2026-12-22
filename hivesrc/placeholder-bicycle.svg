@@ -1,0 +1,31 @@
+<!-- PLACEHOLDER bicycle part (owner: bicycle bee). Grey geometry at contract anchors. --><g id="bicycle" data-part="bicycle" fill="none" stroke="#9a9aa2" stroke-width="4" stroke-linecap="round">
+  <!-- frame: seat tube, top tube, down tube, chainstay... -->
+  <path d="M575 660 L505 505 M505 505 L735 425 M575 660 L735 425 M400 660 L575 660 M400 660 L505 505 M800 660 L753 437"/>
+  <!-- saddle -->
+  <path d="M450 505 L560 505" stroke="#7c7c84" stroke-width="10"/>
+  <!-- handlebar grip -->
+  <path d="M725 425 L747 423" stroke="#7c7c84" stroke-width="12"/>
+  <!-- wheels (both spin; drawn centred so transform-origin center works) -->
+  <g id="bike-wheels">
+    <circle cx="400" cy="660" r="96" stroke="#6f6f77" stroke-width="8"/>
+    <path d="M400 564 L400 756 M304 660 L496 660" stroke="#bcbcc4" stroke-width="3"/>
+    <circle cx="800" cy="660" r="96" stroke="#6f6f77" stroke-width="8"/>
+    <path d="M800 564 L800 756 M704 660 L896 660" stroke="#bcbcc4" stroke-width="3"/>
+  </g>
+  <!-- crank: chainring r=34, crank arms r=62 at 170 deg, near pedal (571,586), far pedal behind -->
+  <g id="bike-crank">
+    <circle cx="575" cy="660" r="34" stroke="#8a8a92" stroke-width="3"/>
+    <!-- far arm + pedal (180 deg opposite the near pedal) -->
+    <path d="M575 660 L580 734" stroke="#6f6f77" stroke-width="6"/>
+    <rect x="557" y="726" width="46" height="10" rx="4" fill="#77777f" stroke="none"/>
+    <!-- near arm + pedal at (571,586) -->
+    <path d="M575 660 L571 586" stroke="#b4b4bc" stroke-width="7"/>
+    <rect x="548" y="580" width="46" height="10" rx="4" fill="#b4b4bc" stroke="none"/>
+    <circle cx="575" cy="660" r="7" fill="#c8c8d0" stroke="none"/>
+  </g>
+  <!-- chain -->
+  <g id="bike-chain">
+    <path d="M400 626 L575 626" stroke="#9aa3ab" stroke-width="3" stroke-dasharray="8 6"/>
+    <path d="M400 694 L575 694" stroke="#9aa3ab" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+</g>
