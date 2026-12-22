@@ -1,0 +1,36 @@
+<!-- PLACEHOLDER environment part (owner: environment bee). Grey geometry at contract anchors. --><g id="environment" data-part="environment">
+  <!-- sky / horizon backdrop -->
+  <rect x="0" y="0" width="1200" height="760" fill="#8e8e93" opacity="0.35"/>
+  <!-- sun -->
+  <g id="env-sun"><circle cx="930" cy="300" r="70" fill="#b8b8bd" opacity="0.8"/></g>
+  <!-- clouds -->
+  <g id="env-clouds" fill="#c9c9ce" opacity="0.75">
+    <ellipse cx="240" cy="170" rx="70" ry="20"/>
+    <ellipse cx="640" cy="120" rx="52" ry="15"/>
+  </g>
+  <!-- gulls -->
+  <g id="env-gulls" fill="none" stroke="#d5d5da" stroke-width="3" stroke-linecap="round">
+    <path d="M300 260 q14 -10 28 0 q14 -10 28 0"/>
+    <path d="M470 210 q10 -7 20 0 q10 -7 20 0"/>
+  </g>
+  <!-- sea -->
+  <rect x="0" y="560" width="1200" height="130" fill="#8a8a90" opacity="0.55"/>
+  <!-- road -->
+  <rect x="0" y="760" width="1200" height="140" fill="#6e6e75"/>
+  <!-- scrolling layer: road stripes + foreground silhouettes -->
+  <g id="env-scroll">
+    <desc>scrolls left</desc>
+    <g fill="#a9a9b0">
+      <rect x="40" y="822" width="96" height="10" rx="5"/>
+      <rect x="340" y="822" width="96" height="10" rx="5"/>
+      <rect x="640" y="822" width="96" height="10" rx="5"/>
+      <rect x="940" y="822" width="96" height="10" rx="5"/>
+      <rect x="1240" y="822" width="96" height="10" rx="5"/>
+    </g>
+    <rect x="0" y="868" width="2400" height="32" fill="#5c5c63"/>
+  </g>
+  <!-- anchor ticks (so the shell can be checked against the contract) -->
+  <g stroke="#ffffff" stroke-width="1" opacity="0.25" fill="none">
+    <line x1="0" y1="760" x2="1200" y2="760" stroke-dasharray="6 8"/>
+  </g>
+</g>
