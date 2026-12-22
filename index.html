@@ -5184,10 +5184,10 @@
       legs: [
         { name: "near", sel: "#pel-leg-near", thighSel: "#pel-thigh-near",
           hip: [545, 478], knee: [590, 556], sole: [610, 596],
-          pedal: [636.1, 649.2], top: 644.2, hipDrop: 80 },
+          pedal: [636.1, 649.2], top: 644.2, hipDrop: 40 },
         { name: "far",  sel: "#pel-leg-far", thighSel: "#pel-thigh-far",
           hip: [566, 478], knee: [596, 552], sole: [618.5, 614],
-          pedal: [513.9, 670.8], top: 665.8, hipDrop: 80 },
+          pedal: [513.9, 670.8], top: 665.8, hipDrop: 90, maxK: 1.7 },
       ],
       K: 48,
     };
@@ -5257,7 +5257,7 @@
         d = Math.hypot(T[0] - H[0], T[1] - H[1]);
       }
       // 2) stretch along the limb for the remainder
-      const k = d > reach * 0.995 ? Math.min(1.5, d / (reach * 0.995)) : 1;
+      const k = d > reach * 0.995 ? Math.min(leg.maxK || 1.4, d / (reach * 0.995)) : 1;
       const de = Math.max(Math.abs(L1 - L2) + 1e-3, Math.min(d, k * reach) / k);
       const cosA = Math.max(-1, Math.min(1, (L1 * L1 + de * de - L2 * L2) / (2 * L1 * de)));
       const alpha = Math.acos(cosA);
